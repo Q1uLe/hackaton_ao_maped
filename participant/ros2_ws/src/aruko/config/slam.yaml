@@ -5,7 +5,7 @@ slam_toolbox:
     odom_frame: odom
     map_frame: map
     base_frame: trunk
-    scan_topic: /course/scan
+    scan_topic: /course/scan_level
     resolution: 0.05
     map_update_interval: 1.0
     transform_publish_period: 0.05

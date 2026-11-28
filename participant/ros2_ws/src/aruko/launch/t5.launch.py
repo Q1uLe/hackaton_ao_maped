@@ -31,6 +31,7 @@ def generate_launch_description():
              remappings=[('/goal_pose', '/aruco/rviz_goal')],
              parameters=nav + [{
                  'default_nav_to_pose_bt_xml': str(config / 'navigate.xml'),
+                 'default_nav_through_poses_bt_xml': str(config / 'navigate_through.xml'),
              }], output='screen'),
         Node(package='nav2_lifecycle_manager', executable='lifecycle_manager',
              name='lifecycle_manager_navigation', parameters=[
