@@ -19,23 +19,19 @@ from tools.onsite_course import (
 
 
 SDK_LIMITS = ROOT / "results" / "onsite" / "sdk-loopback-arm64.json"
-AUDIT_NOMINAL = tuple(range(716000, 716012))
-AUDIT_STRESS = tuple(range(716100, 716120))
-
-
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def run_policy(weights, trim, limits_path, stress):
+def run_policy(weights, trim, limits_path, stress, nominal_seeds, stress_seeds):
     limits = read_sdk_limits(limits_path)
     options = dict(turn_trim=trim, joint_limits=limits, mixed_directions=True)
     return {
         "residual_sha256": digest(weights) if weights else None,
         "turn_trim": trim,
-        "nominal": evaluate(weights, AUDIT_NOMINAL, **options),
-        "stress": evaluate(weights, AUDIT_STRESS, stress=stress, **options),
+        "nominal": evaluate(weights, nominal_seeds, **options),
+        "stress": evaluate(weights, stress_seeds, stress=stress, **options),
     }
 
 
@@ -89,10 +85,13 @@ def main():
     parser.add_argument("--sdk-limits", type=Path, default=SDK_LIMITS)
     parser.add_argument("--stress", type=float, default=1.0)
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 5))
+    parser.add_argument("--seed-base", type=int, default=716000)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     if not 0 < args.stress <= 1.5:
         parser.error("--stress must be greater than zero and at most 1.5")
+    nominal_seeds = tuple(range(args.seed_base, args.seed_base + 12))
+    stress_seeds = tuple(range(args.seed_base + 100, args.seed_base + 120))
     policies = {
         "walk_these_ways": (None, False),
         "walk_these_ways_same_trim": (None, True),
@@ -100,7 +99,7 @@ def main():
         "candidate": (args.candidate, True),
     }
     with ProcessPoolExecutor(args.workers) as pool:
-        jobs = {name: pool.submit(run_policy, weights, trim, args.sdk_limits, args.stress)
+        jobs = {name: pool.submit(run_policy, weights, trim, args.sdk_limits, args.stress, nominal_seeds, stress_seeds)
                 for name, (weights, trim) in policies.items()}
         results = {}
         for name, job in jobs.items():
@@ -112,7 +111,7 @@ def main():
         "base_sha256": digest(BASE_WEIGHTS), "sdk_limits_sha256": digest(args.sdk_limits),
         "scene_sha256": {name: digest(MODEL_DIR / name) for name in ("scene.xml", "go1.xml", "t2_collision_pairs.csv")},
         "python": platform.python_version(), "numpy": np.__version__, "mujoco": mujoco.__version__,
-        "stress": args.stress, "nominal_seeds": AUDIT_NOMINAL, "stress_seeds": AUDIT_STRESS,
+        "stress": args.stress, "nominal_seeds": nominal_seeds, "stress_seeds": stress_seeds,
         "commands": {"straight_mps": STRAIGHT_MPS, "turn_rad_s": TURN_RAD_S,
                      "arc_mps": ARC_MPS, "arc_rad_s": ARC_RAD_S},
         "local_tolerances": {"corridor_half_width_m": CORRIDOR_HALF_WIDTH_M, "turn_drift_m": TURN_DRIFT_M,

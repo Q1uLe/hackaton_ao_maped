@@ -37,14 +37,15 @@ def main():
             reward.plot([(offset + r["steps"]) / 1e6 for r in updates[win - 1:]], moving,
                         color=color, linewidth=1.6, label=label)
         if checks:
-            checkpoints.plot([(offset + r["steps"]) / 1e6 for r in checks], [r["score"][2] for r in checks],
+            checkpoints.plot([(offset + r["steps"]) / 1e6 for r in checks],
+                             [100 * r["score"][2] / r.get("stress_episodes", 4) for r in checks],
                              "o-", color=color, markersize=3)
         offset += max((row.get("steps", 0) for row in events), default=0)
     if len(args.progress) > 1:
         reward.legend(frameon=False)
     reward.set(title="Награда PPO", xlabel="Переходы, млн", ylabel="Средняя награда за эпизод")
     checkpoints.set(title="Проверка чекпойнтов с возмущениями", xlabel="Переходы, млн",
-                    ylabel="Полные проходы", yticks=range(5), ylim=(-0.2, 4.2))
+                    ylabel="Полные проходы, %", yticks=range(0, 101, 25), ylim=(-5, 105))
     for i, (model, label, color) in enumerate(zip(models, names, colors)):
         stressed = data["policies"][model]["stress"]
         completed.barh(i, stressed["full_successes"], color=color)

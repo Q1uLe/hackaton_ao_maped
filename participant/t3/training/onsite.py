@@ -40,7 +40,8 @@ class OnsiteEnv(WalkingEnv):
         if self.domain is None:
             super().configure_plant(rng)
             return
-        strength = self.config["train_stress"] * rng.uniform(0.35, 1.15) if rng.random() < 0.78 else 0.0
+        strength = (self.config["train_stress"] * rng.uniform(self.config.get("stress_floor", 0.35), 1.15)
+                    if rng.random() < 0.78 else 0.0)
         conditions = Conditions.sample(rng, strength) if strength else Conditions()
         self.model.dof_damping[:] = self.damping * conditions.damping
         self.model.geom_friction[:, 0] = self.friction[:, 0] * conditions.friction
@@ -125,6 +126,12 @@ class OnsiteEnv(WalkingEnv):
             weight = self.config["straight_heading_weight"]
             reward += weight * (math.exp(-(heading_error / 0.14) ** 2) - 2.0 * heading_error**2
                                 - min(1.0, (iy / 0.35) ** 2))
+        if target[2] == 0 and self.config.get("straight_corridor_weight", 0):
+            excursion = min(abs(iy) / 0.22, 1.3)
+            weight = self.config["straight_corridor_weight"]
+            reward += weight * (math.exp(-(iy / 0.13) ** 2) - excursion**4)
+        if target[0] == 0 and self.config.get("turn_center_weight", 0):
+            reward -= self.config["turn_center_weight"] * min(path_error / 0.25, 2.0) ** 2
         self.previous = action.copy()
         info = {"fallen": terminated, "path_error_m": path_error}
         return self.observe(), float(reward), terminated, truncated, info
@@ -164,6 +171,7 @@ class Monitor(BaseCallback):
         self.turn_trim = turn_trim
         self.config = config
         self.regressions = 0
+        self.stale_checks = 0
         self.lr = config["learning_rate"]
         self.episodes = []
         self.best_steps = 0
@@ -177,9 +185,11 @@ class Monitor(BaseCallback):
         options = {"turn_trim": self.turn_trim, "mixed_directions": True,
                    "joint_limits": tuple(np.asarray(values) for values in self.config["joint_limits"])}
         first = 715000 if holdout else 714000
+        nominal_count = 12 if holdout else self.config.get("validation_nominal_cases", 4)
+        stress_count = 20 if holdout else self.config.get("validation_stress_cases", 4)
         return {
-            "nominal": evaluate(weights, range(first, first + (12 if holdout else 4)), **options),
-            "stress": evaluate(weights, range(first + 100, first + 100 + (20 if holdout else 4)),
+            "nominal": evaluate(weights, range(first, first + nominal_count), **options),
+            "stress": evaluate(weights, range(first + 100, first + 100 + stress_count),
                                stress=self.config["validation_stress"], **options),
         }
 
@@ -199,7 +209,8 @@ class Monitor(BaseCallback):
         export_actor(model, path)
         metrics = self.measure(path)
         result = self.score(metrics)
-        if result > self.best_score:
+        improved = result > self.best_score
+        if improved:
             self.best_score, self.best_steps = result, steps
             copy_atomic(path, self.out / "best.npz")
             write_json(self.out / "best-validation.json", metrics)
@@ -207,16 +218,22 @@ class Monitor(BaseCallback):
                 save_ppo(model, self.out / "best.zip")
         if self.config.get("train_stress"):
             self.regressions = self.regressions + 1 if result[:2] < self.best_score[:2] else 0
-            if self.regressions >= 3:
+            self.stale_checks = 0 if improved else self.stale_checks + 1
+            patience = self.config.get("stale_checks_before_rollback")
+            if self.regressions >= 3 or (patience and self.stale_checks >= patience):
                 model.set_parameters(self.out / "best.zip", device=model.device)
                 self.lr = max(self.config["min_learning_rate"], self.lr * 0.72)
                 model.learning_rate = self.lr
                 model._setup_lr_schedule()
                 self.log({"event": "rollback", "steps": steps, "best_steps": self.best_steps, "lr": self.lr})
                 self.regressions = 0
+                self.stale_checks = 0
         self.last_checked = steps
         write_json(self.out / f"validation_{steps:08d}.json", metrics)
-        self.log({"event": "validation", "steps": steps, "score": result, "best_steps": self.best_steps})
+        row = {"event": "validation", "steps": steps, "score": result, "best_steps": self.best_steps}
+        if self.config.get("train_stress"):
+            row["stress_episodes"] = metrics["stress"]["episodes"]
+        self.log(row)
 
     def record_update(self, model):
         steps = model.num_timesteps
