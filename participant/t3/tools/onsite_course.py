@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+from dataclasses import asdict
 from pathlib import Path
 from statistics import mean
 
@@ -13,6 +14,7 @@ from go1_t3.control import JOINT_MAX, JOINT_MIN, POLICY_PERIOD, SAFETY_PERIOD, S
 from go1_t3.onsite_policy import TURN_RAD_S, OnsiteWalkingPolicy
 from go1_t3.policy import RESIDUAL_WEIGHTS, WalkingPolicy, yaw_from_quat
 from go1_t3.safety import SafetyBlock, SelfCollision
+from tools.onsite_conditions import Conditions, Perturbation
 from tools.plant import Plant
 
 
@@ -29,6 +31,7 @@ class Course:
     def __init__(self, *, joint_limits=None):
         self.plant = Plant()
         self.safety = SafetyBlock(SelfCollision(), joint_limits=joint_limits)
+        self.perturbation = Perturbation(self.plant)
         model = self.plant.model
         self.trunk = model.body("trunk").id
         self.geoms = np.flatnonzero(model.geom_group == 3)
@@ -40,15 +43,19 @@ class Course:
         self.friction = model.geom_friction.copy()
         self.damping = model.dof_damping.copy()
 
-    def reset(self, policy, seed, friction=1.0, damping=1.0):
+    def reset(self, policy, seed, conditions=None):
         self.policy = policy
+        self.conditions = conditions or Conditions()
         self.plant.model.geom_friction[:] = self.friction
-        self.plant.model.geom_friction[:, 0] *= friction
-        self.plant.model.dof_damping[:] = self.damping * damping
+        self.plant.model.geom_friction[:, 0] *= self.conditions.friction
+        self.plant.model.dof_damping[:] = self.damping * self.conditions.damping
+        if conditions is not None:
+            self.perturbation.prepare(self.plant, self.conditions)
         self.plant.reset(np.random.default_rng(seed))
         self.policy.reset()
         self.safety.reset()
         self.bad_steps = self.tick = 0
+        self.disturbed = conditions is not None
         self.advance(np.zeros(3), 1.0)
 
     def pose(self):
@@ -71,10 +78,18 @@ class Course:
 
     def advance(self, command, seconds, *, finish=None, observe=None):
         data = self.plant.data
+        started = data.time
+        heading = None
+        if self.disturbed and np.any(command):
+            yaw = yaw_from_quat(data.qpos[3:7])
+            heading = (math.cos(yaw), math.sin(yaw))
         ticks = round(POLICY_PERIOD / SAFETY_PERIOD)
         for _ in range(round(seconds / SAFETY_PERIOD)):
             if self.tick % ticks == 0:
-                self.safety.receive(self.policy.step(*self.plant.state(), command), data.time)
+                target = self.policy.step(*self.plant.state(), command)
+                self.safety.receive(self.perturbation.target(target) if self.disturbed else target, data.time)
+            if heading is not None:
+                self.perturbation.push(self.plant, data.time - started, heading)
             self.plant.advance(self.safety.step(data.time), SAFETY_PERIOD)
             self.tick += 1
             self.bad_steps = self.bad_steps + 1 if self.plant.pose_limits().any() else 0
@@ -82,6 +97,8 @@ class Course:
                 observe()
             if self.fallen or (finish is not None and finish()):
                 break
+        if heading is not None:
+            data.xfrc_applied[self.trunk, :2] = 0
 
     @property
     def fallen(self):
@@ -89,8 +106,9 @@ class Course:
 
     def episode(self, policy, seed, direction, *, friction=1.0, damping=1.0,
                 straight_mps=STRAIGHT_MPS, turn_rad_s=TURN_RAD_S, arc_mps=ARC_MPS, arc_rad_s=ARC_RAD_S,
-                opposite_arc=False):
-        self.reset(policy, seed, friction, damping)
+                opposite_arc=False, conditions=None):
+        material = conditions or Conditions(friction=friction, damping=damping)
+        self.reset(policy, seed, conditions=material)
         origin, heading = self.pose()
         forward = np.array([math.cos(heading), math.sin(heading)])
         lateral = np.array([-forward[1], forward[0], 0])
@@ -176,7 +194,7 @@ class Course:
                    "seconds": arc_s, "mean_radial_error_m": radial_error,
                    "end_course_x_m": course_progress(), "stop_drift_m": stop_drift}
         return {
-            "seed": seed, "direction": direction, "friction": friction, "damping": damping,
+            "seed": seed, "direction": direction, "friction": material.friction, "damping": material.damping,
             "straight": {"success": straight_ok, "distance_m": straight_m, "seconds": straight_s,
                          "max_extent_from_center_m": worst_extent},
             "turn": turn, "arc": arc, "fallen": self.fallen,
@@ -184,7 +202,8 @@ class Course:
         }
 
 
-def evaluate(weights, seeds, *, perturbed=False, turn_trim=False, joint_limits=None, **commands):
+def evaluate(weights, seeds, *, perturbed=False, turn_trim=False, joint_limits=None,
+             stress=0.0, mixed_directions=False, **commands):
     course = Course(joint_limits=joint_limits)
     policy_type = OnsiteWalkingPolicy if turn_trim else WalkingPolicy
     policy = policy_type(residual_weights=weights)
@@ -193,7 +212,15 @@ def evaluate(weights, seeds, *, perturbed=False, turn_trim=False, joint_limits=N
         rng = np.random.default_rng(seed + 50000)
         friction = float(rng.uniform(0.85, 1.15)) if perturbed else 1.0
         damping = float(rng.uniform(0.87, 1.13)) if perturbed else 1.0
-        rows.append(course.episode(policy, seed, (-1) ** i, friction=friction, damping=damping, **commands))
+        conditions = Conditions.sample(rng, stress) if stress else None
+        options = dict(commands)
+        if mixed_directions:
+            options["opposite_arc"] = i % 4 >= 2
+        row = course.episode(policy, seed, (-1) ** i, friction=friction, damping=damping,
+                             conditions=conditions, **options)
+        if conditions is not None:
+            row["conditions"] = asdict(conditions)
+        rows.append(row)
     turns = [r["turn"] for r in rows if r["turn"] is not None]
     arcs = [r["arc"] for r in rows if r["arc"] is not None]
     return {
@@ -206,8 +233,12 @@ def evaluate(weights, seeds, *, perturbed=False, turn_trim=False, joint_limits=N
         "full_successes": sum(r["straight"]["success"] and bool(r["turn"] and r["turn"]["success"])
                               and bool(r["arc"] and r["arc"]["success"]) for r in rows),
         "falls": sum(r["fallen"] for r in rows),
+        "mean_straight_extent_m": mean(r["straight"]["max_extent_from_center_m"] for r in rows),
+        "mean_straight_time_s": mean(r["straight"]["seconds"] for r in rows),
+        "mean_max_tilt_deg": mean(r["max_tilt_deg"] for r in rows),
         "mean_turn_drift_m": mean(r["max_drift_m"] for r in turns) if turns else None,
         "mean_turn_error_deg": mean(r["angle_error_deg"] for r in turns) if turns else None,
+        "mean_turn_time_s": mean(r["seconds"] for r in turns) if turns else None,
         "mean_radial_error_m": mean(r["mean_radial_error_m"] for r in arcs) if arcs else None,
         "trials": rows,
     }
@@ -237,12 +268,16 @@ def main():
     parser.add_argument("--turn-trim", action="store_true")
     parser.add_argument("--opposite-arc", action="store_true")
     parser.add_argument("--sdk-limits", type=Path)
+    parser.add_argument("--stress", type=float, default=0.0)
+    parser.add_argument("--mixed-directions", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if not 0 <= args.stress <= 1.5:
+        parser.error("--stress must be between zero and 1.5")
     limits = read_sdk_limits(args.sdk_limits) if args.sdk_limits else None
     metrics = evaluate(None if args.pretrained else args.residual, args.seeds,
                        perturbed=args.perturbed, turn_trim=args.turn_trim, opposite_arc=args.opposite_arc,
-                       joint_limits=limits)
+                       joint_limits=limits, stress=args.stress, mixed_directions=args.mixed_directions)
     if args.output:
         args.output.parent.mkdir(exist_ok=True, parents=True)
         args.output.write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n", encoding="utf-8")

@@ -15,7 +15,9 @@ from stable_baselines3.common.vec_env import SubprocVecEnv, VecMonitor
 from go1_t3.control import POLICY_PERIOD, ROOT, rotation_gravity
 from go1_t3.onsite_policy import trim_turn
 from go1_t3.policy import BASE_WEIGHTS, RESIDUAL_SCALE, RESIDUAL_WEIGHTS, yaw_from_quat
-from tools.onsite_course import ARC_MPS, ARC_RAD_S, TURN_RAD_S, evaluate
+from go1_t3.safety import SafetyBlock
+from tools.onsite_conditions import Conditions, Perturbation
+from tools.onsite_course import ARC_MPS, ARC_RAD_S, TURN_RAD_S, evaluate, read_sdk_limits
 from training.long_run import copy_atomic, export_actor, save_ppo, set_sleep_prevention, sha256, write_json
 from training.ppo_devices import initialize_actor, make_model
 from training.train import WalkingEnv
@@ -26,10 +28,35 @@ HOLDOUT_SEEDS = tuple(range(614800, 614808))
 
 
 class OnsiteEnv(WalkingEnv):
+    def __init__(self, config):
+        super().__init__(config)
+        self.domain = Perturbation(self.plant) if config.get("train_stress") else None
+        self.motion_start = 0.0
+        if config.get("joint_limits") is not None:
+            limits = tuple(np.asarray(values) for values in config["joint_limits"])
+            self.safety = SafetyBlock(self.safety.collision, joint_limits=limits)
+
+    def configure_plant(self, rng):
+        if self.domain is None:
+            super().configure_plant(rng)
+            return
+        strength = self.config["train_stress"] * rng.uniform(0.35, 1.15) if rng.random() < 0.78 else 0.0
+        conditions = Conditions.sample(rng, strength) if strength else Conditions()
+        self.model.dof_damping[:] = self.damping * conditions.damping
+        self.model.geom_friction[:, 0] = self.friction[:, 0] * conditions.friction
+        self.domain.prepare(self.plant, conditions)
+
     def reset(self, **kwargs):
         obs, info = super().reset(**kwargs)
         self.filtered = np.zeros(3)
+        self.motion_start = self.plant.data.time
         return obs, info
+
+    def apply_command(self, command):
+        if self.domain is not None:
+            self.domain.push(self.plant, self.plant.data.time - self.motion_start, self.forward)
+            command = self.domain.target(command)
+        super().apply_command(command)
 
     def sample_command(self, rng):
         choice = rng.random()
@@ -83,6 +110,15 @@ class OnsiteEnv(WalkingEnv):
             - 0.035 * np.mean(action ** 2) - 0.08 * np.mean((action - self.previous) ** 2)
             - 0.00004 * np.mean(self.plant.last_torque ** 2) - 8.0 * terminated
         )
+        if self.domain is not None:
+            # Keep the trunk centered during turns, follow the arc, and penalize tilt and effort.
+            reward += (
+                0.8 * math.exp(-(vy / 0.10) ** 2)
+                + 0.55 * math.exp(-(vx / 0.16) ** 2)
+                + 0.45 * math.exp(-(wz / 0.18) ** 2)
+                - 3.2 * min(path_error, 1.2) ** 2
+                - 2.4 * float(tilt @ tilt) - 0.00015 * np.mean(self.plant.last_torque ** 2)
+            )
         self.previous = action.copy()
         info = {"fallen": terminated, "path_error_m": path_error}
         return self.observe(), float(reward), terminated, truncated, info
@@ -99,18 +135,50 @@ def selection_score(metrics):
             metrics["turn_successes"] + metrics["arc_successes"], metrics["arc_line_crossings"], -loss)
 
 
+def paired_score(reports):
+    nominal, stressed = (reports[key] for key in ("nominal", "stress"))
+    def loss(m):
+        value_or = lambda key, fallback: fallback if m[key] is None else m[key]
+        return (3.0 * value_or("mean_turn_drift_m", 3.0)
+                + 2.0 * value_or("mean_radial_error_m", 3.0)
+                + m["mean_straight_extent_m"] + 0.04 * value_or("mean_turn_time_s", 20.0)
+                + 0.11 * m["mean_straight_time_s"] + 0.025 * m["mean_max_tilt_deg"])
+    return (nominal["full_successes"], -nominal["falls"] - stressed["falls"], stressed["full_successes"],
+            nominal["straight_successes"] + stressed["straight_successes"],
+            -(0.4 * loss(nominal) + 0.6 * loss(stressed)))
+
+
 class Monitor(BaseCallback):
-    def __init__(self, out, validation_steps, deadline, turn_trim):
+    def __init__(self, out, validation_steps, deadline, turn_trim, config):
         super().__init__()
         self.out = out
         self.validation_steps = validation_steps
         self.next_validation = validation_steps
         self.deadline = deadline
         self.turn_trim = turn_trim
+        self.config = config
+        self.regressions = 0
+        self.lr = config["learning_rate"]
         self.episodes = []
         self.best_steps = 0
         self.last_checked = 0
         self.trained_steps = 0
+
+    def measure(self, weights, *, holdout=False):
+        if not self.config.get("train_stress"):
+            seeds = HOLDOUT_SEEDS if holdout else VALIDATION_SEEDS
+            return evaluate(weights, seeds, perturbed=holdout, turn_trim=self.turn_trim)
+        options = {"turn_trim": self.turn_trim, "mixed_directions": True,
+                   "joint_limits": tuple(np.asarray(values) for values in self.config["joint_limits"])}
+        first = 715000 if holdout else 714000
+        return {
+            "nominal": evaluate(weights, range(first, first + (12 if holdout else 4)), **options),
+            "stress": evaluate(weights, range(first + 100, first + 100 + (20 if holdout else 4)),
+                               stress=self.config["validation_stress"], **options),
+        }
+
+    def score(self, metrics):
+        return paired_score(metrics) if self.config.get("train_stress") else selection_score(metrics)
 
     def log(self, row):
         line = json.dumps(row, allow_nan=False)
@@ -123,12 +191,23 @@ class Monitor(BaseCallback):
         steps = self.trained_steps
         path = self.out / f"residual_{steps:08d}.npz"
         export_actor(model, path)
-        metrics = evaluate(path, VALIDATION_SEEDS, turn_trim=self.turn_trim)
-        result = selection_score(metrics)
+        metrics = self.measure(path)
+        result = self.score(metrics)
         if result > self.best_score:
             self.best_score, self.best_steps = result, steps
             copy_atomic(path, self.out / "best.npz")
             write_json(self.out / "best-validation.json", metrics)
+            if self.config.get("train_stress"):
+                save_ppo(model, self.out / "best.zip")
+        if self.config.get("train_stress"):
+            self.regressions = self.regressions + 1 if result[:2] < self.best_score[:2] else 0
+            if self.regressions >= 3:
+                model.set_parameters(self.out / "best.zip", device=model.device)
+                self.lr = max(self.config["min_learning_rate"], self.lr * 0.72)
+                model.learning_rate = self.lr
+                model._setup_lr_schedule()
+                self.log({"event": "rollback", "steps": steps, "best_steps": self.best_steps, "lr": self.lr})
+                self.regressions = 0
         self.last_checked = steps
         write_json(self.out / f"validation_{steps:08d}.json", metrics)
         self.log({"event": "validation", "steps": steps, "score": result, "best_steps": self.best_steps})
@@ -142,7 +221,8 @@ class Monitor(BaseCallback):
                   "episodes": len(self.episodes), "falls": sum(x["fallen"] for x in self.episodes),
                   "reward": float(np.mean([x["r"] for x in self.episodes])) if self.episodes else None,
                   "path_error_m": float(np.mean([x["path_error_m"] for x in self.episodes])) if self.episodes else None,
-                  "approx_kl": float(values["train/approx_kl"]) if "train/approx_kl" in values else None})
+                  "approx_kl": float(values["train/approx_kl"]) if "train/approx_kl" in values else None,
+                  "lr": self.lr})
         self.episodes.clear()
         if steps >= self.next_validation:
             save_ppo(model, self.out / "latest.zip")
@@ -165,6 +245,8 @@ def main():
     parser.add_argument("--mode", choices=("cpu", "hybrid"), default="hybrid")
     parser.add_argument("--learning-rate", type=float, default=0.0002)
     parser.add_argument("--turn-trim", action="store_true")
+    parser.add_argument("--seed", type=int, default=614300)
+    parser.add_argument("--sdk-limits", type=Path)
     args = parser.parse_args()
     if min(args.steps, args.validation_steps, args.minutes, args.learning_rate) <= 0:
         parser.error("steps, validation steps, minutes, and learning rate must be positive")
@@ -174,18 +256,24 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    config.update(learning_rate=args.learning_rate, seed=614300, initial_log_std=-1.42, turn_trim=args.turn_trim)
+    config.update(learning_rate=args.learning_rate, seed=args.seed, turn_trim=args.turn_trim)
+    if not config.get("train_stress"):
+        config["initial_log_std"] = -1.42
+    elif args.sdk_limits is None:
+        parser.error("--sdk-limits is required for this training configuration")
+    if args.sdk_limits:
+        config["joint_limits"] = [values.tolist() for values in read_sdk_limits(args.sdk_limits)]
     write_json(out / "config.json", config)
     write_json(out / "run.json", {"steps": args.steps, "validation_steps": args.validation_steps,
                                  "minutes": args.minutes, "mode": args.mode, "torch": torch.__version__,
-                                 "turn_trim": args.turn_trim,
+                                 "turn_trim": args.turn_trim, "gpu": torch.cuda.get_device_name() if torch.cuda.is_available() else None,
                                  "base_sha256": sha256(BASE_WEIGHTS), "initial_sha256": sha256(args.initial)})
     copy_atomic(args.initial, out / "baseline.npz")
     copy_atomic(args.initial, out / "best.npz")
     started = time.monotonic()
-    monitor = Monitor(out, args.validation_steps, started + args.minutes * 60, args.turn_trim)
-    baseline = evaluate(out / "baseline.npz", VALIDATION_SEEDS, turn_trim=args.turn_trim)
-    monitor.best_score = selection_score(baseline)
+    monitor = Monitor(out, args.validation_steps, started + args.minutes * 60, args.turn_trim, config)
+    baseline = monitor.measure(out / "baseline.npz")
+    monitor.best_score = monitor.score(baseline)
     write_json(out / "baseline-validation.json", baseline)
     monitor.log({"event": "baseline", "score": monitor.best_score})
 
@@ -196,6 +284,8 @@ def main():
                                       start_method="spawn"), info_keywords=("fallen", "path_error_m"))
         model = make_model(env, config, args.mode)
         initialize_actor(model, out / "baseline.npz")
+        if config.get("train_stress"):
+            save_ppo(model, out / "best.zip")
         model.after_update = monitor.record_update
         model.learn(args.steps, callback=monitor)
         save_ppo(model, out / "latest.zip")
@@ -206,8 +296,8 @@ def main():
             env.close()
         if blocked_sleep:
             set_sleep_prevention(False)
-    baseline = evaluate(out / "baseline.npz", HOLDOUT_SEEDS, perturbed=True, turn_trim=args.turn_trim)
-    candidate = evaluate(out / "best.npz", HOLDOUT_SEEDS, perturbed=True, turn_trim=args.turn_trim)
+    baseline = monitor.measure(out / "baseline.npz", holdout=True)
+    candidate = monitor.measure(out / "best.npz", holdout=True)
     write_json(out / "final.json", {"steps": model.num_timesteps, "trained_steps": monitor.trained_steps,
                                    "best_steps": monitor.best_steps,
                                    "turn_trim": args.turn_trim,
@@ -215,7 +305,7 @@ def main():
                                    "baseline": baseline, "candidate": candidate,
                                    "candidate_sha256": sha256(out / "best.npz")})
     monitor.log({"event": "finished", "steps": model.num_timesteps, "best_steps": monitor.best_steps,
-                 "baseline": selection_score(baseline), "candidate": selection_score(candidate)})
+                 "baseline": monitor.score(baseline), "candidate": monitor.score(candidate)})
 
 
 if __name__ == "__main__":

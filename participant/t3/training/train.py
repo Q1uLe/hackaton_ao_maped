@@ -42,13 +42,16 @@ class WalkingEnv(gym.Env):
     def policy_command(self):
         return self.command
 
+    def configure_plant(self, rng):
+        self.model.dof_damping[:] = self.damping * rng.uniform(0.87, 1.13)
+        self.model.geom_friction[:, 0] = self.friction[:, 0] * rng.uniform(0.85, 1.15)
+
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
         rng = self.np_random
         self.policy.reset()
         self.safety.reset()
-        self.model.dof_damping[:] = self.damping * rng.uniform(0.87, 1.13)
-        self.model.geom_friction[:, 0] = self.friction[:, 0] * rng.uniform(0.85, 1.15)
+        self.configure_plant(rng)
         self.plant.reset(rng)
         self.plant.settle(rng.uniform(0.02, 0.8))
         self.command = self.sample_command(rng)
