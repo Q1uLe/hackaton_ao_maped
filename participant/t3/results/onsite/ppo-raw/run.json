@@ -1,0 +1,9 @@
+{
+  "steps": 1200000,
+  "validation_steps": 100000,
+  "minutes": 45.0,
+  "mode": "hybrid",
+  "torch": "2.11.0+cu130",
+  "base_sha256": "1a4b67ab9c22b181637a17ece6f7c5a071da4c967450477dbba224aa09c6e6e3",
+  "initial_sha256": "05f2969c0457c03788cbc0961d2d45e65080aa35e587f5bb4824dc843ed62791"
+}

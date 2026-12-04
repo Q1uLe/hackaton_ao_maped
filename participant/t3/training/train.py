@@ -36,8 +36,11 @@ class WalkingEnv(gym.Env):
         q, dq, quat = self.plant.state()
         q += self.np_random.normal(0, 0.003, 12)
         dq += self.np_random.normal(0, 0.06, 12)
-        observation, self.base_action = self.policy.observe(q, dq, quat, self.command)
+        observation, self.base_action = self.policy.observe(q, dq, quat, self.policy_command())
         return observation
+
+    def policy_command(self):
+        return self.command
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
@@ -48,8 +51,7 @@ class WalkingEnv(gym.Env):
         self.model.geom_friction[:, 0] = self.friction[:, 0] * rng.uniform(0.85, 1.15)
         self.plant.reset(rng)
         self.plant.settle(rng.uniform(0.02, 0.8))
-        speed = self.sample_speed(rng)
-        self.command = np.array([speed, 0.0, 0.0])
+        self.command = self.sample_command(rng)
         self.start = self.plant.data.qpos[:2].copy()
         yaw = yaw_from_quat(self.plant.data.qpos[3:7])
         self.forward = np.array([np.cos(yaw), np.sin(yaw)])
@@ -61,6 +63,9 @@ class WalkingEnv(gym.Env):
 
     def sample_speed(self, rng):
         return rng.uniform(self.config["command_min_mps"], self.config["command_max_mps"])
+
+    def sample_command(self, rng):
+        return np.array([self.sample_speed(rng), 0.0, 0.0])
 
     def apply_command(self, command):
         d = self.plant.data
