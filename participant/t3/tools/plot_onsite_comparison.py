@@ -15,26 +15,34 @@ import numpy as np
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--comparison", required=True, type=Path)
-    parser.add_argument("--progress", required=True, type=Path)
+    parser.add_argument("--progress", required=True, type=Path, nargs="+")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     data = json.loads(args.comparison.read_text(encoding="utf-8"))
-    events = [json.loads(line) for line in args.progress.read_text(encoding="utf-8").splitlines()]
-    updates = [row for row in events if row["event"] == "update" and row["reward"] is not None]
-    checks = [row for row in events if row["event"] == "validation"]
     colors = ("#64748b", "#a16207", "#0f766e", "#2563eb")
     models = ("walk_these_ways", "walk_these_ways_same_trim", "t3_onsite", "candidate")
     names = ("WTW", "WTW с компенсацией", "T3 с компенсацией", "Новые веса")
     figure, axes = plt.subplots(2, 2, figsize=(11, 6), layout="constrained")
     reward, checkpoints, completed, drift = axes.flat
-    win = min(45, len(updates))
-    if win:
-        moving = np.convolve([r["reward"] for r in updates], np.full(win, 1 / win), mode="valid")
-        reward.plot([r["steps"] / 1e6 for r in updates[win - 1:]], moving, color=colors[-1], linewidth=1.6)
-    reward.set(title="Награда PPO", xlabel="Переходы, млн", ylabel=f"Среднее за {win} обновлений")
-    if checks:
-        checkpoints.plot([r["steps"] / 1e6 for r in checks], [r["score"][2] for r in checks],
-                         "o-", color=colors[-1], markersize=3)
+    offset = 0
+    for i, log in enumerate(args.progress):
+        events = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+        updates = [row for row in events if row["event"] == "update" and row["reward"] is not None]
+        checks = [row for row in events if row["event"] == "validation"]
+        win = min(45, len(updates))
+        color = colors[(3 + i) % len(colors)]
+        label = f"Этап {i + 1}"
+        if win:
+            moving = np.convolve([r["reward"] for r in updates], np.full(win, 1 / win), mode="valid")
+            reward.plot([(offset + r["steps"]) / 1e6 for r in updates[win - 1:]], moving,
+                        color=color, linewidth=1.6, label=label)
+        if checks:
+            checkpoints.plot([(offset + r["steps"]) / 1e6 for r in checks], [r["score"][2] for r in checks],
+                             "o-", color=color, markersize=3)
+        offset += max((row.get("steps", 0) for row in events), default=0)
+    if len(args.progress) > 1:
+        reward.legend(frameon=False)
+    reward.set(title="Награда PPO", xlabel="Переходы, млн", ylabel="Средняя награда за эпизод")
     checkpoints.set(title="Проверка чекпойнтов с возмущениями", xlabel="Переходы, млн",
                     ylabel="Полные проходы", yticks=range(5), ylim=(-0.2, 4.2))
     for i, (model, label, color) in enumerate(zip(models, names, colors)):

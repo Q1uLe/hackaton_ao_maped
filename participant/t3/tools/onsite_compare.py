@@ -46,6 +46,7 @@ METRICS = {
     "arc_radial_error_m": ("arc", "mean_radial_error_m"),
     "arc_stop_drift_m": ("arc", "stop_drift_m"),
     "straight_extent_m": ("straight", "max_extent_from_center_m"),
+    "straight_heading_error_deg": ("straight", "exit_heading_error_deg"),
     "straight_seconds": ("straight", "seconds"),
     "max_tilt_deg": ("max_tilt_deg",),
 }

@@ -143,6 +143,7 @@ class Course:
         arc = None
         if not self.fallen:
             self.advance(zero, 0.8, observe=body_metrics)
+        straight_heading_error = abs(math.degrees(math.remainder(self.pose()[1] - heading, math.tau)))
         if not self.fallen:
             pivot, previous_heading = self.pose()
             rotation = drift = 0.0
@@ -196,7 +197,7 @@ class Course:
         return {
             "seed": seed, "direction": direction, "friction": material.friction, "damping": material.damping,
             "straight": {"success": straight_ok, "distance_m": straight_m, "seconds": straight_s,
-                         "max_extent_from_center_m": worst_extent},
+                         "max_extent_from_center_m": worst_extent, "exit_heading_error_deg": straight_heading_error},
             "turn": turn, "arc": arc, "fallen": self.fallen,
             "min_height_m": min_height, "max_tilt_deg": max_tilt,
         }
@@ -234,6 +235,7 @@ def evaluate(weights, seeds, *, perturbed=False, turn_trim=False, joint_limits=N
                               and bool(r["arc"] and r["arc"]["success"]) for r in rows),
         "falls": sum(r["fallen"] for r in rows),
         "mean_straight_extent_m": mean(r["straight"]["max_extent_from_center_m"] for r in rows),
+        "mean_straight_heading_error_deg": mean(r["straight"]["exit_heading_error_deg"] for r in rows),
         "mean_straight_time_s": mean(r["straight"]["seconds"] for r in rows),
         "mean_max_tilt_deg": mean(r["max_tilt_deg"] for r in rows),
         "mean_turn_drift_m": mean(r["max_drift_m"] for r in turns) if turns else None,

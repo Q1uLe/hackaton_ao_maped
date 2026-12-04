@@ -60,10 +60,11 @@ class OnsiteEnv(WalkingEnv):
 
     def sample_command(self, rng):
         choice = rng.random()
-        if choice < 0.25:
+        straight_fraction = self.config.get("straight_fraction", 0.25)
+        if choice < straight_fraction:
             return np.array([0.6 if rng.random() < 0.65 else rng.uniform(0.1, 0.6), 0.0, 0.0])
         sign = rng.choice((-1, 1))
-        if choice < 0.68:
+        if choice < straight_fraction + self.config.get("turn_fraction", 0.43):
             rate_probability = 0.85 if self.config["turn_trim"] else 0.6
             omega = TURN_RAD_S if rng.random() < rate_probability else rng.uniform(0.1, 0.6)
             return np.array([0.0, 0.0, sign * omega])
@@ -119,6 +120,11 @@ class OnsiteEnv(WalkingEnv):
                 - 3.2 * min(path_error, 1.2) ** 2
                 - 2.4 * float(tilt @ tilt) - 0.00015 * np.mean(self.plant.last_torque ** 2)
             )
+        if target[2] == 0 and self.config.get("straight_heading_weight", 0):
+            heading_error = math.remainder(yaw - reference_yaw, math.tau)
+            weight = self.config["straight_heading_weight"]
+            reward += weight * (math.exp(-(heading_error / 0.14) ** 2) - 2.0 * heading_error**2
+                                - min(1.0, (iy / 0.35) ** 2))
         self.previous = action.copy()
         info = {"fallen": terminated, "path_error_m": path_error}
         return self.observe(), float(reward), terminated, truncated, info
