@@ -53,8 +53,9 @@ class SelfCollision:
 
 
 class SafetyBlock:
-    def __init__(self, collision):
+    def __init__(self, collision, *, joint_limits=None):
         self.collision = collision
+        self.joint_min, self.joint_max = (JOINT_MIN, JOINT_MAX) if joint_limits is None else joint_limits
         self.reset()
 
     def reset(self):
@@ -81,7 +82,7 @@ class SafetyBlock:
             return self.accepted
 
         command = self.request.copy()
-        target = np.clip(command[:, 0], JOINT_MIN + POSITION_MARGIN, JOINT_MAX - POSITION_MARGIN)
+        target = np.clip(command[:, 0], self.joint_min + POSITION_MARGIN, self.joint_max - POSITION_MARGIN)
         old = self.accepted[:, 0]
         delta = target - old
         target = old + delta * min(1.0, MAX_CHANGE / max(1e-12, np.max(np.abs(delta))))

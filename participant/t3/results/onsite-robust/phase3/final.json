@@ -1,0 +1,2644 @@
+{
+  "steps": 1901568,
+  "trained_steps": 1901568,
+  "best_steps": 245760,
+  "turn_trim": true,
+  "elapsed_s": 3607.7806371999977,
+  "baseline": {
+    "nominal": {
+      "episodes": 12,
+      "sdk_limits_applied": true,
+      "straight_successes": 12,
+      "turn_successes": 12,
+      "arc_successes": 12,
+      "arc_line_crossings": 12,
+      "full_successes": 12,
+      "falls": 0,
+      "mean_straight_extent_m": 0.25641801706478673,
+      "mean_straight_heading_error_deg": 6.5983315376311005,
+      "mean_straight_time_s": 5.416666666666181,
+      "mean_max_tilt_deg": 9.680336374231421,
+      "mean_turn_drift_m": 0.08650190680072456,
+      "mean_turn_error_deg": 1.8454914534350522,
+      "mean_turn_time_s": 12.02333333333412,
+      "mean_radial_error_m": 0.17912412429559843,
+      "trials": [
+        {
+          "seed": 715000,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0019751617821524,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.2637523208032705,
+            "exit_heading_error_deg": 6.6242764726931895
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.46967475618388,
+            "angle_error_deg": 2.5303252438161223,
+            "max_drift_m": 0.09757306712798322,
+            "seconds": 12.950000000000273
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.3899999999964585,
+            "mean_radial_error_m": 0.20837710787885502,
+            "end_course_x_m": -0.0013277784616002807,
+            "stop_drift_m": 0.01314594143813046
+          },
+          "fallen": false,
+          "min_height_m": 0.22084228697981317,
+          "max_tilt_deg": 9.389550132016163
+        },
+        {
+          "seed": 715001,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0004209294906374,
+            "seconds": 5.409999999999515,
+            "max_extent_from_center_m": 0.25519501060402744,
+            "exit_heading_error_deg": 6.346920491207991
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.16051916954456,
+            "angle_error_deg": 1.160519169544557,
+            "max_drift_m": 0.07542988208189506,
+            "seconds": 11.100000000001302
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.099999999996619,
+            "mean_radial_error_m": 0.15289941455098136,
+            "end_course_x_m": -0.0008043518618776062,
+            "stop_drift_m": 0.0032024679242291442
+          },
+          "fallen": false,
+          "min_height_m": 0.2188882659199555,
+          "max_tilt_deg": 9.746853227168216
+        },
+        {
+          "seed": 715002,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.002733044854713,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.26415879835577827,
+            "exit_heading_error_deg": 6.551597472608734
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.46963120661025,
+            "angle_error_deg": 2.530368793389755,
+            "max_drift_m": 0.09757337562145675,
+            "seconds": 12.950000000000273
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.139999999996597,
+            "mean_radial_error_m": 0.14684072494905157,
+            "end_course_x_m": 0.01520942666704268,
+            "stop_drift_m": 0.017968427613106366
+          },
+          "fallen": false,
+          "min_height_m": 0.22019695402298545,
+          "max_tilt_deg": 9.539871013627119
+        },
+        {
+          "seed": 715003,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.000118813174258,
+            "seconds": 5.409999999999515,
+            "max_extent_from_center_m": 0.2629125575031863,
+            "exit_heading_error_deg": 6.2598991713043155
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.16058224115991,
+            "angle_error_deg": 1.160582241159915,
+            "max_drift_m": 0.07543012422350377,
+            "seconds": 11.100000000001302
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.469999999996414,
+            "mean_radial_error_m": 0.20916254988515157,
+            "end_course_x_m": 0.008493628989896262,
+            "stop_drift_m": 0.017555731994991143
+          },
+          "fallen": false,
+          "min_height_m": 0.2188882597503085,
+          "max_tilt_deg": 9.961840750950028
+        },
+        {
+          "seed": 715004,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.004928526962294,
+            "seconds": 5.409999999999515,
+            "max_extent_from_center_m": 0.29495112176454374,
+            "exit_heading_error_deg": 5.414104392440324
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.4698220957865,
+            "angle_error_deg": 2.5301779042135024,
+            "max_drift_m": 0.0976097434579668,
+            "seconds": 12.96000000000027
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.339999999996486,
+            "mean_radial_error_m": 0.20573473682107346,
+            "end_course_x_m": 0.000735602383400232,
+            "stop_drift_m": 0.020700952955699826
+          },
+          "fallen": false,
+          "min_height_m": 0.22084228666605443,
+          "max_tilt_deg": 8.930071848257533
+        },
+        {
+          "seed": 715005,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0020102297048212,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.2311635010705892,
+            "exit_heading_error_deg": 7.082131532564161
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.16088180130174,
+            "angle_error_deg": 1.1608818013017412,
+            "max_drift_m": 0.07542048924341484,
+            "seconds": 11.090000000001304
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.069999999996636,
+            "mean_radial_error_m": 0.15122768832044967,
+            "end_course_x_m": 0.010259579226869481,
+            "stop_drift_m": 0.012013227174761958
+          },
+          "fallen": false,
+          "min_height_m": 0.2188883786840535,
+          "max_tilt_deg": 10.271831896419295
+        },
+        {
+          "seed": 715006,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0041466002845953,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.2445816497068754,
+            "exit_heading_error_deg": 7.151056586160448
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.47002042114207,
+            "angle_error_deg": 2.529979578857933,
+            "max_drift_m": 0.09757092244388565,
+            "seconds": 12.950000000000273
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.129999999996603,
+            "mean_radial_error_m": 0.14629722400010037,
+            "end_course_x_m": 0.01129470188422737,
+            "stop_drift_m": 0.013866062620347506
+          },
+          "fallen": false,
+          "min_height_m": 0.22019695128482572,
+          "max_tilt_deg": 9.331894448257016
+        },
+        {
+          "seed": 715007,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0045726116723235,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.2494024336366388,
+            "exit_heading_error_deg": 6.902873373885308
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.16102884914872,
+            "angle_error_deg": 1.161028849148721,
+            "max_drift_m": 0.07542081736812105,
+            "seconds": 11.090000000001304
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.4999999999963975,
+            "mean_radial_error_m": 0.21067955733518454,
+            "end_course_x_m": 0.013793201670913136,
+            "stop_drift_m": 0.02091272082616548
+          },
+          "fallen": false,
+          "min_height_m": 0.21888835272230361,
+          "max_tilt_deg": 9.679920632854536
+        },
+        {
+          "seed": 715008,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.001057736436345,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.25989079944459165,
+            "exit_heading_error_deg": 6.723997413087526
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.46972940238012,
+            "angle_error_deg": 2.530270597619875,
+            "max_drift_m": 0.09757266642736627,
+            "seconds": 12.950000000000273
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.3899999999964585,
+            "mean_radial_error_m": 0.20837712180258636,
+            "end_course_x_m": -0.00023331390529001834,
+            "stop_drift_m": 0.013145950116178147
+          },
+          "fallen": false,
+          "min_height_m": 0.2208422864406622,
+          "max_tilt_deg": 9.71030168510053
+        },
+        {
+          "seed": 715009,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0027325714401747,
+            "seconds": 5.409999999999515,
+            "max_extent_from_center_m": 0.28011930688340403,
+            "exit_heading_error_deg": 5.777396527833104
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.16095039348795,
+            "angle_error_deg": 1.1609503934879513,
+            "max_drift_m": 0.07543112968444138,
+            "seconds": 11.100000000001302
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.109999999996614,
+            "mean_radial_error_m": 0.15345900697904347,
+            "end_course_x_m": 0.006604976453373159,
+            "stop_drift_m": 0.008137054385457886
+          },
+          "fallen": false,
+          "min_height_m": 0.2188881761392562,
+          "max_tilt_deg": 9.679913089394667
+        },
+        {
+          "seed": 715010,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0017408321986965,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.23411811561244655,
+            "exit_heading_error_deg": 7.398978798870158
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.47017340977402,
+            "angle_error_deg": 2.52982659022598,
+            "max_drift_m": 0.09756990628142873,
+            "seconds": 12.950000000000273
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.119999999996608,
+            "mean_radial_error_m": 0.1457548677000553,
+            "end_course_x_m": 0.006490272882028901,
+            "stop_drift_m": 0.008498021309726114
+          },
+          "fallen": false,
+          "min_height_m": 0.22019695320938254,
+          "max_tilt_deg": 9.977350522836419
+        },
+        {
+          "seed": 715011,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0030684384107587,
+            "seconds": 5.419999999999514,
+            "max_extent_from_center_m": 0.23677058939208873,
+            "exit_heading_error_deg": 6.946746218917945
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.16098627845457,
+            "angle_error_deg": 1.1609862784545726,
+            "max_drift_m": 0.07542075764723111,
+            "seconds": 11.090000000001304
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.4999999999963975,
+            "mean_radial_error_m": 0.21067949132464855,
+            "end_course_x_m": 0.013289098714764639,
+            "stop_drift_m": 0.020912717342581263
+          },
+          "fallen": false,
+          "min_height_m": 0.2188883540398597,
+          "max_tilt_deg": 9.944637243895531
+        }
+      ]
+    },
+    "stress": {
+      "episodes": 20,
+      "sdk_limits_applied": true,
+      "straight_successes": 19,
+      "turn_successes": 20,
+      "arc_successes": 20,
+      "arc_line_crossings": 20,
+      "full_successes": 19,
+      "falls": 0,
+      "mean_straight_extent_m": 0.29315636228196285,
+      "mean_straight_heading_error_deg": 6.204814332146553,
+      "mean_straight_time_s": 5.694499999999484,
+      "mean_max_tilt_deg": 9.73900125887981,
+      "mean_turn_drift_m": 0.11561760941957604,
+      "mean_turn_error_deg": 1.7914726480580725,
+      "mean_turn_time_s": 12.69700000000025,
+      "mean_radial_error_m": 0.17301855353933293,
+      "trials": [
+        {
+          "seed": 715100,
+          "direction": 1,
+          "friction": 0.700559896345998,
+          "damping": 0.7752592128092248,
+          "straight": {
+            "success": true,
+            "distance_m": 3.006191867013846,
+            "seconds": 4.609999999999603,
+            "max_extent_from_center_m": 0.2539848189899943,
+            "exit_heading_error_deg": 9.355457504253662
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 176.96081399652033,
+            "angle_error_deg": 3.0391860034796707,
+            "max_drift_m": 0.09676844413287206,
+            "seconds": 10.940000000001746
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 5.489999999996957,
+            "mean_radial_error_m": 0.24919513018303266,
+            "end_course_x_m": 0.0105917311151965,
+            "stop_drift_m": 0.018004283956108424
+          },
+          "fallen": false,
+          "min_height_m": 0.22267938564539663,
+          "max_tilt_deg": 8.516068434182802,
+          "conditions": {
+            "friction": 0.700559896345998,
+            "damping": 0.7752592128092248,
+            "payload_kg": 0.43273307857291987,
+            "payload_x_m": 0.15025701224230167,
+            "payload_y_m": -0.01123645709149454,
+            "gain": 1.0816109470237463,
+            "delay": false,
+            "push_n": 18.0601023297403,
+            "push_at_s": 2.057122208246573
+          }
+        },
+        {
+          "seed": 715101,
+          "direction": -1,
+          "friction": 0.6553690562025806,
+          "damping": 1.0530767291151748,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0032625430228785,
+            "seconds": 5.939999999999457,
+            "max_extent_from_center_m": 0.34322463371912465,
+            "exit_heading_error_deg": 2.538856745668765
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.03457726117412,
+            "angle_error_deg": 1.034577261174121,
+            "max_drift_m": 0.09561918423764737,
+            "seconds": 12.130000000000496
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.1099999999960595,
+            "mean_radial_error_m": 0.12988410072113496,
+            "end_course_x_m": 0.007514727360297357,
+            "stop_drift_m": 0.011274493935888941
+          },
+          "fallen": false,
+          "min_height_m": 0.21355379565969443,
+          "max_tilt_deg": 9.884276269873277,
+          "conditions": {
+            "friction": 0.6553690562025806,
+            "damping": 1.0530767291151748,
+            "payload_kg": 0.21041484813625572,
+            "payload_x_m": 0.0999845021315396,
+            "payload_y_m": -0.044408838947215035,
+            "gain": 0.8996037776383515,
+            "delay": false,
+            "push_n": 12.626650020429445,
+            "push_at_s": 2.0041795745583695
+          }
+        },
+        {
+          "seed": 715102,
+          "direction": 1,
+          "friction": 1.1322288354373908,
+          "damping": 0.8266768341234072,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0055655500117986,
+            "seconds": 4.829999999999579,
+            "max_extent_from_center_m": 0.22916837197360013,
+            "exit_heading_error_deg": 5.387481780637137
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 178.1035149134408,
+            "angle_error_deg": 1.8964850865592098,
+            "max_drift_m": 0.08296167659868636,
+            "seconds": 11.32000000000144
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 5.479999999996963,
+            "mean_radial_error_m": 0.2073229263396508,
+            "end_course_x_m": 0.012597606300629468,
+            "stop_drift_m": 0.01610426725436661
+          },
+          "fallen": false,
+          "min_height_m": 0.22423713053343208,
+          "max_tilt_deg": 9.488405290971938,
+          "conditions": {
+            "friction": 1.1322288354373908,
+            "damping": 0.8266768341234072,
+            "payload_kg": 0.1358984578811448,
+            "payload_x_m": 0.04429677168172974,
+            "payload_y_m": -0.0380208268581107,
+            "gain": 1.070058432005782,
+            "delay": false,
+            "push_n": 24.283433000716542,
+            "push_at_s": 2.4381284050692353
+          }
+        },
+        {
+          "seed": 715103,
+          "direction": -1,
+          "friction": 0.6168286873815244,
+          "damping": 0.8612159895448408,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0014687155154007,
+            "seconds": 6.079999999999441,
+            "max_extent_from_center_m": 0.2339255061372345,
+            "exit_heading_error_deg": 4.445723421366412
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.05951693472394,
+            "angle_error_deg": 1.0595169347239448,
+            "max_drift_m": 0.21005392211090165,
+            "seconds": 13.12999999999988
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 7.3499999999959265,
+            "mean_radial_error_m": 0.21109399384577787,
+            "end_course_x_m": 0.012027047878995719,
+            "stop_drift_m": 0.03200227711097014
+          },
+          "fallen": false,
+          "min_height_m": 0.20998988360551918,
+          "max_tilt_deg": 9.667237950212886,
+          "conditions": {
+            "friction": 0.6168286873815244,
+            "damping": 0.8612159895448408,
+            "payload_kg": 0.7074581147523358,
+            "payload_x_m": 0.04901816131279563,
+            "payload_y_m": 0.010561905416683101,
+            "gain": 0.8086846571007436,
+            "delay": false,
+            "push_n": 23.011586931962135,
+            "push_at_s": 2.9691895704451623
+          }
+        },
+        {
+          "seed": 715104,
+          "direction": 1,
+          "friction": 0.8651972528304146,
+          "damping": 1.1971901280291366,
+          "straight": {
+            "success": true,
+            "distance_m": 3.002388802124225,
+            "seconds": 6.0699999999994425,
+            "max_extent_from_center_m": 0.26630826929244983,
+            "exit_heading_error_deg": 5.251653129179219
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 180.1044994390847,
+            "angle_error_deg": 0.10449943908469095,
+            "max_drift_m": 0.12835102541964893,
+            "seconds": 15.019999999998838
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 7.179999999996021,
+            "mean_radial_error_m": 0.1901608855260873,
+            "end_course_x_m": 0.00588523773818129,
+            "stop_drift_m": 0.014341817987019249
+          },
+          "fallen": false,
+          "min_height_m": 0.2179979000714368,
+          "max_tilt_deg": 10.098786577829403,
+          "conditions": {
+            "friction": 0.8651972528304146,
+            "damping": 1.1971901280291366,
+            "payload_kg": 0.5150848660480953,
+            "payload_x_m": 0.09690482570281087,
+            "payload_y_m": 0.036419100978674776,
+            "gain": 1.0387502201091976,
+            "delay": true,
+            "push_n": 8.899418277773137,
+            "push_at_s": 2.427960554333297
+          }
+        },
+        {
+          "seed": 715105,
+          "direction": -1,
+          "friction": 1.078765597137375,
+          "damping": 1.001692145130702,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0042239338408003,
+            "seconds": 6.989999999999341,
+            "max_extent_from_center_m": 0.34590643695149664,
+            "exit_heading_error_deg": 14.064107472011257
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.7905592428486,
+            "angle_error_deg": 0.7905592428485875,
+            "max_drift_m": 0.16096162104858489,
+            "seconds": 15.109999999998028
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.63999999999637,
+            "mean_radial_error_m": 0.17498199603898576,
+            "end_course_x_m": 0.01554797446513005,
+            "stop_drift_m": 0.02149202332381962
+          },
+          "fallen": false,
+          "min_height_m": 0.20826983966996349,
+          "max_tilt_deg": 9.866164297503206,
+          "conditions": {
+            "friction": 1.078765597137375,
+            "damping": 1.001692145130702,
+            "payload_kg": 0.5970099982102045,
+            "payload_x_m": 0.15154084627463588,
+            "payload_y_m": 0.06676173050491455,
+            "gain": 0.801705509783178,
+            "delay": false,
+            "push_n": -13.748810775968554,
+            "push_at_s": 2.2480204342635988
+          }
+        },
+        {
+          "seed": 715106,
+          "direction": 1,
+          "friction": 0.6006228763411543,
+          "damping": 0.8488933951778957,
+          "straight": {
+            "success": false,
+            "distance_m": 3.003416481794587,
+            "seconds": 4.929999999999568,
+            "max_extent_from_center_m": 0.42556903758899545,
+            "exit_heading_error_deg": 1.4367953432448075
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 176.97502768356114,
+            "angle_error_deg": 3.0249723164388627,
+            "max_drift_m": 0.1673399066413057,
+            "seconds": 11.640000000001216
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.019999999996664,
+            "mean_radial_error_m": 0.13048638020828338,
+            "end_course_x_m": 0.0055772730514166155,
+            "stop_drift_m": 0.010546975512990409
+          },
+          "fallen": false,
+          "min_height_m": 0.22086111022662985,
+          "max_tilt_deg": 8.928316859306493,
+          "conditions": {
+            "friction": 0.6006228763411543,
+            "damping": 0.8488933951778957,
+            "payload_kg": 0.2839297390168425,
+            "payload_x_m": 0.09053801847749889,
+            "payload_y_m": -0.047950202176318235,
+            "gain": 1.014834719998695,
+            "delay": false,
+            "push_n": 17.500080291054317,
+            "push_at_s": 2.979162195144454
+          }
+        },
+        {
+          "seed": 715107,
+          "direction": -1,
+          "friction": 0.91350474743666,
+          "damping": 1.0293445918750392,
+          "straight": {
+            "success": true,
+            "distance_m": 3.002056193059128,
+            "seconds": 6.539999999999391,
+            "max_extent_from_center_m": 0.22337439142429527,
+            "exit_heading_error_deg": 6.2457514809257475
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.932536176491,
+            "angle_error_deg": 0.9325361764909985,
+            "max_drift_m": 0.09684423569683663,
+            "seconds": 13.759999999999176
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 7.979999999995577,
+            "mean_radial_error_m": 0.18662810045200548,
+            "end_course_x_m": 0.0032647084424222523,
+            "stop_drift_m": 0.027712481663290506
+          },
+          "fallen": false,
+          "min_height_m": 0.21064167725790797,
+          "max_tilt_deg": 9.708205348217694,
+          "conditions": {
+            "friction": 0.91350474743666,
+            "damping": 1.0293445918750392,
+            "payload_kg": 0.2882097107864643,
+            "payload_x_m": 0.10003546233782636,
+            "payload_y_m": 0.006121644412338548,
+            "gain": 0.8304909975139617,
+            "delay": false,
+            "push_n": 8.579783484949449,
+            "push_at_s": 2.4153866175461776
+          }
+        },
+        {
+          "seed": 715108,
+          "direction": 1,
+          "friction": 0.8893026535257222,
+          "damping": 0.9829239276392712,
+          "straight": {
+            "success": true,
+            "distance_m": 3.004281944425933,
+            "seconds": 5.099999999999549,
+            "max_extent_from_center_m": 0.28762064221466604,
+            "exit_heading_error_deg": 1.7603112445781124
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 178.81816700101103,
+            "angle_error_deg": 1.1818329989889662,
+            "max_drift_m": 0.09449018699026505,
+            "seconds": 12.340000000000753
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 5.779999999996797,
+            "mean_radial_error_m": 0.18465145181940995,
+            "end_course_x_m": 0.0066470629032584815,
+            "stop_drift_m": 0.011091128168668698
+          },
+          "fallen": false,
+          "min_height_m": 0.22359944783708566,
+          "max_tilt_deg": 9.27625027985557,
+          "conditions": {
+            "friction": 0.8893026535257222,
+            "damping": 0.9829239276392712,
+            "payload_kg": 0.13062201479861027,
+            "payload_x_m": 0.0769238900781228,
+            "payload_y_m": 0.048910680205859314,
+            "gain": 1.0682216634741697,
+            "delay": false,
+            "push_n": 18.600295368695477,
+            "push_at_s": 1.953481965763204
+          }
+        },
+        {
+          "seed": 715109,
+          "direction": -1,
+          "friction": 0.6838107738619965,
+          "damping": 0.8267161632792412,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0017309564547237,
+            "seconds": 5.4799999999995075,
+            "max_extent_from_center_m": 0.2911702721346507,
+            "exit_heading_error_deg": 2.980407004076843
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.95038873366826,
+            "angle_error_deg": 0.9503887336682624,
+            "max_drift_m": 0.0736606823775904,
+            "seconds": 11.760000000000906
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.36999999999647,
+            "mean_radial_error_m": 0.11611718397563668,
+            "end_course_x_m": 0.007310299866969956,
+            "stop_drift_m": 0.010023183462875835
+          },
+          "fallen": false,
+          "min_height_m": 0.2138267960015829,
+          "max_tilt_deg": 9.50044842929914,
+          "conditions": {
+            "friction": 0.6838107738619965,
+            "damping": 0.8267161632792412,
+            "payload_kg": 0.715554387120056,
+            "payload_x_m": 0.034869046766920875,
+            "payload_y_m": -0.04749689414516427,
+            "gain": 0.890481771177557,
+            "delay": false,
+            "push_n": -21.513165399408724,
+            "push_at_s": 2.0300395048051345
+          }
+        },
+        {
+          "seed": 715110,
+          "direction": 1,
+          "friction": 0.9981969499517954,
+          "damping": 1.0217992904498205,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0029887843209795,
+            "seconds": 6.299999999999417,
+            "max_extent_from_center_m": 0.2496044362050882,
+            "exit_heading_error_deg": 11.446557318203414
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.8672921991629,
+            "angle_error_deg": 2.132707800837096,
+            "max_drift_m": 0.1377455386229084,
+            "seconds": 15.21999999999858
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.079999999996076,
+            "mean_radial_error_m": 0.14542765740900915,
+            "end_course_x_m": 0.005376239867260233,
+            "stop_drift_m": 0.009491522073690223
+          },
+          "fallen": false,
+          "min_height_m": 0.21543188115824588,
+          "max_tilt_deg": 10.1819038472355,
+          "conditions": {
+            "friction": 0.9981969499517954,
+            "damping": 1.0217992904498205,
+            "payload_kg": 0.2553940519144825,
+            "payload_x_m": 0.09217796921500615,
+            "payload_y_m": 0.030617230844280377,
+            "gain": 0.9109785016895323,
+            "delay": true,
+            "push_n": -9.18856890164681,
+            "push_at_s": 2.74164447107361
+          }
+        },
+        {
+          "seed": 715111,
+          "direction": -1,
+          "friction": 1.1484559051769558,
+          "damping": 0.9870885555900694,
+          "straight": {
+            "success": true,
+            "distance_m": 3.005606061096542,
+            "seconds": 5.159999999999543,
+            "max_extent_from_center_m": 0.23998777668529092,
+            "exit_heading_error_deg": 8.780327966461188
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.0266865179808,
+            "angle_error_deg": 1.0266865179808065,
+            "max_drift_m": 0.09713846216632102,
+            "seconds": 10.69000000000164
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.439999999996431,
+            "mean_radial_error_m": 0.1862232438728898,
+            "end_course_x_m": 0.0033060713739567872,
+            "stop_drift_m": 0.0034422841468342603
+          },
+          "fallen": false,
+          "min_height_m": 0.22135457514423773,
+          "max_tilt_deg": 9.937152984507492,
+          "conditions": {
+            "friction": 1.1484559051769558,
+            "damping": 0.9870885555900694,
+            "payload_kg": 0.3368421952917625,
+            "payload_x_m": 0.08219342282548178,
+            "payload_y_m": -0.009206459142561255,
+            "gain": 1.0894061416839818,
+            "delay": false,
+            "push_n": 15.557139780066855,
+            "push_at_s": 2.247218234751001
+          }
+        },
+        {
+          "seed": 715112,
+          "direction": 1,
+          "friction": 1.2495619417243318,
+          "damping": 1.0575311143398072,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0004353299441155,
+            "seconds": 6.879999999999353,
+            "max_extent_from_center_m": 0.2496648881570458,
+            "exit_heading_error_deg": 10.64771170200598
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.81801245616074,
+            "angle_error_deg": 2.1819875438392557,
+            "max_drift_m": 0.21916350969872261,
+            "seconds": 15.579999999997865
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 9.649999999999466,
+            "mean_radial_error_m": 0.19835446691807795,
+            "end_course_x_m": -0.005987581201497664,
+            "stop_drift_m": 0.026514146969430084
+          },
+          "fallen": false,
+          "min_height_m": 0.21405187872921647,
+          "max_tilt_deg": 9.675137377985365,
+          "conditions": {
+            "friction": 1.2495619417243318,
+            "damping": 1.0575311143398072,
+            "payload_kg": 0.2800569920613423,
+            "payload_x_m": 0.11029859688267822,
+            "payload_y_m": -0.004070556473066908,
+            "gain": 0.8310082348602954,
+            "delay": false,
+            "push_n": -16.714818072456296,
+            "push_at_s": 2.1359517459816884
+          }
+        },
+        {
+          "seed": 715113,
+          "direction": -1,
+          "friction": 0.623410095226964,
+          "damping": 1.0606908575576743,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0013845366647787,
+            "seconds": 5.7799999999994744,
+            "max_extent_from_center_m": 0.35324329128232695,
+            "exit_heading_error_deg": 0.7288955413778638
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.93591835314754,
+            "angle_error_deg": 1.9359183531475423,
+            "max_drift_m": 0.07914533745526983,
+            "seconds": 11.660000000000828
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.129999999996048,
+            "mean_radial_error_m": 0.12976472619323848,
+            "end_course_x_m": 0.012352277783447625,
+            "stop_drift_m": 0.01880206226247163
+          },
+          "fallen": false,
+          "min_height_m": 0.21522649779411052,
+          "max_tilt_deg": 9.799886902333373,
+          "conditions": {
+            "friction": 0.623410095226964,
+            "damping": 1.0606908575576743,
+            "payload_kg": 0.27292648864682556,
+            "payload_x_m": 0.05088061889939341,
+            "payload_y_m": -0.05385898830838662,
+            "gain": 0.9316269792350048,
+            "delay": false,
+            "push_n": 24.876025133686248,
+            "push_at_s": 2.517977717828057
+          }
+        },
+        {
+          "seed": 715114,
+          "direction": 1,
+          "friction": 0.9606676520104916,
+          "damping": 1.28618166414332,
+          "straight": {
+            "success": true,
+            "distance_m": 3.002179996454846,
+            "seconds": 5.6799999999994855,
+            "max_extent_from_center_m": 0.36055393783877626,
+            "exit_heading_error_deg": 5.881588910354057
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 178.008095391899,
+            "angle_error_deg": 1.9919046081010094,
+            "max_drift_m": 0.07253325595339359,
+            "seconds": 13.00000000000013
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.36999999999647,
+            "mean_radial_error_m": 0.12145648586732313,
+            "end_course_x_m": 0.0069728142192587075,
+            "stop_drift_m": 0.010406446780920594
+          },
+          "fallen": false,
+          "min_height_m": 0.2218609393449278,
+          "max_tilt_deg": 9.147265759870209,
+          "conditions": {
+            "friction": 0.9606676520104916,
+            "damping": 1.28618166414332,
+            "payload_kg": 0.5680984475150159,
+            "payload_x_m": 0.005999113452566981,
+            "payload_y_m": 0.008621574630950049,
+            "gain": 1.1076032186293374,
+            "delay": false,
+            "push_n": -12.302363582617918,
+            "push_at_s": 1.8829424333686011
+          }
+        },
+        {
+          "seed": 715115,
+          "direction": -1,
+          "friction": 1.1596680293054824,
+          "damping": 0.8316538826173374,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0061663977462656,
+            "seconds": 5.349999999999522,
+            "max_extent_from_center_m": 0.23809279452179405,
+            "exit_heading_error_deg": 12.208449025587075
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -182.05916491864178,
+            "angle_error_deg": 2.059164918641784,
+            "max_drift_m": 0.08546324216542148,
+            "seconds": 11.140000000001308
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 7.039999999996098,
+            "mean_radial_error_m": 0.19346600726720597,
+            "end_course_x_m": -0.01031245717844731,
+            "stop_drift_m": 0.009580250382494437
+          },
+          "fallen": false,
+          "min_height_m": 0.21716627307946387,
+          "max_tilt_deg": 11.65341163566362,
+          "conditions": {
+            "friction": 1.1596680293054824,
+            "damping": 0.8316538826173374,
+            "payload_kg": 0.6034390637436848,
+            "payload_x_m": -0.019688720127152223,
+            "payload_y_m": -0.04138016380576394,
+            "gain": 1.0365815026823837,
+            "delay": true,
+            "push_n": -24.99461809816744,
+            "push_at_s": 2.4475291681606057
+          }
+        },
+        {
+          "seed": 715116,
+          "direction": 1,
+          "friction": 1.1184192942822375,
+          "damping": 1.1299838705639023,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0050952653484235,
+            "seconds": 5.539999999999501,
+            "max_extent_from_center_m": 0.2648081595142945,
+            "exit_heading_error_deg": 6.136937560464145
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 176.97047797828515,
+            "angle_error_deg": 3.029522021714854,
+            "max_drift_m": 0.07322356714211352,
+            "seconds": 12.580000000000425
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.579999999996353,
+            "mean_radial_error_m": 0.20615944104939307,
+            "end_course_x_m": -0.0105578857363146,
+            "stop_drift_m": 0.022342139175584943
+          },
+          "fallen": false,
+          "min_height_m": 0.22182769314439077,
+          "max_tilt_deg": 9.437788541364627,
+          "conditions": {
+            "friction": 1.1184192942822375,
+            "damping": 1.1299838705639023,
+            "payload_kg": 0.29457601464937244,
+            "payload_x_m": -0.008003492485728922,
+            "payload_y_m": -0.0543887131122429,
+            "gain": 1.0658123965173405,
+            "delay": false,
+            "push_n": 21.275388505223148,
+            "push_at_s": 2.789164015832668
+          }
+        },
+        {
+          "seed": 715117,
+          "direction": -1,
+          "friction": 0.5666678184343823,
+          "damping": 0.8027014784659208,
+          "straight": {
+            "success": true,
+            "distance_m": 3.000378930994031,
+            "seconds": 5.269999999999531,
+            "max_extent_from_center_m": 0.3978094786022642,
+            "exit_heading_error_deg": 2.2371542396421686
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.3011576461935,
+            "angle_error_deg": 1.3011576461935022,
+            "max_drift_m": 0.12478894318864263,
+            "seconds": 11.460000000001166
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.449999999996425,
+            "mean_radial_error_m": 0.09955999672208592,
+            "end_course_x_m": 0.0032321666157492835,
+            "stop_drift_m": 0.008447106700881345
+          },
+          "fallen": false,
+          "min_height_m": 0.21547762830845404,
+          "max_tilt_deg": 10.02353415670646,
+          "conditions": {
+            "friction": 0.5666678184343823,
+            "damping": 0.8027014784659208,
+            "payload_kg": 0.324227983887622,
+            "payload_x_m": 0.00047729771229297266,
+            "payload_y_m": -0.00820168676141083,
+            "gain": 0.8989815510174612,
+            "delay": false,
+            "push_n": -27.784743581183694,
+            "push_at_s": 1.768759176150059
+          }
+        },
+        {
+          "seed": 715118,
+          "direction": 1,
+          "friction": 0.9697822778711964,
+          "damping": 0.9356076172570853,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0043599374431507,
+            "seconds": 5.259999999999532,
+            "max_extent_from_center_m": 0.2693532228105232,
+            "exit_heading_error_deg": 8.183151534915812
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 176.78280377454914,
+            "angle_error_deg": 3.217196225450863,
+            "max_drift_m": 0.13157462411182894,
+            "seconds": 13.240000000000183
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 5.889999999996736,
+            "mean_radial_error_m": 0.13044285072052253,
+            "end_course_x_m": 0.00121902021477327,
+            "stop_drift_m": 0.02193649229335675
+          },
+          "fallen": false,
+          "min_height_m": 0.2205532542399019,
+          "max_tilt_deg": 10.51275000277252,
+          "conditions": {
+            "friction": 0.9697822778711964,
+            "damping": 0.9356076172570853,
+            "payload_kg": 0.2875317312953969,
+            "payload_x_m": 0.14846352260864223,
+            "payload_y_m": 0.06954802694288847,
+            "gain": 1.1063847159398996,
+            "delay": true,
+            "push_n": -28.82940295600251,
+            "push_at_s": 2.8453541837910734
+          }
+        },
+        {
+          "seed": 715119,
+          "direction": -1,
+          "friction": 0.7923493983817668,
+          "damping": 1.1679761558680601,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0023534120802458,
+            "seconds": 6.099999999999439,
+            "max_extent_from_center_m": 0.3397568795953453,
+            "exit_heading_error_deg": 4.378967717977388
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -182.93865313179742,
+            "angle_error_deg": 2.938653131797423,
+            "max_drift_m": 0.0845248226325597,
+            "seconds": 12.220000000000375
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.9799999999961315,
+            "mean_radial_error_m": 0.26899404565690777,
+            "end_course_x_m": 0.019585664825291366,
+            "stop_drift_m": 0.03567501987392428
+          },
+          "fallen": false,
+          "min_height_m": 0.21510082434693809,
+          "max_tilt_deg": 9.477034231904634,
+          "conditions": {
+            "friction": 0.7923493983817668,
+            "damping": 1.1679761558680601,
+            "payload_kg": 0.14134421494597676,
+            "payload_x_m": 0.010378198254990475,
+            "payload_y_m": -0.0544400790772562,
+            "gain": 0.9343353736849276,
+            "delay": false,
+            "push_n": -26.638380251614066,
+            "push_at_s": 3.0779508291091178
+          }
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "nominal": {
+      "episodes": 12,
+      "sdk_limits_applied": true,
+      "straight_successes": 12,
+      "turn_successes": 12,
+      "arc_successes": 12,
+      "arc_line_crossings": 12,
+      "full_successes": 12,
+      "falls": 0,
+      "mean_straight_extent_m": 0.24008640441527232,
+      "mean_straight_heading_error_deg": 5.62538204263993,
+      "mean_straight_time_s": 5.45749999999951,
+      "mean_max_tilt_deg": 9.71804503045117,
+      "mean_turn_drift_m": 0.09864396884470016,
+      "mean_turn_error_deg": 1.651730099638281,
+      "mean_turn_time_s": 12.182500000000681,
+      "mean_radial_error_m": 0.17442922693252802,
+      "trials": [
+        {
+          "seed": 715000,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.002297649798538,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.23931448541497505,
+            "exit_heading_error_deg": 5.6953304315134625
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.62059507048994,
+            "angle_error_deg": 2.379404929510059,
+            "max_drift_m": 0.11751047721101175,
+            "seconds": 13.60999999999989
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.239999999996542,
+            "mean_radial_error_m": 0.188786086373633,
+            "end_course_x_m": -0.012936226738107404,
+            "stop_drift_m": 0.01959033481279491
+          },
+          "fallen": false,
+          "min_height_m": 0.22000678989645683,
+          "max_tilt_deg": 9.432854601299585
+        },
+        {
+          "seed": 715001,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0001106081862723,
+            "seconds": 5.449999999999511,
+            "max_extent_from_center_m": 0.23452644336079628,
+            "exit_heading_error_deg": 5.33094530533528
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.9229074775412,
+            "angle_error_deg": 0.9229074775412016,
+            "max_drift_m": 0.07980508146888285,
+            "seconds": 10.760000000001472
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.179999999996575,
+            "mean_radial_error_m": 0.16624383363669498,
+            "end_course_x_m": 0.01453557420769368,
+            "stop_drift_m": 0.015263888685416078
+          },
+          "fallen": false,
+          "min_height_m": 0.21880042902851343,
+          "max_tilt_deg": 9.81454932082034
+        },
+        {
+          "seed": 715002,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0031241524440135,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.24044023778453444,
+            "exit_heading_error_deg": 5.60576578903672
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.62052510936473,
+            "angle_error_deg": 2.379474890635265,
+            "max_drift_m": 0.1175108830835011,
+            "seconds": 13.60999999999989
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.059999999996641,
+            "mean_radial_error_m": 0.14861353708071562,
+            "end_course_x_m": 0.0046303650933566054,
+            "stop_drift_m": 0.009121645391517958
+          },
+          "fallen": false,
+          "min_height_m": 0.21922796716722492,
+          "max_tilt_deg": 9.583130130073204
+        },
+        {
+          "seed": 715003,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.005880789733266,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.24219682649794705,
+            "exit_heading_error_deg": 5.247328216655848
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.92569165778434,
+            "angle_error_deg": 0.9256916577843413,
+            "max_drift_m": 0.07975468128899184,
+            "seconds": 10.750000000001474
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.5199999999963865,
+            "mean_radial_error_m": 0.19428117883504142,
+            "end_course_x_m": 0.004624328860760749,
+            "stop_drift_m": 0.013817066460678462
+          },
+          "fallen": false,
+          "min_height_m": 0.21880040683707294,
+          "max_tilt_deg": 10.011600939982058
+        },
+        {
+          "seed": 715004,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0048012077952313,
+            "seconds": 5.449999999999511,
+            "max_extent_from_center_m": 0.27249893530115615,
+            "exit_heading_error_deg": 4.428829630245764
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.6223925908504,
+            "angle_error_deg": 2.37760740914959,
+            "max_drift_m": 0.11756090674717418,
+            "seconds": 13.619999999999887
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.199999999996564,
+            "mean_radial_error_m": 0.1867134162462179,
+            "end_course_x_m": 0.002512234730435064,
+            "stop_drift_m": 0.012738210914032613
+          },
+          "fallen": false,
+          "min_height_m": 0.22000679177357457,
+          "max_tilt_deg": 8.983290687041166
+        },
+        {
+          "seed": 715005,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0023228240918463,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.22800547592831574,
+            "exit_heading_error_deg": 6.058298964935699
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.92494721911297,
+            "angle_error_deg": 0.9249472191129655,
+            "max_drift_m": 0.07975062067164541,
+            "seconds": 10.750000000001474
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.159999999996586,
+            "mean_radial_error_m": 0.16512219368747336,
+            "end_course_x_m": 0.019039212981252975,
+            "stop_drift_m": 0.022360452630247045
+          },
+          "fallen": false,
+          "min_height_m": 0.21880062550667237,
+          "max_tilt_deg": 10.302481774265269
+        },
+        {
+          "seed": 715006,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.00417012128776,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.23499326986453123,
+            "exit_heading_error_deg": 6.223968760772372
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.6209817773388,
+            "angle_error_deg": 2.3790182226611876,
+            "max_drift_m": 0.1175079209371542,
+            "seconds": 13.60999999999989
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.049999999996647,
+            "mean_radial_error_m": 0.14808983906353318,
+            "end_course_x_m": 0.00990159349038796,
+            "stop_drift_m": 0.01379129995993118
+          },
+          "fallen": false,
+          "min_height_m": 0.21922796219262616,
+          "max_tilt_deg": 9.362874813832985
+        },
+        {
+          "seed": 715007,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.004785118975519,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.23392929293409373,
+            "exit_heading_error_deg": 5.955601036398728
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.9250544466906,
+            "angle_error_deg": 0.9250544466906092,
+            "max_drift_m": 0.0797511622076759,
+            "seconds": 10.750000000001474
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.54999999999637,
+            "mean_radial_error_m": 0.19579225979479775,
+            "end_course_x_m": 0.0034508462104754457,
+            "stop_drift_m": 0.015473246335621095
+          },
+          "fallen": false,
+          "min_height_m": 0.21880059328129617,
+          "max_tilt_deg": 9.692887923559368
+        },
+        {
+          "seed": 715008,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0014138272192774,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.23612868919718485,
+            "exit_heading_error_deg": 5.783472734599941
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.62065033459234,
+            "angle_error_deg": 2.379349665407659,
+            "max_drift_m": 0.11751003309674556,
+            "seconds": 13.60999999999989
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.239999999996542,
+            "mean_radial_error_m": 0.18878604678539554,
+            "end_course_x_m": -0.012162271378984374,
+            "stop_drift_m": 0.019590336481256326
+          },
+          "fallen": false,
+          "min_height_m": 0.22000679272004922,
+          "max_tilt_deg": 9.744469449139645
+        },
+        {
+          "seed": 715009,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0024348375532814,
+            "seconds": 5.449999999999511,
+            "max_extent_from_center_m": 0.2581063797323883,
+            "exit_heading_error_deg": 4.78406754356063
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.92338620874975,
+            "angle_error_deg": 0.9233862087497471,
+            "max_drift_m": 0.07980780391152338,
+            "seconds": 10.760000000001472
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.199999999996564,
+            "mean_radial_error_m": 0.16736315944002347,
+            "end_course_x_m": 0.011619165534991515,
+            "stop_drift_m": 0.012466262835684043
+          },
+          "fallen": false,
+          "min_height_m": 0.21880027670545793,
+          "max_tilt_deg": 9.692875216078717
+        },
+        {
+          "seed": 715010,
+          "direction": 1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.001706755091343,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.23393455866662943,
+            "exit_heading_error_deg": 6.458206631874488
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.62114785764393,
+            "angle_error_deg": 2.3788521423560667,
+            "max_drift_m": 0.1175068007941235,
+            "seconds": 13.60999999999989
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.0399999999966525,
+            "mean_radial_error_m": 0.14756700528799982,
+            "end_course_x_m": 0.005227666588893563,
+            "stop_drift_m": 0.010757702532117153
+          },
+          "fallen": false,
+          "min_height_m": 0.21922796735916328,
+          "max_tilt_deg": 10.004668387982084
+        },
+        {
+          "seed": 715011,
+          "direction": -1,
+          "friction": 1.0,
+          "damping": 1.0,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0033459088377756,
+            "seconds": 5.45999999999951,
+            "max_extent_from_center_m": 0.22696225830071542,
+            "exit_heading_error_deg": 5.932769466750227
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.92506692606068,
+            "angle_error_deg": 0.9250669260606799,
+            "max_drift_m": 0.07975125471797218,
+            "seconds": 10.750000000001474
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.54999999999637,
+            "mean_radial_error_m": 0.1957921669588101,
+            "end_course_x_m": 0.0015103292541222542,
+            "stop_drift_m": 0.015473246509518274
+          },
+          "fallen": false,
+          "min_height_m": 0.21880059237345095,
+          "max_tilt_deg": 9.990857121339634
+        }
+      ]
+    },
+    "stress": {
+      "episodes": 20,
+      "sdk_limits_applied": true,
+      "straight_successes": 19,
+      "turn_successes": 20,
+      "arc_successes": 20,
+      "arc_line_crossings": 20,
+      "full_successes": 19,
+      "falls": 0,
+      "mean_straight_extent_m": 0.28197078693114436,
+      "mean_straight_heading_error_deg": 5.412974569648646,
+      "mean_straight_time_s": 5.73799999999948,
+      "mean_max_tilt_deg": 9.804801574436624,
+      "mean_turn_drift_m": 0.13753384218880257,
+      "mean_turn_error_deg": 1.4884981495692116,
+      "mean_turn_time_s": 12.843500000000144,
+      "mean_radial_error_m": 0.16845533120390807,
+      "trials": [
+        {
+          "seed": 715100,
+          "direction": 1,
+          "friction": 0.700559896345998,
+          "damping": 0.7752592128092248,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0055557336984213,
+            "seconds": 4.6399999999996,
+            "max_extent_from_center_m": 0.2417569202883079,
+            "exit_heading_error_deg": 6.0669874638936205
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 181.68280342625746,
+            "angle_error_deg": 1.6828034262574647,
+            "max_drift_m": 0.12286751282653179,
+            "seconds": 11.38000000000149
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 5.459999999996974,
+            "mean_radial_error_m": 0.22363067132214695,
+            "end_course_x_m": 0.009808068667984412,
+            "stop_drift_m": 0.01609939485301168
+          },
+          "fallen": false,
+          "min_height_m": 0.22376477877590478,
+          "max_tilt_deg": 8.592758950964365,
+          "conditions": {
+            "friction": 0.700559896345998,
+            "damping": 0.7752592128092248,
+            "payload_kg": 0.43273307857291987,
+            "payload_x_m": 0.15025701224230167,
+            "payload_y_m": -0.01123645709149454,
+            "gain": 1.0816109470237463,
+            "delay": false,
+            "push_n": 18.0601023297403,
+            "push_at_s": 2.057122208246573
+          }
+        },
+        {
+          "seed": 715101,
+          "direction": -1,
+          "friction": 0.6553690562025806,
+          "damping": 1.0530767291151748,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0027138270077964,
+            "seconds": 5.979999999999452,
+            "max_extent_from_center_m": 0.323185552428773,
+            "exit_heading_error_deg": 0.3967989226177264
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.87503257012546,
+            "angle_error_deg": 0.8750325701254553,
+            "max_drift_m": 0.1277714255061612,
+            "seconds": 11.790000000000667
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.269999999995971,
+            "mean_radial_error_m": 0.14947603680943805,
+            "end_course_x_m": 0.019466167125094237,
+            "stop_drift_m": 0.022130750855720593
+          },
+          "fallen": false,
+          "min_height_m": 0.21348603010517747,
+          "max_tilt_deg": 9.934329879538224,
+          "conditions": {
+            "friction": 0.6553690562025806,
+            "damping": 1.0530767291151748,
+            "payload_kg": 0.21041484813625572,
+            "payload_x_m": 0.0999845021315396,
+            "payload_y_m": -0.044408838947215035,
+            "gain": 0.8996037776383515,
+            "delay": false,
+            "push_n": 12.626650020429445,
+            "push_at_s": 2.0041795745583695
+          }
+        },
+        {
+          "seed": 715102,
+          "direction": 1,
+          "friction": 1.1322288354373908,
+          "damping": 0.8266768341234072,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0046602510280205,
+            "seconds": 4.869999999999575,
+            "max_extent_from_center_m": 0.22465751790351854,
+            "exit_heading_error_deg": 7.194970053769212
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 178.00809645689455,
+            "angle_error_deg": 1.991903543105451,
+            "max_drift_m": 0.07388812899423992,
+            "seconds": 11.860000000001122
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 5.499999999996952,
+            "mean_radial_error_m": 0.19170133514644583,
+            "end_course_x_m": 0.013276228440750935,
+            "stop_drift_m": 0.016952956031292446
+          },
+          "fallen": false,
+          "min_height_m": 0.22223721818641662,
+          "max_tilt_deg": 9.529592928137628,
+          "conditions": {
+            "friction": 1.1322288354373908,
+            "damping": 0.8266768341234072,
+            "payload_kg": 0.1358984578811448,
+            "payload_x_m": 0.04429677168172974,
+            "payload_y_m": -0.0380208268581107,
+            "gain": 1.070058432005782,
+            "delay": false,
+            "push_n": 24.283433000716542,
+            "push_at_s": 2.4381284050692353
+          }
+        },
+        {
+          "seed": 715103,
+          "direction": -1,
+          "friction": 0.6168286873815244,
+          "damping": 0.8612159895448408,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0032838985583497,
+            "seconds": 6.129999999999436,
+            "max_extent_from_center_m": 0.233615696140578,
+            "exit_heading_error_deg": 2.758984546901397
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.03965305349018,
+            "angle_error_deg": 1.0396530534901842,
+            "max_drift_m": 0.22331468576661556,
+            "seconds": 12.680000000000106
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 7.389999999995904,
+            "mean_radial_error_m": 0.20021072569639153,
+            "end_course_x_m": 0.008718169445715032,
+            "stop_drift_m": 0.018345288257898697
+          },
+          "fallen": false,
+          "min_height_m": 0.2100821642849322,
+          "max_tilt_deg": 9.609887226186942,
+          "conditions": {
+            "friction": 0.6168286873815244,
+            "damping": 0.8612159895448408,
+            "payload_kg": 0.7074581147523358,
+            "payload_x_m": 0.04901816131279563,
+            "payload_y_m": 0.010561905416683101,
+            "gain": 0.8086846571007436,
+            "delay": false,
+            "push_n": 23.011586931962135,
+            "push_at_s": 2.9691895704451623
+          }
+        },
+        {
+          "seed": 715104,
+          "direction": 1,
+          "friction": 0.8651972528304146,
+          "damping": 1.1971901280291366,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0036478664370057,
+            "seconds": 6.129999999999436,
+            "max_extent_from_center_m": 0.2309357104393125,
+            "exit_heading_error_deg": 4.697185701943227
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 177.27088171292752,
+            "angle_error_deg": 2.729118287072481,
+            "max_drift_m": 0.1965952681135927,
+            "seconds": 15.949999999998294
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.779999999996242,
+            "mean_radial_error_m": 0.16745967011479698,
+            "end_course_x_m": 0.0018711298928320917,
+            "stop_drift_m": 0.006917949856667849
+          },
+          "fallen": false,
+          "min_height_m": 0.21721123711379373,
+          "max_tilt_deg": 10.178200193659166,
+          "conditions": {
+            "friction": 0.8651972528304146,
+            "damping": 1.1971901280291366,
+            "payload_kg": 0.5150848660480953,
+            "payload_x_m": 0.09690482570281087,
+            "payload_y_m": 0.036419100978674776,
+            "gain": 1.0387502201091976,
+            "delay": true,
+            "push_n": 8.899418277773137,
+            "push_at_s": 2.427960554333297
+          }
+        },
+        {
+          "seed": 715105,
+          "direction": -1,
+          "friction": 1.078765597137375,
+          "damping": 1.001692145130702,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0000142480115373,
+            "seconds": 7.039999999999353,
+            "max_extent_from_center_m": 0.35223282703758607,
+            "exit_heading_error_deg": 14.354373740690095
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.05643851667736,
+            "angle_error_deg": 1.0564385166773604,
+            "max_drift_m": 0.17599116066513948,
+            "seconds": 14.42999999999836
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.82999999999566,
+            "mean_radial_error_m": 0.18673858766660584,
+            "end_course_x_m": 0.03294693951688497,
+            "stop_drift_m": 0.03597299006883189
+          },
+          "fallen": false,
+          "min_height_m": 0.20863754589695896,
+          "max_tilt_deg": 9.909591152841282,
+          "conditions": {
+            "friction": 1.078765597137375,
+            "damping": 1.001692145130702,
+            "payload_kg": 0.5970099982102045,
+            "payload_x_m": 0.15154084627463588,
+            "payload_y_m": 0.06676173050491455,
+            "gain": 0.801705509783178,
+            "delay": false,
+            "push_n": -13.748810775968554,
+            "push_at_s": 2.2480204342635988
+          }
+        },
+        {
+          "seed": 715106,
+          "direction": 1,
+          "friction": 0.6006228763411543,
+          "damping": 0.8488933951778957,
+          "straight": {
+            "success": false,
+            "distance_m": 3.0033053603211064,
+            "seconds": 4.959999999999565,
+            "max_extent_from_center_m": 0.4043769888841285,
+            "exit_heading_error_deg": 1.0939851028790626
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 176.97514082132523,
+            "angle_error_deg": 3.024859178674774,
+            "max_drift_m": 0.1756034235113672,
+            "seconds": 12.250000000000865
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 5.959999999996697,
+            "mean_radial_error_m": 0.1105260448264722,
+            "end_course_x_m": 0.01882259963949373,
+            "stop_drift_m": 0.026029892098014797
+          },
+          "fallen": false,
+          "min_height_m": 0.2180065452231025,
+          "max_tilt_deg": 8.858977699590412,
+          "conditions": {
+            "friction": 0.6006228763411543,
+            "damping": 0.8488933951778957,
+            "payload_kg": 0.2839297390168425,
+            "payload_x_m": 0.09053801847749889,
+            "payload_y_m": -0.047950202176318235,
+            "gain": 1.014834719998695,
+            "delay": false,
+            "push_n": 17.500080291054317,
+            "push_at_s": 2.979162195144454
+          }
+        },
+        {
+          "seed": 715107,
+          "direction": -1,
+          "friction": 0.91350474743666,
+          "damping": 1.0293445918750392,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0019329418223615,
+            "seconds": 6.589999999999385,
+            "max_extent_from_center_m": 0.22325616439565277,
+            "exit_heading_error_deg": 6.618434863258055
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.89056882110208,
+            "angle_error_deg": 0.8905688211020788,
+            "max_drift_m": 0.1356986438574899,
+            "seconds": 13.449999999999303
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 8.189999999995461,
+            "mean_radial_error_m": 0.1831006346512462,
+            "end_course_x_m": 0.00827815258484473,
+            "stop_drift_m": 0.020023740696277537
+          },
+          "fallen": false,
+          "min_height_m": 0.21026004859507855,
+          "max_tilt_deg": 9.759371682877472,
+          "conditions": {
+            "friction": 0.91350474743666,
+            "damping": 1.0293445918750392,
+            "payload_kg": 0.2882097107864643,
+            "payload_x_m": 0.10003546233782636,
+            "payload_y_m": 0.006121644412338548,
+            "gain": 0.8304909975139617,
+            "delay": false,
+            "push_n": 8.579783484949449,
+            "push_at_s": 2.4153866175461776
+          }
+        },
+        {
+          "seed": 715108,
+          "direction": 1,
+          "friction": 0.8893026535257222,
+          "damping": 0.9829239276392712,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0004788093066193,
+            "seconds": 5.129999999999546,
+            "max_extent_from_center_m": 0.26228286378737864,
+            "exit_heading_error_deg": 2.38420679571928
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 176.71283559895969,
+            "angle_error_deg": 3.2871644010403145,
+            "max_drift_m": 0.11665837320482336,
+            "seconds": 12.97000000000039
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 5.589999999996902,
+            "mean_radial_error_m": 0.17229585625042748,
+            "end_course_x_m": -0.01333204498325221,
+            "stop_drift_m": 0.02886725014117599
+          },
+          "fallen": false,
+          "min_height_m": 0.2219278649854368,
+          "max_tilt_deg": 9.517207976568173,
+          "conditions": {
+            "friction": 0.8893026535257222,
+            "damping": 0.9829239276392712,
+            "payload_kg": 0.13062201479861027,
+            "payload_x_m": 0.0769238900781228,
+            "payload_y_m": 0.048910680205859314,
+            "gain": 1.0682216634741697,
+            "delay": false,
+            "push_n": 18.600295368695477,
+            "push_at_s": 1.953481965763204
+          }
+        },
+        {
+          "seed": 715109,
+          "direction": -1,
+          "friction": 0.6838107738619965,
+          "damping": 0.8267161632792412,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0009811625110836,
+            "seconds": 5.519999999999503,
+            "max_extent_from_center_m": 0.2659254985067975,
+            "exit_heading_error_deg": 0.23735810014249648
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.80547192021137,
+            "angle_error_deg": 0.8054719202113745,
+            "max_drift_m": 0.11935274466470311,
+            "seconds": 11.460000000001054
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.689999999996292,
+            "mean_radial_error_m": 0.14204223300764857,
+            "end_course_x_m": 0.007961445935771425,
+            "stop_drift_m": 0.01176962028498403
+          },
+          "fallen": false,
+          "min_height_m": 0.21383266881483573,
+          "max_tilt_deg": 9.60002639200455,
+          "conditions": {
+            "friction": 0.6838107738619965,
+            "damping": 0.8267161632792412,
+            "payload_kg": 0.715554387120056,
+            "payload_x_m": 0.034869046766920875,
+            "payload_y_m": -0.04749689414516427,
+            "gain": 0.890481771177557,
+            "delay": false,
+            "push_n": -21.513165399408724,
+            "push_at_s": 2.0300395048051345
+          }
+        },
+        {
+          "seed": 715110,
+          "direction": 1,
+          "friction": 0.9981969499517954,
+          "damping": 1.0217992904498205,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0041669311501806,
+            "seconds": 6.349999999999412,
+            "max_extent_from_center_m": 0.27243407050764945,
+            "exit_heading_error_deg": 12.491079723623281
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 179.5811433023106,
+            "angle_error_deg": 0.4188566976893924,
+            "max_drift_m": 0.1884497650435894,
+            "seconds": 16.029999999998086
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.029999999996122,
+            "mean_radial_error_m": 0.17347981376165622,
+            "end_course_x_m": 0.007577624943961779,
+            "stop_drift_m": 0.011315049038107178
+          },
+          "fallen": false,
+          "min_height_m": 0.21451866878670045,
+          "max_tilt_deg": 10.198693237652355,
+          "conditions": {
+            "friction": 0.9981969499517954,
+            "damping": 1.0217992904498205,
+            "payload_kg": 0.2553940519144825,
+            "payload_x_m": 0.09217796921500615,
+            "payload_y_m": 0.030617230844280377,
+            "gain": 0.9109785016895323,
+            "delay": true,
+            "push_n": -9.18856890164681,
+            "push_at_s": 2.74164447107361
+          }
+        },
+        {
+          "seed": 715111,
+          "direction": -1,
+          "friction": 1.1484559051769558,
+          "damping": 0.9870885555900694,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0026547012147633,
+            "seconds": 5.199999999999538,
+            "max_extent_from_center_m": 0.24987619322439086,
+            "exit_heading_error_deg": 7.914609222257554
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.61941858386126,
+            "angle_error_deg": 0.6194185838612611,
+            "max_drift_m": 0.06979219221788623,
+            "seconds": 10.430000000001767
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.579999999996353,
+            "mean_radial_error_m": 0.16909254991312422,
+            "end_course_x_m": -0.020086672438733657,
+            "stop_drift_m": 0.02474430384846887
+          },
+          "fallen": false,
+          "min_height_m": 0.22045293260692597,
+          "max_tilt_deg": 10.223525472816142,
+          "conditions": {
+            "friction": 1.1484559051769558,
+            "damping": 0.9870885555900694,
+            "payload_kg": 0.3368421952917625,
+            "payload_x_m": 0.08219342282548178,
+            "payload_y_m": -0.009206459142561255,
+            "gain": 1.0894061416839818,
+            "delay": false,
+            "push_n": 15.557139780066855,
+            "push_at_s": 2.247218234751001
+          }
+        },
+        {
+          "seed": 715112,
+          "direction": 1,
+          "friction": 1.2495619417243318,
+          "damping": 1.0575311143398072,
+          "straight": {
+            "success": true,
+            "distance_m": 3.000597152968208,
+            "seconds": 6.929999999999348,
+            "max_extent_from_center_m": 0.25575446661471385,
+            "exit_heading_error_deg": 10.391546148330676
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 178.23243272641866,
+            "angle_error_deg": 1.767567273581335,
+            "max_drift_m": 0.2087414349959164,
+            "seconds": 16.239999999997455
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 9.580000000000641,
+            "mean_radial_error_m": 0.19193403159185207,
+            "end_course_x_m": -0.0079314041685075,
+            "stop_drift_m": 0.01538837251894523
+          },
+          "fallen": false,
+          "min_height_m": 0.21301938214516575,
+          "max_tilt_deg": 9.733392059783128,
+          "conditions": {
+            "friction": 1.2495619417243318,
+            "damping": 1.0575311143398072,
+            "payload_kg": 0.2800569920613423,
+            "payload_x_m": 0.11029859688267822,
+            "payload_y_m": -0.004070556473066908,
+            "gain": 0.8310082348602954,
+            "delay": false,
+            "push_n": -16.714818072456296,
+            "push_at_s": 2.1359517459816884
+          }
+        },
+        {
+          "seed": 715113,
+          "direction": -1,
+          "friction": 0.623410095226964,
+          "damping": 1.0606908575576743,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0024754563551967,
+            "seconds": 5.81999999999947,
+            "max_extent_from_center_m": 0.32698876635446017,
+            "exit_heading_error_deg": 1.897071049970598
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.4802894921631,
+            "angle_error_deg": 0.48028949216310934,
+            "max_drift_m": 0.11721182372078616,
+            "seconds": 11.380000000000965
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 7.2199999999959985,
+            "mean_radial_error_m": 0.14496507148982418,
+            "end_course_x_m": 0.01511266899284955,
+            "stop_drift_m": 0.016697005602777835
+          },
+          "fallen": false,
+          "min_height_m": 0.21510703515696378,
+          "max_tilt_deg": 9.852779215384167,
+          "conditions": {
+            "friction": 0.623410095226964,
+            "damping": 1.0606908575576743,
+            "payload_kg": 0.27292648864682556,
+            "payload_x_m": 0.05088061889939341,
+            "payload_y_m": -0.05385898830838662,
+            "gain": 0.9316269792350048,
+            "delay": false,
+            "push_n": 24.876025133686248,
+            "push_at_s": 2.517977717828057
+          }
+        },
+        {
+          "seed": 715114,
+          "direction": 1,
+          "friction": 0.9606676520104916,
+          "damping": 1.28618166414332,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0048728710114254,
+            "seconds": 5.739999999999479,
+            "max_extent_from_center_m": 0.3353884328548915,
+            "exit_heading_error_deg": 2.9993608784185137
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 181.18901902428448,
+            "angle_error_deg": 1.1890190242844767,
+            "max_drift_m": 0.09888727025661953,
+            "seconds": 13.699999999999715
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.299999999996508,
+            "mean_radial_error_m": 0.11688142735674457,
+            "end_course_x_m": 0.029527570392515703,
+            "stop_drift_m": 0.033407787314614676
+          },
+          "fallen": false,
+          "min_height_m": 0.22156257414850014,
+          "max_tilt_deg": 9.18921594029545,
+          "conditions": {
+            "friction": 0.9606676520104916,
+            "damping": 1.28618166414332,
+            "payload_kg": 0.5680984475150159,
+            "payload_x_m": 0.005999113452566981,
+            "payload_y_m": 0.008621574630950049,
+            "gain": 1.1076032186293374,
+            "delay": false,
+            "push_n": -12.302363582617918,
+            "push_at_s": 1.8829424333686011
+          }
+        },
+        {
+          "seed": 715115,
+          "direction": -1,
+          "friction": 1.1596680293054824,
+          "damping": 0.8316538826173374,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0040774892262485,
+            "seconds": 5.389999999999517,
+            "max_extent_from_center_m": 0.26800914870958176,
+            "exit_heading_error_deg": 10.312261892128527
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.42690355632737,
+            "angle_error_deg": 1.4269035563273746,
+            "max_drift_m": 0.0730738302387433,
+            "seconds": 10.790000000001484
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 7.029999999996104,
+            "mean_radial_error_m": 0.1728029958316905,
+            "end_course_x_m": -0.010826696472509072,
+            "stop_drift_m": 0.009994795267119466
+          },
+          "fallen": false,
+          "min_height_m": 0.21718382733754574,
+          "max_tilt_deg": 11.692305822654166,
+          "conditions": {
+            "friction": 1.1596680293054824,
+            "damping": 0.8316538826173374,
+            "payload_kg": 0.6034390637436848,
+            "payload_x_m": -0.019688720127152223,
+            "payload_y_m": -0.04138016380576394,
+            "gain": 1.0365815026823837,
+            "delay": true,
+            "push_n": -24.99461809816744,
+            "push_at_s": 2.4475291681606057
+          }
+        },
+        {
+          "seed": 715116,
+          "direction": 1,
+          "friction": 1.1184192942822375,
+          "damping": 1.1299838705639023,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0029686625224006,
+            "seconds": 5.5799999999994965,
+            "max_extent_from_center_m": 0.2421503673553171,
+            "exit_heading_error_deg": 7.369155168534578
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 178.40376200877006,
+            "angle_error_deg": 1.5962379912299411,
+            "max_drift_m": 0.07202883069712832,
+            "seconds": 12.99000000000018
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 6.779999999996242,
+            "mean_radial_error_m": 0.1792844928277553,
+            "end_course_x_m": 0.0009522850296063407,
+            "stop_drift_m": 0.0069638006157384
+          },
+          "fallen": false,
+          "min_height_m": 0.22161731147441716,
+          "max_tilt_deg": 9.468802813330568,
+          "conditions": {
+            "friction": 1.1184192942822375,
+            "damping": 1.1299838705639023,
+            "payload_kg": 0.29457601464937244,
+            "payload_x_m": -0.008003492485728922,
+            "payload_y_m": -0.0543887131122429,
+            "gain": 1.0658123965173405,
+            "delay": false,
+            "push_n": 21.275388505223148,
+            "push_at_s": 2.789164015832668
+          }
+        },
+        {
+          "seed": 715117,
+          "direction": -1,
+          "friction": 0.5666678184343823,
+          "damping": 0.8027014784659208,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0027607484439764,
+            "seconds": 5.309999999999526,
+            "max_extent_from_center_m": 0.38246879494116953,
+            "exit_heading_error_deg": 0.3271429646440479
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -181.17171270408204,
+            "angle_error_deg": 1.17171270408204,
+            "max_drift_m": 0.15990218510339418,
+            "seconds": 11.120000000001337
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 6.6299999999963255,
+            "mean_radial_error_m": 0.11540112270390153,
+            "end_course_x_m": 0.022826234130009334,
+            "stop_drift_m": 0.028011016445789613
+          },
+          "fallen": false,
+          "min_height_m": 0.2153266752549372,
+          "max_tilt_deg": 10.102532952429224,
+          "conditions": {
+            "friction": 0.5666678184343823,
+            "damping": 0.8027014784659208,
+            "payload_kg": 0.324227983887622,
+            "payload_x_m": 0.00047729771229297266,
+            "payload_y_m": -0.00820168676141083,
+            "gain": 0.8989815510174612,
+            "delay": false,
+            "push_n": -27.784743581183694,
+            "push_at_s": 1.768759176150059
+          }
+        },
+        {
+          "seed": 715118,
+          "direction": 1,
+          "friction": 0.9697822778711964,
+          "damping": 0.9356076172570853,
+          "straight": {
+            "success": true,
+            "distance_m": 3.005539481415225,
+            "seconds": 5.299999999999527,
+            "max_extent_from_center_m": 0.23898910202881546,
+            "exit_heading_error_deg": 6.471851803802864
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": 176.93552831815916,
+            "angle_error_deg": 3.0644716818408426,
+            "max_drift_m": 0.19291597743808767,
+            "seconds": 13.909999999999794
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": -1,
+            "seconds": 5.789999999996791,
+            "mean_radial_error_m": 0.13293186491595407,
+            "end_course_x_m": -0.005535159436871549,
+            "stop_drift_m": 0.004525968340261314
+          },
+          "fallen": false,
+          "min_height_m": 0.21956777666302074,
+          "max_tilt_deg": 10.552388547744005,
+          "conditions": {
+            "friction": 0.9697822778711964,
+            "damping": 0.9356076172570853,
+            "payload_kg": 0.2875317312953969,
+            "payload_x_m": 0.14846352260864223,
+            "payload_y_m": 0.06954802694288847,
+            "gain": 1.1063847159398996,
+            "delay": true,
+            "push_n": -28.82940295600251,
+            "push_at_s": 2.8453541837910734
+          }
+        },
+        {
+          "seed": 715119,
+          "direction": -1,
+          "friction": 0.7923493983817668,
+          "damping": 1.1679761558680601,
+          "straight": {
+            "success": true,
+            "distance_m": 3.0049793976188717,
+            "seconds": 6.149999999999434,
+            "max_extent_from_center_m": 0.30513065621986424,
+            "exit_heading_error_deg": 2.2821272494480946
+          },
+          "turn": {
+            "success": true,
+            "angle_deg": -180.65247226856752,
+            "angle_error_deg": 0.6524722685675215,
+            "max_drift_m": 0.10193216695323591,
+            "seconds": 12.060000000000443
+          },
+          "arc": {
+            "success": true,
+            "crossed_start_line": true,
+            "command_radius_m": 3.5000000000000004,
+            "direction": 1,
+            "seconds": 7.179999999996021,
+            "mean_radial_error_m": 0.245151458194039,
+            "end_course_x_m": 0.01490457706289599,
+            "stop_drift_m": 0.021133473557598106
+          },
+          "fallen": false,
+          "min_height_m": 0.21497207990962633,
+          "max_tilt_deg": 9.592451344275057,
+          "conditions": {
+            "friction": 0.7923493983817668,
+            "damping": 1.1679761558680601,
+            "payload_kg": 0.14134421494597676,
+            "payload_x_m": 0.010378198254990475,
+            "payload_y_m": -0.0544400790772562,
+            "gain": 0.9343353736849276,
+            "delay": false,
+            "push_n": -26.638380251614066,
+            "push_at_s": 3.0779508291091178
+          }
+        }
+      ]
+    }
+  },
+  "candidate_sha256": "f274de4519446a476ef182db19408b06b9737a99ae8bd31050e1aac6119ef432"
+}

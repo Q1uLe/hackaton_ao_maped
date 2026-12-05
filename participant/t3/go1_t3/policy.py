@@ -86,11 +86,14 @@ class WalkingPolicy:
         return position_command(target[MOTOR_ORDER], self.kp, self.kd)
 
     def step(self, q, dq, quat, velocity):
+        return self._step(q, dq, quat, velocity, self.residual)
+
+    def _step(self, q, dq, quat, velocity, residual):
         if np.max(np.abs(velocity)) < 0.01:
             if self.heading is not None:
                 self.reset()
             return position_command(STAND, 40.0, 2.0)
         observation, action = self.observe(q, dq, quat, velocity)
-        if self.residual is not None:
-            action = action + RESIDUAL_SCALE * np.clip(elu_network(self.residual, observation), -1.0, 1.0)
+        if residual is not None:
+            action = action + RESIDUAL_SCALE * np.clip(elu_network(residual, observation), -1.0, 1.0)
         return self.command_from_action(action)
