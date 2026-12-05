@@ -1,0 +1,21 @@
+
+Files:             waypoints_20261205_130827_0.db3
+Bag size:          24.7 MiB
+Storage id:        sqlite3
+Duration:          157.948184256s
+Start:             Dec  5 2026 13:08:29.321633197 (1796476109.321633197)
+End:               Dec  5 2026 13:11:07.269817453 (1796476267.269817453)
+Messages:          24348
+Topic information: Topic: /cmd_vel | Type: geometry_msgs/msg/Twist | Count: 1473 | Serialization Format: cdr
+                   Topic: /plan | Type: nav_msgs/msg/Path | Count: 135 | Serialization Format: cdr
+                   Topic: /global_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 104 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 1538 | Serialization Format: cdr
+                   Topic: /local_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 257 | Serialization Format: cdr
+                   Topic: /cmd_vel_nav | Type: geometry_msgs/msg/Twist | Count: 1473 | Serialization Format: cdr
+                   Topic: /amcl_pose | Type: geometry_msgs/msg/PoseWithCovarianceStamped | Count: 451 | Serialization Format: cdr
+                   Topic: /map | Type: nav_msgs/msg/OccupancyGrid | Count: 1 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 9437 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /scan_raw | Type: sensor_msgs/msg/LaserScan | Count: 1580 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 7898 | Serialization Format: cdr
+

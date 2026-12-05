@@ -1,0 +1,13 @@
+{
+ "precision": 0.7942,
+ "recall": 0.9252,
+ "mean_occupied_error_m": 0.1747,
+ "tolerance_m": 0.1,
+ "occupied_cells": 2731,
+ "free_cells": 19063,
+ "visible_wall_points": 9752,
+ "missed_wall_points": 729,
+ "movable_residue_cells": 199,
+ "map": "/runs/r1_mapping/course.yaml",
+ "layout_as_truth": "walls only"
+}

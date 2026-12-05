@@ -2,7 +2,8 @@
 
   ros2 launch go1_bringup mapping.launch.py enable_motion:=true
   # drive:  ros2 run teleop_twist_keyboard teleop_twist_keyboard
-  # save :  ros2 run nav2_map_server map_saver_cli -f /data/maps/<name>
+  # save :  ros2 run go1_nav save_map --ros-args -p dir:=/data/maps -p name:=<name>
+  #        (pgm+yaml + slam_toolbox pose graph); then clean: ros2 run go1_nav clean_map ...
 
 Mode defaults to stock (the RL gait is not needed for mapping). go1_nav starts the scan filter
 and slam_toolbox only (no drivers). ArUco and the bag are optional here (off by default).

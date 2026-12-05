@@ -1,0 +1,143 @@
+{
+ "ids": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  10,
+  11,
+  12,
+  13
+ ],
+ "state": "DONE",
+ "final_reached": true,
+ "final_goal": {
+  "x": 23.070888421263625,
+  "y": 0.11689935205881206,
+  "yaw": 0.011502399183648402
+ },
+ "duration_s": 199.3,
+ "items": [
+  {
+   "index": 0,
+   "name": "viewpoint_a",
+   "type": "goto",
+   "desc": "viewpoint_a goto(4.33, -1.30, yaw=0.01)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 20.8
+  },
+  {
+   "index": 1,
+   "name": "sweep_a.0",
+   "type": "spin",
+   "desc": "sweep_a.0 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 23.7
+  },
+  {
+   "index": 2,
+   "name": "sweep_a.p0",
+   "type": "wait",
+   "desc": "sweep_a.p0 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 24.9
+  },
+  {
+   "index": 3,
+   "name": "sweep_a.1",
+   "type": "spin",
+   "desc": "sweep_a.1 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 27.9
+  },
+  {
+   "index": 4,
+   "name": "sweep_a.p1",
+   "type": "wait",
+   "desc": "sweep_a.p1 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 29.0
+  },
+  {
+   "index": 5,
+   "name": "sweep_a.2",
+   "type": "spin",
+   "desc": "sweep_a.2 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 32.0
+  },
+  {
+   "index": 6,
+   "name": "sweep_a.p2",
+   "type": "wait",
+   "desc": "sweep_a.p2 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 33.2
+  },
+  {
+   "index": 7,
+   "name": "sweep_a.3",
+   "type": "spin",
+   "desc": "sweep_a.3 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 36.2
+  },
+  {
+   "index": 8,
+   "name": "sweep_a.p3",
+   "type": "wait",
+   "desc": "sweep_a.p3 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 37.4
+  },
+  {
+   "index": 9,
+   "name": "blocked",
+   "type": "goto",
+   "desc": "blocked goto(5.03, 0.30, yaw=0.00)",
+   "result": "skipped",
+   "attempts": 2,
+   "reason": "timeout",
+   "elapsed_s": 98.9
+  },
+  {
+   "index": 10,
+   "name": "viewpoint_b",
+   "type": "goto",
+   "desc": "viewpoint_b goto(7.83, -1.37, yaw=0.01)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 116.6
+  },
+  {
+   "index": 11,
+   "name": "FINAL",
+   "type": "goto",
+   "desc": "FINAL goto(23.07, 0.12, yaw=0.01)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 198.3
+  }
+ ]
+}

@@ -9,6 +9,7 @@ from geometry_msgs.msg import PoseStamped, Twist
 from nav2_msgs.action import NavigateToPose, Spin
 from rclpy.action import ActionClient
 from rclpy.duration import Duration
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import (DurabilityPolicy, HistoryPolicy, QoSProfile,
                        ReliabilityPolicy)
@@ -103,8 +104,8 @@ class MissionManager(Node):
         self.final_retries = d('final_retries', 5).value
         self.final_timeout_s = d('final_timeout_s', 300.0).value
         self.survey_budget_s = d('survey_budget_s', 0.0).value
-        self.default_timeout_s = d('default_timeout_s', 90.0).value
-        self.default_retries = d('default_retries', 1).value
+        self.default_timeout_s = d('default_timeout_s', 40.0).value
+        self.default_retries = d('default_retries', 0).value
         self.reset_service = d('aruco_reset_service', '/aruco_detector/reset').value
         self.reset_wait_s = d('aruco_reset_wait_s', 2.0).value
         self.ids_settle_s = d('ids_settle_s', 1.0).value
@@ -281,7 +282,7 @@ def main(args=None):
     node = MissionManager()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         if node.state in (STARTING, RUNNING_S):

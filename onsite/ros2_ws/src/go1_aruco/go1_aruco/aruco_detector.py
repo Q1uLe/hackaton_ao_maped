@@ -5,6 +5,7 @@ import time
 
 import cv2
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import (DurabilityPolicy, HistoryPolicy, QoSProfile,
                        ReliabilityPolicy)
@@ -54,7 +55,7 @@ class ArucoDetectorNode(Node):
         self.max_age_s = d('max_age_s', 0.0).value  # 0 = off (clocks of body Jetsons may be skewed)
         decode_reduce = d('decode_reduce', 1).value
         self.confirm_frames = d('confirm_frames', 3).value
-        self.confirm_window_s = d('confirm_window_s', 3.0).value
+        self.confirm_window_s = d('confirm_window_s', 4.0).value
         self.hold_s = d('detections_hold_s', 1.0).value
         self.debug_rate_hz = d('debug_rate_hz', 1.0).value
         self.debug_width = d('debug_width', 480).value
@@ -66,7 +67,7 @@ class ArucoDetectorNode(Node):
             error_correction_rate=d('error_correction_rate', 0.2).value,
             min_perimeter_rate=d('min_perimeter_rate', 0.02).value,
             refine=d('corner_refine', True).value,
-            min_side_px=d('min_side_px', 20.0).value,
+            min_side_px=d('min_side_px', 18.0).value,
             min_side_ratio=d('min_side_ratio', 0.3).value,
             border_margin_px=d('border_margin_px', 2.0).value,
             allowed_ids=list(d('allowed_ids', [-1]).value))
@@ -112,7 +113,7 @@ class ArucoDetectorNode(Node):
     # ------------------------------------------------------------------ images
     def _on_image(self, st, msg):
         now = time.monotonic()
-        if st.period and now - st.last_t < st.period:
+        if st.period and now - st.last_t < 0.85 * st.period:  # tolerance: a 5 Hz source jitters
             st.rate_dropped += 1
             return
         if self.max_age_s > 0 and (msg.header.stamp.sec or msg.header.stamp.nanosec):
@@ -227,7 +228,7 @@ def main(args=None):
     node = ArucoDetectorNode()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         node.shutdown_save()

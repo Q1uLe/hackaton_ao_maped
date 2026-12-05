@@ -1,11 +1,16 @@
 # Example survey route (coordinates in the `map` frame, yaw in radians, ccw from +x).
 # Record the real one on site with:  ros2 run go1_mission route_recorder --ros-args -p output:=route.yaml
-defaults: {timeout_s: 90, retries: 1}
+#
+# Rules of thumb (no BackUp recovery, the rear is blind):
+#  * viewpoints >= 0.8 m from walls and obstacles (>= 1.0 m for the movable obstacles of the central room);
+#    a point inside/next to an obstacle burns timeout_s x (retries+1) before it is skipped;
+#  * wall markers: stand 1.2-2.0 m from the wall, roughly in front of the marker (<= 45 deg off its normal);
+#  * survey items: timeout_s 30-40, retries 0-1; the FINAL goal has its own params (final_timeout_s, final_retries).
+defaults: {timeout_s: 40, retries: 0}
 route:
   # viewpoint 1 in the central room: stop and sweep all four walls in 90-degree steps
-  - {type: goto, x: 2.0, y: 1.0, yaw: 0.0, name: room_center}
-  - {type: spin, angle: 6.283, step: 1.571, pause_s: 1.5, timeout_s: 40, name: sweep1}
-  # viewpoint 2 (optional)
-  - {type: goto, x: 3.5, y: 2.5, yaw: 1.57, name: room_far}
-  - {type: spin, angle: -6.283, step: 1.571, pause_s: 1.5, timeout_s: 40, name: sweep2}
-  - {type: wait, seconds: 1.0}
+  - {type: goto, x: 5.0, y: 0.0, yaw: 0.0, name: room_center, timeout_s: 40, retries: 1}
+  - {type: spin, angle: 6.283, step: 1.571, pause_s: 1.5, timeout_s: 30, name: sweep1}
+  # viewpoint 2 (optional), near the other pair of walls
+  - {type: goto, x: 7.4, y: 1.3, yaw: 1.57, name: room_far}
+  - {type: spin, angle: -6.283, step: 1.571, pause_s: 1.5, timeout_s: 30, name: sweep2}

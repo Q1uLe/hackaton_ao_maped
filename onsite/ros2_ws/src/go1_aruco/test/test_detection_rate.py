@@ -66,7 +66,7 @@ def test_detection_rate_table():
     print('\n' + format_table(rows))
     rec = recommend(rows)
     print('smallest min-side with rate >= 0.9 for all larger bins:', rec)
-    assert rec is not None and rec <= 30
+    assert rec is not None and rec <= 25
     # big markers must be found almost always, and never with a wrong id
     for b in BINS:
         if b[0] >= 40 and rows[b][0]:
@@ -76,13 +76,13 @@ def test_detection_rate_table():
 
 def test_negatives_no_false_confirmations():
     rng = np.random.default_rng(7)
-    det = MarkerDetector('DICT_4X4_50', min_side_px=20)
+    det = MarkerDetector('DICT_4X4_50', min_side_px=18)
     raw = MarkerDetector('DICT_4X4_50', min_side_px=0, min_side_ratio=0.0)
     conf = Confirmer(3, 3.0)
     raw_hits = frames = 0
     t = 0.0
     kinds = ['noise', 'rects', 'checker', 'randbits', 'lines']
-    for i in range(500):
+    for i in range(1000):
         data, _ = negative_image(kinds[i % 5], SIZES[i % 2], rng)
         g = decode_gray(data)
         raw_hits += len(raw.detect(g))

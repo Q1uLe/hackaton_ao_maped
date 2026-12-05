@@ -3,7 +3,7 @@
   ros2 launch go1_bringup bag.launch.py bag_name:=scored_1
 
 Topics: config/bag_topics.yaml (+ bag_extra_topics). Topics that do not exist yet are picked
-up when they appear. go1_nav/record.launch.py does the same job: use one of them, not both. Stop with Ctrl+C: launch forwards SIGINT and waits for the bag to close.
+up when they appear. This is the only recorder: go1_nav/record.launch.py just includes this file. Stop with Ctrl+C: launch forwards SIGINT and waits for the bag to close.
 """
 import os
 

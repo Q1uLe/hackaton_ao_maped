@@ -31,9 +31,9 @@ Nav2 (`go1_nav`) должен слушать цель НЕ на `/goal_pose` (е
 ## Формат маршрута
 
 ```yaml
-defaults: {timeout_s: 90, retries: 1}
+defaults: {timeout_s: 40, retries: 0}
 route:
-  - {type: goto, x: 2.0, y: 1.0, yaw: 0.0, timeout_s: 90, retries: 1, name: room_center}
+  - {type: goto, x: 5.0, y: 0.0, yaw: 0.0, timeout_s: 40, retries: 1, name: room_center}
   - {type: spin, angle: 6.283, step: 1.571, pause_s: 1.5, timeout_s: 40}
   - {type: wait, seconds: 2}
 ```
@@ -56,7 +56,7 @@ ros2 run go1_mission route_recorder --ros-args -p output:=route.yaml
 
 ## Параметры `mission_manager`
 
-`route`, `results_dir`, `rearm_after_done`, `retry_delay_s` (1.0), `default_timeout_s` (90), `default_retries` (1), `final_retries` (5), `final_timeout_s` (300), `survey_budget_s` (0 = выкл), `aruco_reset_service`, `ids_settle_s` (1.0, пауза перед записью результата, чтобы дошёл последний `/aruco/unique_ids`), `nav_server_wait_s` (30), `spin_server_wait_s` (2), `zero_cmd_count` (8).
+`route`, `results_dir`, `rearm_after_done`, `retry_delay_s` (1.0), `default_timeout_s` (40), `default_retries` (0), `final_retries` (5), `final_timeout_s` (300), `survey_budget_s` (0 = выкл), `aruco_reset_service`, `ids_settle_s` (1.0, пауза перед записью результата, чтобы дошёл последний `/aruco/unique_ids`), `nav_server_wait_s` (30), `spin_server_wait_s` (2), `zero_cmd_count` (8).
 
 ## Что проверить на роботе
 
@@ -68,3 +68,12 @@ ros2 run go1_mission route_recorder --ros-args -p output:=route.yaml
 ## Тесты
 
 `pytest test/` в каталоге пакета: разбор маршрута, автомат состояний (подмена backend, без ROS), интеграция с мок-серверами `NavigateToPose` и `Spin` (успех, отказ, таймаут, пропуск, одиночный старт, abort, результат).
+
+## Рекомендации по маршруту (без BackUp)
+
+В Nav2 убран recovery BackUp (задняя часть робота слепая). Последствия, замеченные в репетиции: точка осмотра внутри препятствия или вплотную к нему съедает `timeout_s` x (`retries`+1) (30 с x 2 = 40-60 с) до пропуска, а робот, оставшийся у препятствия, может не доехать и до следующей близкой точки.
+
+- Точки осмотра на расстоянии НЕ МЕНЕЕ 0,8 м от стен и препятствий, где позволяет комната (для переставляемых препятствий центра лучше 1,0 м). Выбирайте самые открытые места центра.
+- Метки на стенах (в одних и тех же местах на тренировке и зачёте, известны по тренировке): точка в 1,2-2,0 м от стены, примерно напротив метки (не глубже 45° от нормали метки). Метка дальше 2,5 м или под острым углом даёт меньше 18-25 px на боковой камере 464x400 и не подтверждается. Пример из репетиции: точка в 2,6 м под 65° давала 23 px.
+- Параметры пунктов осмотра: `timeout_s` 30-40 с, `retries` 0 (для точки в центре 1), `spin` `timeout_s` 30 с на 360° (четыре поворота по 90° с паузой 1-1,5 с). Конечная цель: `final_timeout_s` 300 с, `final_retries` 5 (по умолчанию).
+- `survey_budget_s`: после этого времени пункты осмотра пропускаются, робот идёт к финишу. Две зачётные попытки должны уложиться в 15 минут (900 с) вместе: на одну попытку не более 450 с. Если осмотр + дорога до финиша занимают T_финиш (измерьте на тренировке; в симуляции около 180 с вместе с осмотром), то `survey_budget_s` примерно 450 - T_до_финиша_после_осмотра - запас 60 с. Типичное значение 240 (`-p survey_budget_s:=240`). Бюджет проверяется при старте каждого пункта, текущий пункт он не обрывает, поэтому сумма `timeout_s` x (`retries`+1) пунктов не должна сильно превышать бюджет.

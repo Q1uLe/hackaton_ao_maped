@@ -1,0 +1,12 @@
+# go1_nav/scan_filter: /scan_raw -> /scan. MEASURE ON THE ROBOT (see README):
+#  * mask_sectors_deg: sectors of the LASER frame hidden by the head/mounts/cables
+#    (degrees, counter-clockwise from a0 to a1; [0, 0] = none);
+#  * body_box: robot body in base_link [xmin, xmax, ymin, ymax], points inside -> dropped.
+scan_filter:
+  ros__parameters:
+    range_min: 0.10
+    range_max: 12.0
+    mask_sectors_deg: [0.0, 0.0]
+    use_body_box: true
+    body_box: [-0.36, 0.40, -0.19, 0.19]
+    base_frame: base_link

@@ -1,5 +1,5 @@
 # QoS overrides for `ros2 bag record`: latched topics must be recorded as transient_local.
-# (same content as go1_nav/config/bag_qos.yaml)
+# (go1_nav no longer has its own copy: go1_nav/record.launch.py includes bag.launch.py)
 /tf_static:
   reliability: reliable
   durability: transient_local

@@ -8,13 +8,13 @@ aruco_detector:
     max_rate_hz: 5.0            # per stream
     max_age_s: 0.0              # >0: drop frames older than this (needs synchronized clocks)
     decode_reduce: 1            # 1/2/4/8 JPEG scaled decode (faster, smaller markers)
-    min_side_px: 25.0           # shortest marker side in processed pixels (see README table)
+    min_side_px: 18.0           # shortest marker side in processed pixels (see README table)
     min_side_ratio: 0.3         # shortest/longest side, rejects degenerate quads
     error_correction_rate: 0.2  # OpenCV default 0.6; lower = fewer false positives
     min_perimeter_rate: 0.02
     corner_refine: true
     confirm_frames: 3           # detections needed ...
-    confirm_window_s: 3.0       # ... within this time
+    confirm_window_s: 4.0       # ... within this time
     allowed_ids: [-1]           # [-1] = any; otherwise whitelist (do NOT use on scored runs)
     detections_hold_s: 1.0
     debug_rate_hz: 1.0
