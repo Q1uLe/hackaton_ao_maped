@@ -1,0 +1,5 @@
+{
+  "_comment": "Overlay for the Jetson Nano: the FreeDog send_safe path costs ~1.5 ms per frame on x86 (pure Python), est. 6-8 ms on Cortex-A57, so 500 Hz is not reachable. 100 Hz send loop (= the rate of the team's simulator SafetyBlock), policy still 50 Hz.",
+  "sdk": {"state_timeout": 0.03, "command_timeout": 0.03, "resync_after_s": 0.03, "resync_min_interval_s": 0.05},
+  "loop": {"period_s": 0.01, "policy_decimation": 2, "spin_s": 0.0}
+}

@@ -48,7 +48,8 @@
 
 | Топик | Тип | Кто публикует | Примечание |
 | --- | --- | --- | --- |
-| `/cmd_vel` | `geometry_msgs/Twist` | Nav2, телеуправление, миссия | вход драйвера движения |
+| `/cmd_vel` | `geometry_msgs/Twist` | `go1_nav/cmd_vel_gate`, телеуправление, миссия | вход драйвера движения |
+| `/cmd_vel_nav` | `geometry_msgs/Twist` | Nav2 (контроллер и behaviors) | внутренний: `cmd_vel_gate` поднимает малые скорости до минимальной скорости шага или обнуляет их и публикует `/cmd_vel` |
 | `/odom` | `nav_msgs/Odometry` (`odom` → `base_link`) | драйвер движения | плюс TF `odom → base_link` |
 | `/imu/data` | `sensor_msgs/Imu` | драйвер движения | |
 | `/scan_raw` | `sensor_msgs/LaserScan` | драйвер лидара | frame `laser` |

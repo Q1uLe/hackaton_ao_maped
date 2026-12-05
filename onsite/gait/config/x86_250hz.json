@@ -1,0 +1,5 @@
+{
+  "_comment": "Intermediate profile: 250 Hz send loop, policy 50 Hz.",
+  "sdk": {"state_timeout": 0.02, "resync_after_s": 0.012},
+  "loop": {"period_s": 0.004, "policy_decimation": 5, "spin_s": 0.0002}
+}

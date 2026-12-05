@@ -1,0 +1,86 @@
+{
+  "name": "pretrained_kp45_kd1.0",
+  "kp": 45.0,
+  "kd": 1.0,
+  "residual": false,
+  "v": 0.4,
+  "w_turn": 0.5,
+  "turn_mode": "timed",
+  "set": [],
+  "w_arc": 0.105,
+  "emulator": "tick-locked",
+  "emulator_args": [],
+  "stages": {
+    "straight_reached": true,
+    "straight_wall_s": 20.13,
+    "sat_down": true
+  },
+  "straight": {
+    "distance_m": 3.473,
+    "max_lateral_m": 0.068,
+    "final_lateral_m": 0.028,
+    "final_heading_deg": -2.57,
+    "in_corridor": true
+  },
+  "turn": {
+    "reached": true,
+    "angle_deg": 179.69,
+    "error_deg": -0.31,
+    "final_drift_m": 0.619,
+    "max_drift_m": 0.619
+  },
+  "arc": {
+    "reached_start_line": true,
+    "commanded_R_m": 3.81,
+    "fitted_R_m": 3.263,
+    "R_in_3_4": true,
+    "heading_change_deg": 75.33,
+    "final_along_m": -0.143,
+    "final_lateral_m": -2.286
+  },
+  "error": null,
+  "stability": {
+    "roll": {
+      "rms_deg": 1.429,
+      "peak_deg": 3.808
+    },
+    "pitch": {
+      "rms_deg": 3.449,
+      "peak_deg": 5.704
+    }
+  },
+  "falls": 0,
+  "runtime": {
+    "final_state": "PASSIVE",
+    "faults": [],
+    "counters": {
+      "loops": 42670,
+      "frames": 22904,
+      "sent": 22904,
+      "rejected": 0,
+      "no_new_frame": 19766,
+      "resync": 2,
+      "overruns": 3118,
+      "policy_runs": 1913
+    },
+    "rejects": {}
+  },
+  "timing_ms": {
+    "period_ms": {
+      "mean": 2.241,
+      "p99_max": 7.262,
+      "max": 15.359
+    },
+    "work_ms": {
+      "mean": 1.505,
+      "p99_max": 7.253,
+      "max": 15.355
+    },
+    "policy_ms": {
+      "mean": 1.131,
+      "p99_max": 4.541,
+      "max": 5.342
+    }
+  },
+  "sim_time_s": 45.8
+}

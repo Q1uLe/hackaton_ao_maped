@@ -24,8 +24,9 @@ go1_highlevel_driver:
     max_wz: 0.7
     max_accel_linear: 1.0       # m/s^2, 0 = no ramp
     max_accel_angular: 2.0      # rad/s^2, 0 = no ramp
-    min_linear_speed: 0.15      # 0 < |v| < min is raised to min (gait did not start at 0.1). TUNE ON THE ROBOT
-    min_angular_speed: 0.3      # same for in-place turns. TUNE ON THE ROBOT
+    min_linear_speed: 0.12      # 0 < |v| < min is raised to min (gait did not start at 0.1). TUNE ON THE ROBOT;
+                                # keep equal to go1_nav cmd_vel_gate.min_linear (Nav2 never commands less)
+    min_angular_speed: 0.25     # same for in-place turns. TUNE ON THE ROBOT; keep equal to cmd_vel_gate.min_angular
     cmd_scale_linear: 1.0       # wire value = m/s / scale (1.0 = organizers' example, wire = m/s)
     cmd_scale_angular: 1.0
     # --- topics / frames ---

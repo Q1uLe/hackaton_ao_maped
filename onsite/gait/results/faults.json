@@ -1,0 +1,111 @@
+{
+  "telemetry_loss": {
+    "pass": true,
+    "state": "ESTOP",
+    "faults": [
+      "telemetry_lost"
+    ],
+    "detail": "no new LowState for 102 ms",
+    "damping_frames_after_recovery": 207,
+    "resync": 20
+  },
+  "tilt": {
+    "pass": true,
+    "state": "ESTOP",
+    "faults": [
+      "tilt"
+    ],
+    "detail": "roll=0.94 pitch=0.12",
+    "kp": 0.0,
+    "kd": 1.0
+  },
+  "command_timeout": {
+    "pass": true,
+    "timeout_detected_after_s": 0.51,
+    "state": "STAND",
+    "faults": [],
+    "fell": false
+  },
+  "power_trip": {
+    "pass": true,
+    "state": "ESTOP",
+    "faults": [
+      "power_tripped"
+    ],
+    "power_tripped": true,
+    "reset_refused": "power protection latched: restart the runtime",
+    "sent_after_trip": 0
+  },
+  "baseline_straight": {
+    "pass": true,
+    "walked_3m": true,
+    "fell": false,
+    "max_lateral_m": 0.069,
+    "faults": [],
+    "counters": {
+      "loops": 13450,
+      "frames": 7865,
+      "sent": 7865,
+      "rejected": 0,
+      "no_new_frame": 5585,
+      "resync": 0,
+      "overruns": 263,
+      "policy_runs": 635
+    },
+    "rejects": {}
+  },
+  "loss_latency": {
+    "pass": true,
+    "walked_3m": true,
+    "fell": false,
+    "max_lateral_m": 0.068,
+    "faults": [],
+    "counters": {
+      "loops": 14270,
+      "frames": 7914,
+      "sent": 7914,
+      "rejected": 0,
+      "no_new_frame": 6356,
+      "resync": 159,
+      "overruns": 341,
+      "policy_runs": 640
+    },
+    "rejects": {}
+  },
+  "loss_only": {
+    "pass": true,
+    "walked_3m": true,
+    "fell": false,
+    "max_lateral_m": 0.068,
+    "faults": [],
+    "counters": {
+      "loops": 14190,
+      "frames": 7731,
+      "sent": 7731,
+      "rejected": 0,
+      "no_new_frame": 6459,
+      "resync": 154,
+      "overruns": 269,
+      "policy_runs": 621
+    },
+    "rejects": {}
+  },
+  "latency_only": {
+    "pass": true,
+    "walked_3m": true,
+    "fell": false,
+    "max_lateral_m": 0.067,
+    "faults": [],
+    "counters": {
+      "loops": 14860,
+      "frames": 7754,
+      "sent": 7754,
+      "rejected": 0,
+      "no_new_frame": 7106,
+      "resync": 1,
+      "overruns": 569,
+      "policy_runs": 624
+    },
+    "rejects": {}
+  }
+}
