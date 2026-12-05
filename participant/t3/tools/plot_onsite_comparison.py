@@ -21,9 +21,9 @@ def main():
     data = json.loads(args.comparison.read_text(encoding="utf-8"))
     colors = ("#64748b", "#a16207", "#0f766e", "#2563eb")
     models = ("walk_these_ways", "walk_these_ways_same_trim", "t3_onsite", "candidate")
-    names = ("WTW", "WTW с компенсацией", "T3 с компенсацией", "Новые веса")
+    names = ("WTW", "WTW с компенсацией", "T3 с компенсацией", "Новые веса + T3")
     figure, axes = plt.subplots(2, 2, figsize=(11, 6), layout="constrained")
-    reward, checkpoints, completed, drift = axes.flat
+    reward, checkpoints, completed, heading = axes.flat
     offset = 0
     for i, log in enumerate(args.progress):
         events = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
@@ -50,16 +50,13 @@ def main():
         stressed = data["policies"][model]["stress"]
         completed.barh(i, stressed["full_successes"], color=color)
         completed.text(stressed["full_successes"] + 0.18, i, str(stressed["full_successes"]), va="center")
-        values = [row["turn"]["max_drift_m"] for row in stressed["trials"] if row["turn"] is not None]
-        if values:
-            drift.barh(i, np.mean(values), color=color, alpha=0.82)
-            drift.scatter(values, [i] * len(values), color="#0f172a", s=9, zorder=3)
+        values = [row["straight"]["exit_heading_error_deg"] for row in stressed["trials"]]
+        heading.barh(i, np.mean(values), color=color, alpha=0.82)
+        heading.scatter(values, [i] * len(values), color="#0f172a", s=9, zorder=3)
     completed.set(xlim=(0, len(data["stress_seeds"]) + 1.5),
                   xlabel="Полные проходы", title=f"Устойчивость на {len(data['stress_seeds'])} эпизодах")
-    drift.axvline(0.25, color="#475569", linestyle="--", linewidth=1, label="Локальный допуск")
-    drift.legend(loc="lower right", frameon=False)
-    drift.set(xlabel="Максимальное смещение корпуса, м", title="Разворот при тех же возмущениях")
-    for ax in (completed, drift):
+    heading.set(xlabel="Абсолютная ошибка курса, °", title="Ошибка курса после прямой")
+    for ax in (completed, heading):
         ax.set(yticks=range(4), yticklabels=names)
         ax.invert_yaxis()
     for ax in axes.flat:

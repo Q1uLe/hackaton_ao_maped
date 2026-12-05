@@ -1,0 +1,11 @@
+{
+  "steps": 3200000,
+  "validation_steps": 184320,
+  "minutes": 330.0,
+  "mode": "hybrid",
+  "torch": "2.11.0+cu130",
+  "turn_trim": true,
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "base_sha256": "1a4b67ab9c22b181637a17ece6f7c5a071da4c967450477dbba224aa09c6e6e3",
+  "initial_sha256": "6828e5778a12f99274d36c964ba6f0abe13cdc17eb1edc170a21a4e15e1a34b5"
+}

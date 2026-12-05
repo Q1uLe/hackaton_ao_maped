@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from .policy import BASE_WEIGHTS, RESIDUAL_WEIGHTS, WalkingPolicy
+from .policy import BASE_WEIGHTS, RESIDUAL_WEIGHTS, WalkingPolicy, load_layers
 
 
 TURN_RAD_S = 0.55
@@ -19,8 +19,15 @@ def trim_turn(velocity):
 
 
 class OnsiteWalkingPolicy(WalkingPolicy):
-    def __init__(self, base_weights=BASE_WEIGHTS, residual_weights=RESIDUAL_WEIGHTS):
+    def __init__(self, base_weights=BASE_WEIGHTS, residual_weights=RESIDUAL_WEIGHTS, *, turn_weights=None):
         super().__init__(base_weights=base_weights, residual_weights=residual_weights)
+        self.turn_residual = None
+        if turn_weights is not None:
+            with np.load(turn_weights, allow_pickle=False) as archive:
+                self.turn_residual = load_layers(archive, "residual", 3)
 
     def step(self, q, dq, quat, velocity):
-        return super().step(q, dq, quat, trim_turn(velocity))
+        vx, vy, yaw = velocity
+        turning = max(abs(vx), abs(vy)) < 0.01 <= abs(yaw)
+        residual = self.turn_residual if turning and self.turn_residual is not None else self.residual
+        return self._step(q, dq, quat, trim_turn(velocity), residual)

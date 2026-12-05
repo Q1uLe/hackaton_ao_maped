@@ -204,10 +204,14 @@ class Course:
 
 
 def evaluate(weights, seeds, *, perturbed=False, turn_trim=False, joint_limits=None,
-             stress=0.0, mixed_directions=False, **commands):
+             stress=0.0, mixed_directions=False, turn_weights=None, **commands):
     course = Course(joint_limits=joint_limits)
-    policy_type = OnsiteWalkingPolicy if turn_trim else WalkingPolicy
-    policy = policy_type(residual_weights=weights)
+    if turn_trim:
+        policy = OnsiteWalkingPolicy(residual_weights=weights, turn_weights=turn_weights)
+    else:
+        if turn_weights is not None:
+            raise ValueError("the turn residual requires the onsite controller")
+        policy = WalkingPolicy(residual_weights=weights)
     rows = []
     for i, seed in enumerate(seeds):
         rng = np.random.default_rng(seed + 50000)
@@ -268,6 +272,7 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", default=[487001, 487002, 487003, 487004])
     parser.add_argument("--perturbed", action="store_true")
     parser.add_argument("--turn-trim", action="store_true")
+    parser.add_argument("--turn-residual", type=Path)
     parser.add_argument("--opposite-arc", action="store_true")
     parser.add_argument("--sdk-limits", type=Path)
     parser.add_argument("--stress", type=float, default=0.0)
@@ -279,7 +284,8 @@ def main():
     limits = read_sdk_limits(args.sdk_limits) if args.sdk_limits else None
     metrics = evaluate(None if args.pretrained else args.residual, args.seeds,
                        perturbed=args.perturbed, turn_trim=args.turn_trim, opposite_arc=args.opposite_arc,
-                       joint_limits=limits, stress=args.stress, mixed_directions=args.mixed_directions)
+                       joint_limits=limits, stress=args.stress, mixed_directions=args.mixed_directions,
+                       turn_weights=args.turn_residual)
     if args.output:
         args.output.parent.mkdir(exist_ok=True, parents=True)
         args.output.write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n", encoding="utf-8")

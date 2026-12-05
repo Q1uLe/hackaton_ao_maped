@@ -24,11 +24,12 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def run_policy(weights, trim, limits_path, stress, nominal_seeds, stress_seeds):
+def run_policy(weights, trim, turn_weights, limits_path, stress, nominal_seeds, stress_seeds):
     limits = read_sdk_limits(limits_path)
-    options = dict(turn_trim=trim, joint_limits=limits, mixed_directions=True)
+    options = dict(turn_trim=trim, turn_weights=turn_weights, joint_limits=limits, mixed_directions=True)
     return {
         "residual_sha256": digest(weights) if weights else None,
+        "turn_residual_sha256": digest(turn_weights) if turn_weights else None,
         "turn_trim": trim,
         "nominal": evaluate(weights, nominal_seeds, **options),
         "stress": evaluate(weights, stress_seeds, stress=stress, **options),
@@ -82,6 +83,7 @@ def paired(before, after):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--turn-residual", type=Path)
     parser.add_argument("--sdk-limits", type=Path, default=SDK_LIMITS)
     parser.add_argument("--stress", type=float, default=1.0)
     parser.add_argument("--workers", type=int, default=4, choices=range(1, 5))
@@ -93,14 +95,15 @@ def main():
     nominal_seeds = tuple(range(args.seed_base, args.seed_base + 12))
     stress_seeds = tuple(range(args.seed_base + 100, args.seed_base + 120))
     policies = {
-        "walk_these_ways": (None, False),
-        "walk_these_ways_same_trim": (None, True),
-        "t3_onsite": (RESIDUAL_WEIGHTS, True),
-        "candidate": (args.candidate, True),
+        "walk_these_ways": (None, False, None),
+        "walk_these_ways_same_trim": (None, True, None),
+        "t3_onsite": (RESIDUAL_WEIGHTS, True, None),
+        "candidate": (args.candidate, True, args.turn_residual),
     }
     with ProcessPoolExecutor(args.workers) as pool:
-        jobs = {name: pool.submit(run_policy, weights, trim, args.sdk_limits, args.stress, nominal_seeds, stress_seeds)
-                for name, (weights, trim) in policies.items()}
+        jobs = {name: pool.submit(run_policy, weights, trim, turn_weights, args.sdk_limits, args.stress,
+                                  nominal_seeds, stress_seeds)
+                for name, (weights, trim, turn_weights) in policies.items()}
         results = {}
         for name, job in jobs.items():
             result = job.result()
