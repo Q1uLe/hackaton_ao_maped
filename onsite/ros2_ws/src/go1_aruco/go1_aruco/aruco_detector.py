@@ -13,8 +13,8 @@ from sensor_msgs.msg import CompressedImage
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
 
-from go1_aruco.core import (Confirmer, MarkerDetector, Preprocessor, annotate,
-                            decode_gray)
+from go1_aruco.core import (Confirmer, annotate, build_detector,
+                            build_stream_processor)
 
 DEFAULT_TOPICS = ['/camera_left/image_raw/compressed',
                   '/camera_right/image_raw/compressed',
@@ -23,12 +23,11 @@ DEFAULT_NAMES = ['camera_left', 'camera_right', 'camera']
 
 
 class Stream:
-    def __init__(self, name, topic, max_rate_hz, pre, decode_reduce):
+    def __init__(self, name, topic, max_rate_hz, proc):
         self.name = name
         self.topic = topic
         self.period = 1.0 / max_rate_hz if max_rate_hz > 0 else 0.0
-        self.pre = pre
-        self.decode_reduce = decode_reduce
+        self.proc = proc
         self.last_t = 0.0
         self.last_debug_t = 0.0
         self.last_ids = []
@@ -57,20 +56,13 @@ class ArucoDetectorNode(Node):
         self.confirm_frames = d('confirm_frames', 3).value
         self.confirm_window_s = d('confirm_window_s', 4.0).value
         self.hold_s = d('detections_hold_s', 1.0).value
-        self.debug_rate_hz = d('debug_rate_hz', 1.0).value
+        self.debug_rate_hz = d('debug_rate_hz', 5.0).value
         self.debug_width = d('debug_width', 480).value
         self.debug_quality = d('debug_jpeg_quality', 60).value
+        self.debug_only_if_subscribed = d('debug_only_if_subscribed', True).value
         self.stats_period_s = d('stats_period_s', 10.0).value
         self.results_dir = d('results_dir', '/tmp/go1_results').value
-        self.detector = MarkerDetector(
-            dictionary=d('dictionary', 'DICT_4X4_50').value,
-            error_correction_rate=d('error_correction_rate', 0.2).value,
-            min_perimeter_rate=d('min_perimeter_rate', 0.02).value,
-            refine=d('corner_refine', True).value,
-            min_side_px=d('min_side_px', 18.0).value,
-            min_side_ratio=d('min_side_ratio', 0.3).value,
-            border_margin_px=d('border_margin_px', 2.0).value,
-            allowed_ids=list(d('allowed_ids', [-1]).value))
+        self.detector = build_detector(lambda k, dv: d(k, dv).value)
         self.confirmer = Confirmer(self.confirm_frames, self.confirm_window_s)
 
         sensor_qos = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT,
@@ -84,13 +76,9 @@ class ArucoDetectorNode(Node):
         self._subs = []
         for name, topic in zip(names, topics):
             rate = d(name + '.max_rate_hz', -1.0).value
-            pre = Preprocessor(
-                crop=list(d(name + '.crop', [0.0, 0.0, 1.0, 1.0]).value),
-                rotate=d(name + '.rotate', 0).value,
-                scale=d(name + '.scale', 1.0).value,
-                clahe=d(name + '.clahe', False).value)
-            st = Stream(name, topic, rate if rate > 0 else self.max_rate_hz, pre,
-                        d(name + '.decode_reduce', decode_reduce).value)
+            st = Stream(name, topic, rate if rate > 0 else self.max_rate_hz,
+                        build_stream_processor(lambda k, dv: d(k, dv).value, name,
+                                               self.detector, decode_reduce))
             st.debug_pub = self.create_publisher(
                 CompressedImage, '/aruco/debug/%s/compressed' % name, 1)
             self.streams[name] = st
@@ -125,11 +113,7 @@ class ArucoDetectorNode(Node):
         st.last_t = now
         w0, c0 = time.perf_counter(), time.thread_time()
         try:
-            gray = decode_gray(bytes(msg.data), st.decode_reduce)
-            if gray is None:
-                raise ValueError('imdecode failed')
-            gray = st.pre(gray)
-            dets = self.detector.detect(gray)
+            gray, dets, _ = st.proc.process(bytes(msg.data))
         except Exception as e:  # a corrupt JPEG must not kill the node
             st.errors += 1
             if st.errors <= 3:
@@ -151,7 +135,8 @@ class ArucoDetectorNode(Node):
             self._publish_unique()
             self._save()
         self._publish_detections(now)
-        if self.debug_rate_hz > 0 and now - st.last_debug_t >= 1.0 / self.debug_rate_hz:
+        if (self.debug_rate_hz > 0 and now - st.last_debug_t >= 1.0 / self.debug_rate_hz
+                and (not self.debug_only_if_subscribed or st.debug_pub.get_subscription_count() > 0)):
             st.last_debug_t = now
             self._publish_debug(st, gray, dets, msg.header)
         st.wall_s += time.perf_counter() - w0

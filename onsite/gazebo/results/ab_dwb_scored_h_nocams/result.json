@@ -1,0 +1,178 @@
+{
+  "label": "scored_175723",
+  "mode": "mission",
+  "end_reason": "mission DONE",
+  "goal": [
+    22.7,
+    0.0,
+    0.0
+  ],
+  "final_gt_pose": [
+    22.494,
+    0.136,
+    -0.038
+  ],
+  "final_distance_to_goal_m": 0.247,
+  "final_yaw_error_deg": 2.2,
+  "goal_reached": true,
+  "goal_tolerance_m": 0.5,
+  "duration_sim_s": 124.0,
+  "duration_wall_s": 144.1,
+  "rtf": 0.861,
+  "goal_attempts": 1,
+  "path_length_gt_m": 31.59,
+  "contacts": {
+    "episodes": 0,
+    "list": [],
+    "footprint_xmin_xmax_ymin_ymax": [
+      -0.25,
+      0.3,
+      -0.15,
+      0.15
+    ],
+    "min_clearance_m": 0.09,
+    "method": "geometric: footprint rectangle at GT pose vs world boxes/cylinders"
+  },
+  "localization_error_map_vs_gt": {
+    "samples": 128,
+    "mean_m": 0.075,
+    "p95_m": 0.16,
+    "max_m": 0.181,
+    "max_yaw_deg": 8.4
+  },
+  "odom_drift_end": {
+    "xy_m": 0.11,
+    "yaw_deg": 0.0
+  },
+  "aruco": {
+    "unique_ids": [],
+    "world_marker_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "found_correct": [],
+    "n_found_correct": 0,
+    "n_world": 19,
+    "wrong_ids": [],
+    "seen_in_detections_any": [],
+    "missed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "mission": {
+    "final_state": {
+      "state": "DONE",
+      "item_index": 9,
+      "item_count": 10,
+      "item": "FINAL goto(22.70, 0.00, yaw=0.00)",
+      "elapsed_s": 140.0,
+      "final_reached": true,
+      "skipped": [],
+      "unique_ids": []
+    },
+    "transitions": [
+      {
+        "t_sim": 54.8,
+        "state": "WAITING_GOAL",
+        "item": ""
+      },
+      {
+        "t_sim": 60.0,
+        "state": "STARTING",
+        "item": ""
+      },
+      {
+        "t_sim": 60.1,
+        "state": "RUNNING",
+        "item": "room_north goto(6.10, 1.50, yaw=0.00)"
+      },
+      {
+        "t_sim": 85.0,
+        "state": "RUNNING",
+        "item": "room_sweep.0 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 87.8,
+        "state": "RUNNING",
+        "item": "room_sweep.p0 wait(1.5 s)"
+      },
+      {
+        "t_sim": 89.3,
+        "state": "RUNNING",
+        "item": "room_sweep.1 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 92.1,
+        "state": "RUNNING",
+        "item": "room_sweep.p1 wait(1.5 s)"
+      },
+      {
+        "t_sim": 93.6,
+        "state": "RUNNING",
+        "item": "room_sweep.2 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 96.4,
+        "state": "RUNNING",
+        "item": "room_sweep.p2 wait(1.5 s)"
+      },
+      {
+        "t_sim": 97.9,
+        "state": "RUNNING",
+        "item": "room_sweep.3 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 100.8,
+        "state": "RUNNING",
+        "item": "room_sweep.p3 wait(1.5 s)"
+      },
+      {
+        "t_sim": 102.3,
+        "state": "RUNNING",
+        "item": "FINAL goto(22.70, 0.00, yaw=0.00)"
+      },
+      {
+        "t_sim": 184.0,
+        "state": "DONE",
+        "item": "FINAL goto(22.70, 0.00, yaw=0.00)"
+      }
+    ]
+  },
+  "cmd_vel_msgs": 1325,
+  "wall_total_s": 150.1
+}

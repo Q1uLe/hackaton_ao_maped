@@ -89,28 +89,37 @@ RUN cd /tmp && curl -fsSLO "${FREEDOG_WHEEL_URL}" && \
 #    Takes 30-60 min on a Nano. Memory: LRS_JOBS=2 is the safe value for 4 GB (+ swap).
 # ---------------------------------------------------------------------------------------------
 ARG LRS_JOBS=2
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        libusb-1.0-0-dev libudev-dev libssl-dev pkg-config cmake git build-essential \
-    && rm -rf /var/lib/apt/lists/* \
-    && LRS_VER="$(dpkg-query -W -f='${Version}' ros-humble-librealsense2 | sed 's/-.*//')" \
-    && echo "librealsense2 version from apt: ${LRS_VER}" \
-    && git clone --depth 1 --branch "v${LRS_VER}" https://github.com/IntelRealSense/librealsense /tmp/lrs \
-    && cmake -S /tmp/lrs -B /tmp/lrs/build -DCMAKE_BUILD_TYPE=Release \
-        -DFORCE_RSUSB_BACKEND=ON \
-        -DBUILD_EXAMPLES=OFF -DBUILD_GRAPHICAL_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_UNIT_TESTS=OFF \
-        -DBUILD_GLSL_EXTENSIONS=OFF -DBUILD_WITH_CUDA=OFF -DBUILD_WITH_OPENMP=OFF \
-        -DBUILD_PYTHON_BINDINGS=OFF -DCHECK_FOR_UPDATES=OFF -DENABLE_CCACHE=OFF \
-    && cmake --build /tmp/lrs/build -j"${LRS_JOBS}" --target realsense2 \
-    && NEW_SO="$(readlink -f /tmp/lrs/build/librealsense2.so)" \
-    && APT_SO="$(readlink -f /opt/ros/humble/lib/aarch64-linux-gnu/librealsense2.so)" \
-    && echo "replacing ${APT_SO} with ${NEW_SO}" \
-    && cp -f "${NEW_SO}" "${APT_SO}" \
-    && ! grep -aq v4l2_video_md_syncer "${APT_SO}" \
-    && source /opt/ros/humble/setup.bash \
-    && LDD_OUT="$(ldd -r /opt/ros/humble/lib/librealsense2_camera.so 2>&1 || true)" \
-    && ! grep -Eqi "undefined symbol|not found" <<<"${LDD_OUT}" \
-    && apt-mark hold ros-humble-librealsense2 \
-    && rm -rf /tmp/lrs
+# BUILD_LIBREALSENSE=0 skips the long librealsense build (a first usable image sooner). Then realsense2_camera runs on the
+# apt library with the V4L2 backend: it may fail or drop frames on the stock L4T 4.9 kernel; everything else is unaffected.
+# Rebuild with the default (1) before relying on the RealSense. check.sh reports which variant the image has.
+ARG BUILD_LIBREALSENSE=1
+RUN if [ "${BUILD_LIBREALSENSE}" != "1" ]; then \
+        echo "BUILD_LIBREALSENSE=${BUILD_LIBREALSENSE}: librealsense RSUSB build SKIPPED (apt V4L2 backend stays)" && \
+        mkdir -p /opt/go1 && touch /opt/go1/RS_V4L2_BACKEND; \
+    else \
+        apt-get update && apt-get install -y --no-install-recommends \
+            libusb-1.0-0-dev libudev-dev libssl-dev pkg-config cmake git build-essential \
+        && rm -rf /var/lib/apt/lists/* \
+        && LRS_VER="$(dpkg-query -W -f='${Version}' ros-humble-librealsense2 | sed 's/-.*//')" \
+        && echo "librealsense2 version from apt: ${LRS_VER}" \
+        && git clone --depth 1 --branch "v${LRS_VER}" https://github.com/IntelRealSense/librealsense /tmp/lrs \
+        && cmake -S /tmp/lrs -B /tmp/lrs/build -DCMAKE_BUILD_TYPE=Release \
+            -DFORCE_RSUSB_BACKEND=ON \
+            -DBUILD_EXAMPLES=OFF -DBUILD_GRAPHICAL_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_UNIT_TESTS=OFF \
+            -DBUILD_GLSL_EXTENSIONS=OFF -DBUILD_WITH_CUDA=OFF -DBUILD_WITH_OPENMP=OFF \
+            -DBUILD_PYTHON_BINDINGS=OFF -DCHECK_FOR_UPDATES=OFF -DENABLE_CCACHE=OFF \
+        && cmake --build /tmp/lrs/build -j"${LRS_JOBS}" --target realsense2 \
+        && NEW_SO="$(readlink -f /tmp/lrs/build/librealsense2.so)" \
+        && APT_SO="$(readlink -f /opt/ros/humble/lib/aarch64-linux-gnu/librealsense2.so)" \
+        && echo "replacing ${APT_SO} with ${NEW_SO}" \
+        && cp -f "${NEW_SO}" "${APT_SO}" \
+        && ! grep -aq v4l2_video_md_syncer "${APT_SO}" \
+        && source /opt/ros/humble/setup.bash \
+        && LDD_OUT="$(ldd -r /opt/ros/humble/lib/librealsense2_camera.so 2>&1 || true)" \
+        && ! grep -Eqi "undefined symbol|not found" <<<"${LDD_OUT}" \
+        && apt-mark hold ros-humble-librealsense2 \
+        && rm -rf /tmp/lrs; \
+    fi
 
 # ---------------------------------------------------------------------------------------------
 # 4. LDROBOT lidar driver from source (LD06 / LD19 / STL27L), pinned commit
@@ -139,7 +148,9 @@ RUN chmod +x /opt/go1/entrypoint.sh /opt/go1/check.sh \
 # 6. gait (pure Python + numpy, no ROS): importable as go1_gait
 # ---------------------------------------------------------------------------------------------
 COPY gait /opt/go1/gait
-ENV PYTHONPATH=/opt/go1/gait
+# go1_gait_bridge/gait.launch.py looks for the runtime in $GO1_GAIT_DIR
+ENV PYTHONPATH=/opt/go1/gait \
+    GO1_GAIT_DIR=/opt/go1/gait
 
 # ---------------------------------------------------------------------------------------------
 # 7. our ROS 2 workspace (Python/launch packages; go1_side_camera and go1_fake_sim are excluded

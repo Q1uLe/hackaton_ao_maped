@@ -91,3 +91,18 @@ def test_negatives_no_false_confirmations():
         t += 0.2
     print('\nnegatives: %d frames, raw false detections=%d, confirmed=%s' % (frames, raw_hits, conf.ids()))
     assert conf.ids() == []
+
+
+def test_negatives_with_guess_undistortion_no_false_confirmations():
+    from go1_aruco.core import Preprocessor, Undistorter
+    rng = np.random.default_rng(9)
+    pre = Preprocessor(undistort=Undistorter.guess_fisheye(110, None, 1.0, 1.5))
+    det = MarkerDetector('DICT_4X4_50', min_side_px=18)
+    conf = Confirmer(3, 4.0)
+    t = 0.0
+    kinds = ['noise', 'rects', 'checker', 'randbits', 'lines']
+    for i in range(500):
+        data, _ = negative_image(kinds[i % 5], SIZES[0], rng)
+        conf.update(t, 'cam', det.detect(pre(decode_gray(data))))
+        t += 0.2
+    assert conf.ids() == []

@@ -1,0 +1,104 @@
+{
+  "label": "smoke",
+  "mode": "nav2",
+  "end_reason": "nav2 result SUCCEEDED",
+  "goal": [
+    2.5,
+    0.0,
+    0.0
+  ],
+  "final_gt_pose": [
+    2.384,
+    -0.02,
+    0.168
+  ],
+  "final_distance_to_goal_m": 0.117,
+  "final_yaw_error_deg": 9.6,
+  "goal_reached": true,
+  "goal_tolerance_m": 0.3,
+  "duration_sim_s": 9.5,
+  "duration_wall_s": 21.4,
+  "rtf": 0.444,
+  "goal_attempts": 1,
+  "path_length_gt_m": 2.49,
+  "contacts": {
+    "episodes": 0,
+    "list": [],
+    "footprint_xmin_xmax_ymin_ymax": [
+      -0.25,
+      0.3,
+      -0.15,
+      0.15
+    ],
+    "min_clearance_m": 0.25,
+    "method": "geometric: footprint rectangle at GT pose vs world boxes/cylinders"
+  },
+  "localization_error_map_vs_gt": {
+    "samples": 10,
+    "mean_m": 0.057,
+    "p95_m": 0.084,
+    "max_m": 0.12,
+    "max_yaw_deg": 7.0
+  },
+  "odom_drift_end": {
+    "xy_m": 0.094,
+    "yaw_deg": 0.0
+  },
+  "aruco": {
+    "unique_ids": [],
+    "world_marker_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "found_correct": [],
+    "n_found_correct": 0,
+    "n_world": 19,
+    "wrong_ids": [],
+    "seen_in_detections_any": [],
+    "missed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "mission": {
+    "final_state": {},
+    "transitions": []
+  },
+  "nav2_result": "SUCCEEDED",
+  "cmd_vel_msgs": 203,
+  "wall_total_s": 32.8
+}

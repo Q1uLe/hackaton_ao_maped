@@ -1,0 +1,8 @@
+# Survey route for the Gazebo rehearsal (map frame == Gazebo world frame, spawn at the origin).
+# One viewpoint in the north half of the central room (x 3.25..8.85, y -2.25..2.25), clear of the
+# obstacle layouts used here (training, scored_g), then a 360 deg spin in 90 deg steps; the final
+# goal (course finish) comes from /goal_pose (gt_monitor plays the operator).
+defaults: {timeout_s: 120, retries: 1}
+route:
+  - {type: goto, x: 6.1, y: 1.5, yaw: 0.0, name: room_north}
+  - {type: spin, angle: 6.283, step: 1.571, pause_s: 1.5, timeout_s: 60, name: room_sweep}

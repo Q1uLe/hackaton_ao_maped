@@ -1,0 +1,159 @@
+{
+ "ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18
+ ],
+ "details": {
+  "0": {
+   "camera": "camera_right",
+   "side_px": 42.0,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:40:28",
+   "stamp": 50.0
+  },
+  "1": {
+   "camera": "camera_left",
+   "side_px": 44.2,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:40:28",
+   "stamp": 50.0
+  },
+  "2": {
+   "camera": "camera",
+   "side_px": 24.4,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:40:30",
+   "stamp": 51.6
+  },
+  "3": {
+   "camera": "camera",
+   "side_px": 21.3,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:40:31",
+   "stamp": 51.8
+  },
+  "4": {
+   "camera": "camera",
+   "side_px": 20.4,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:42:48",
+   "stamp": 97.8
+  },
+  "5": {
+   "camera": "camera",
+   "side_px": 28.3,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:42:52",
+   "stamp": 100.2
+  },
+  "6": {
+   "camera": "camera",
+   "side_px": 20.5,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:43:13",
+   "stamp": 108.6
+  },
+  "7": {
+   "camera": "camera",
+   "side_px": 38.9,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:43:03",
+   "stamp": 106.2
+  },
+  "8": {
+   "camera": "camera",
+   "side_px": 30.0,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:43:20",
+   "stamp": 113.4
+  },
+  "9": {
+   "camera": "camera",
+   "side_px": 28.1,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:43:39",
+   "stamp": 120.8
+  },
+  "10": {
+   "camera": "camera",
+   "side_px": 23.7,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:43:46",
+   "stamp": 125.2
+  },
+  "11": {
+   "camera": "camera",
+   "side_px": 18.4,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:44:05",
+   "stamp": 134.2
+  },
+  "12": {
+   "camera": "camera_left",
+   "side_px": 19.9,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:43:55",
+   "stamp": 131.0
+  },
+  "13": {
+   "camera": "camera",
+   "side_px": 44.4,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:44:14",
+   "stamp": 141.2
+  },
+  "14": {
+   "camera": "camera",
+   "side_px": 43.2,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:44:29",
+   "stamp": 146.8
+  },
+  "15": {
+   "camera": "camera",
+   "side_px": 22.3,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:44:42",
+   "stamp": 155.0
+  },
+  "16": {
+   "camera": "camera",
+   "side_px": 23.5,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:44:41",
+   "stamp": 154.8
+  },
+  "17": {
+   "camera": "camera",
+   "side_px": 22.6,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:44:57",
+   "stamp": 166.0
+  },
+  "18": {
+   "camera": "camera",
+   "side_px": 22.9,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:44:57",
+   "stamp": 166.4
+  }
+ },
+ "saved_at": "2026-12-05 14:48:41"
+}

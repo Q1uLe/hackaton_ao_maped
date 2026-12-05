@@ -17,11 +17,22 @@ aruco_detector:
     confirm_window_s: 4.0       # ... within this time
     allowed_ids: [-1]           # [-1] = any; otherwise whitelist (do NOT use on scored runs)
     detections_hold_s: 1.0
-    debug_rate_hz: 1.0
+    # Debug images (/aruco/debug/<camera>/compressed): what the judges/operator see in RViz2.
+    # Cost measured with aruco_bench (x86, 1 thread): annotate + JPEG encode = 1-2 ms per debug frame
+    # (width 480, q 60: ~17 KB/frame). 5 Hz x 3 cameras = ~2% of one core and ~250 KB/s of network.
+    # Raising width above the camera width does nothing; quality 80 costs +25% bytes. On the Jetson Nano
+    # expect 3-5x the CPU numbers. Rate is capped by max_rate_hz (a debug frame is a processed frame).
+    debug_rate_hz: 5.0
     debug_width: 480
     debug_jpeg_quality: 60
+    debug_only_if_subscribed: true   # publish only while someone (RViz2) listens: no cost otherwise
     results_dir: /tmp/go1_results
     stats_period_s: 10.0
+    # Fisheye: see README. Options per camera (calibration file wins over the guess):
+    # camera_left.calibration: /config/camera_left_calib.yaml   # K, D, image_size (OpenCV fisheye or standard)
+    # camera_left.guess_fisheye_hfov_deg: 110.0                 # no calibration: assume equidistant lens (write a float)
+    # camera_left.undistort_balance: 1.0                        # 0 = crop to valid, 1 = keep whole FOV
+    # camera_left.undistort_scale: 1.5                          # output size factor; 1.5 keeps edge markers large (+~3 ms)
     # per camera overrides, e.g.:
     # camera_left.crop: [0.0, 0.0, 1.0, 1.0]   # x0 y0 x1 y1 fractions
     # camera_left.rotate: 0                    # 0/90/180/270 clockwise

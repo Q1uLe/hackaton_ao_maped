@@ -108,3 +108,45 @@ def negative_image(kind, size, rng):
     img = cv2.GaussianBlur(img, (0, 0), float(rng.uniform(0, 1.2)))
     ok, buf = cv2.imencode('.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, int(rng.integers(50, 90))])
     return buf.tobytes(), img
+
+
+_FE_CACHE = {}
+
+
+def fisheye_distort(pin, Kpin, K, D, out_size):
+    """Resample a pinhole image (intrinsics Kpin) into a fisheye image (K, D, out_size)."""
+    w, h = out_size
+    key = (id(K), id(D), w, h, tuple(np.ravel(Kpin)))
+    if key not in _FE_CACHE:
+        uu, vv = np.meshgrid(np.arange(w), np.arange(h))
+        pts = np.stack([uu, vv], -1).reshape(-1, 1, 2).astype(np.float64)
+        und = cv2.fisheye.undistortPoints(pts, K, D, P=Kpin)
+        _FE_CACHE[key] = (und[:, 0, 0].reshape(h, w).astype(np.float32),
+                          und[:, 0, 1].reshape(h, w).astype(np.float32))
+    mx, my = _FE_CACHE[key]
+    return cv2.remap(pin, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+def fisheye_point(u, v, Kpin, K, D):
+    """Distorted pixel (u, v) -> pinhole pixel."""
+    p = cv2.fisheye.undistortPoints(np.float64([[[u, v]]]), K, D, P=Kpin)
+    return float(p[0, 0, 0]), float(p[0, 0, 1])
+
+
+def render_fisheye(dict_name, marker_id, black_px, target_uv, K, D, size=(464, 400),
+                   noise_sigma=2.0, jpeg_q=80, rng=None, yaw_deg=0.0):
+    """Frontal wall marker whose centre lands at pixel target_uv of a fisheye image.
+
+    black_px is the marker side in the equivalent pinhole image with the same focal length
+    (= its size at the image centre). Returns (jpeg_bytes, gray_fisheye)."""
+    rng = rng or np.random.default_rng(0)
+    f = float(K[0, 0])
+    Kpin = np.array([[f, 0, 600.0], [0, f, 550.0], [0, 0, 1]])
+    cx, cy = fisheye_point(target_uv[0], target_uv[1], Kpin, K, D)
+    _, pin, _ = render(dict_name, marker_id, black_px, size=(1200, 1100), center=(600 + (cx - 600), cy),
+                       yaw_deg=yaw_deg, rng=rng, jpeg_q=95)
+    fe = fisheye_distort(pin, Kpin, K, D, size).astype(np.float32)
+    fe += rng.normal(0, noise_sigma, fe.shape).astype(np.float32)
+    fe = np.clip(fe, 0, 255).astype(np.uint8)
+    ok, buf = cv2.imencode('.jpg', fe, [cv2.IMWRITE_JPEG_QUALITY, int(jpeg_q)])
+    return buf.tobytes(), fe

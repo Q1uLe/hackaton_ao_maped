@@ -1,0 +1,30 @@
+
+Files:             scored_175052_0.db3
+Bag size:          319.9 MiB
+Storage id:        sqlite3
+Duration:          278.643747344s
+Start:             Dec  5 2026 14:51:04.734191494 (1796482264.734191494)
+End:               Dec  5 2026 14:55:43.377938838 (1796482543.377938838)
+Messages:          242868
+Topic information: Topic: /goal_pose | Type: geometry_msgs/msg/PoseStamped | Count: 1 | Serialization Format: cdr
+                   Topic: /aruco/detections | Type: std_msgs/msg/String | Count: 2042 | Serialization Format: cdr
+                   Topic: /aruco/unique_ids | Type: std_msgs/msg/String | Count: 18 | Serialization Format: cdr
+                   Topic: /camera/color/image_raw/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 0 | Serialization Format: cdr
+                   Topic: /mission/state | Type: std_msgs/msg/String | Count: 504 | Serialization Format: cdr
+                   Topic: /cmd_vel | Type: geometry_msgs/msg/Twist | Count: 1779 | Serialization Format: cdr
+                   Topic: /scan_raw | Type: sensor_msgs/msg/LaserScan | Count: 4160 | Serialization Format: cdr
+                   Topic: /imu/data | Type: sensor_msgs/msg/Imu | Count: 41281 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 6200 | Serialization Format: cdr
+                   Topic: /amcl_pose | Type: geometry_msgs/msg/PoseWithCovarianceStamped | Count: 333 | Serialization Format: cdr
+                   Topic: /map | Type: nav_msgs/msg/OccupancyGrid | Count: 1 | Serialization Format: cdr
+                   Topic: /camera_right/image_raw/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 1042 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 2 | Serialization Format: cdr
+                   Topic: /camera_left/image_raw/compressed | Type: sensor_msgs/msg/CompressedImage | Count: 1042 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 177852 | Serialization Format: cdr
+                   Topic: /cmd_vel_nav | Type: geometry_msgs/msg/Twist | Count: 1770 | Serialization Format: cdr
+                   Topic: /global_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 179 | Serialization Format: cdr
+                   Topic: /local_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 338 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 4152 | Serialization Format: cdr
+                   Topic: /plan | Type: nav_msgs/msg/Path | Count: 172 | Serialization Format: cdr
+
+320M	/runs/bags/scored_175052

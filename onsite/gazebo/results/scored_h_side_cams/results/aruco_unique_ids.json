@@ -1,0 +1,119 @@
+{
+ "ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "details": {
+  "0": {
+   "camera": "camera_right",
+   "side_px": 44.0,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:51:51",
+   "stamp": 53.001
+  },
+  "1": {
+   "camera": "camera_left",
+   "side_px": 42.4,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:51:51",
+   "stamp": 53.001
+  },
+  "2": {
+   "camera": "camera_right",
+   "side_px": 42.1,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:51:58",
+   "stamp": 58.601
+  },
+  "3": {
+   "camera": "camera_left",
+   "side_px": 42.4,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:51:58",
+   "stamp": 58.801
+  },
+  "4": {
+   "camera": "camera_right",
+   "side_px": 37.8,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:53:13",
+   "stamp": 112.801
+  },
+  "5": {
+   "camera": "camera_left",
+   "side_px": 46.3,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:53:16",
+   "stamp": 115.401
+  },
+  "6": {
+   "camera": "camera_right",
+   "side_px": 38.0,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:53:36",
+   "stamp": 127.201
+  },
+  "7": {
+   "camera": "camera_right",
+   "side_px": 20.8,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:53:18",
+   "stamp": 116.601
+  },
+  "8": {
+   "camera": "camera_right",
+   "side_px": 40.1,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:53:47",
+   "stamp": 135.201
+  },
+  "9": {
+   "camera": "camera_left",
+   "side_px": 48.4,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:53:51",
+   "stamp": 138.801
+  },
+  "10": {
+   "camera": "camera_right",
+   "side_px": 38.6,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:53:56",
+   "stamp": 142.401
+  },
+  "11": {
+   "camera": "camera_left",
+   "side_px": 40.0,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:54:09",
+   "stamp": 152.401
+  },
+  "12": {
+   "camera": "camera_right",
+   "side_px": 43.5,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:54:06",
+   "stamp": 149.601
+  },
+  "13": {
+   "camera": "camera_left",
+   "side_px": 39.9,
+   "seen": 3,
+   "wall_time": "2026-12-05 14:54:21",
+   "stamp": 161.201
+  }
+ },
+ "saved_at": "2026-12-05 14:55:43"
+}

@@ -25,6 +25,7 @@ setup(
             'aruco_detector = go1_aruco.aruco_detector:main',
             'dict_probe = go1_aruco.dict_probe:main',
             'aruco_bench = go1_aruco.aruco_bench:main',
+            'aruco_replay = go1_aruco.replay:main',
         ],
     },
 )

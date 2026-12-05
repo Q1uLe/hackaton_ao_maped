@@ -1,0 +1,241 @@
+{
+  "label": "scored_173928",
+  "mode": "mission",
+  "end_reason": "mission DONE",
+  "goal": [
+    22.7,
+    0.0,
+    0.0
+  ],
+  "final_gt_pose": [
+    22.479,
+    0.076,
+    0.378
+  ],
+  "final_distance_to_goal_m": 0.234,
+  "final_yaw_error_deg": 21.7,
+  "goal_reached": true,
+  "goal_tolerance_m": 0.5,
+  "duration_sim_s": 185.5,
+  "duration_wall_s": 493.3,
+  "rtf": 0.376,
+  "goal_attempts": 1,
+  "path_length_gt_m": 31.53,
+  "contacts": {
+    "episodes": 0,
+    "list": [],
+    "footprint_xmin_xmax_ymin_ymax": [
+      -0.25,
+      0.3,
+      -0.15,
+      0.15
+    ],
+    "min_clearance_m": 0.12,
+    "method": "geometric: footprint rectangle at GT pose vs world boxes/cylinders"
+  },
+  "localization_error_map_vs_gt": {
+    "samples": 189,
+    "mean_m": 0.12,
+    "p95_m": 0.193,
+    "max_m": 0.207,
+    "max_yaw_deg": 4.8
+  },
+  "odom_drift_end": {
+    "xy_m": 0.22,
+    "yaw_deg": 0.0
+  },
+  "aruco": {
+    "unique_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "world_marker_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "found_correct": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "n_found_correct": 19,
+    "n_world": 19,
+    "wrong_ids": [],
+    "seen_in_detections_any": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21
+    ],
+    "missed": []
+  },
+  "mission": {
+    "final_state": {
+      "state": "DONE",
+      "item_index": 9,
+      "item_count": 10,
+      "item": "FINAL goto(22.70, 0.00, yaw=0.00)",
+      "elapsed_s": 480.7,
+      "final_reached": false,
+      "skipped": [
+        "FINAL goto(22.70, 0.00, yaw=0.00)"
+      ],
+      "unique_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "transitions": [
+      {
+        "t_sim": 44.3,
+        "state": "WAITING_GOAL",
+        "item": ""
+      },
+      {
+        "t_sim": 49.5,
+        "state": "STARTING",
+        "item": ""
+      },
+      {
+        "t_sim": 49.6,
+        "state": "RUNNING",
+        "item": "room_north goto(6.10, 1.50, yaw=0.00)"
+      },
+      {
+        "t_sim": 73.2,
+        "state": "RUNNING",
+        "item": "room_sweep.0 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 76.0,
+        "state": "RUNNING",
+        "item": "room_sweep.p0 wait(1.5 s)"
+      },
+      {
+        "t_sim": 77.1,
+        "state": "RUNNING",
+        "item": "room_sweep.1 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 79.9,
+        "state": "RUNNING",
+        "item": "room_sweep.p1 wait(1.5 s)"
+      },
+      {
+        "t_sim": 80.7,
+        "state": "RUNNING",
+        "item": "room_sweep.2 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 83.6,
+        "state": "RUNNING",
+        "item": "room_sweep.p2 wait(1.5 s)"
+      },
+      {
+        "t_sim": 84.2,
+        "state": "RUNNING",
+        "item": "room_sweep.3 spin(1.57 rad)"
+      },
+      {
+        "t_sim": 87.0,
+        "state": "RUNNING",
+        "item": "room_sweep.p3 wait(1.5 s)"
+      },
+      {
+        "t_sim": 87.5,
+        "state": "RUNNING",
+        "item": "FINAL goto(22.70, 0.00, yaw=0.00)"
+      },
+      {
+        "t_sim": 234.6,
+        "state": "DONE",
+        "item": "FINAL goto(22.70, 0.00, yaw=0.00)"
+      }
+    ]
+  },
+  "cmd_vel_msgs": 3931,
+  "wall_total_s": 501.4
+}

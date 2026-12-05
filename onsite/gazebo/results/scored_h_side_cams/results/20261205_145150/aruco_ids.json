@@ -1,0 +1,128 @@
+{
+ "ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13
+ ],
+ "state": "DONE",
+ "final_reached": false,
+ "final_goal": {
+  "x": 22.7,
+  "y": 0.0,
+  "yaw": 0.0
+ },
+ "duration_s": 228.3,
+ "items": [
+  {
+   "index": 0,
+   "name": "room_north",
+   "type": "goto",
+   "desc": "room_north goto(6.10, 1.50, yaw=0.00)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 40.07
+  },
+  {
+   "index": 1,
+   "name": "room_sweep.0",
+   "type": "spin",
+   "desc": "room_sweep.0 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 43.83
+  },
+  {
+   "index": 2,
+   "name": "room_sweep.p0",
+   "type": "wait",
+   "desc": "room_sweep.p0 wait(1.5 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 45.56
+  },
+  {
+   "index": 3,
+   "name": "room_sweep.1",
+   "type": "spin",
+   "desc": "room_sweep.1 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 49.4
+  },
+  {
+   "index": 4,
+   "name": "room_sweep.p1",
+   "type": "wait",
+   "desc": "room_sweep.p1 wait(1.5 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 51.09
+  },
+  {
+   "index": 5,
+   "name": "room_sweep.2",
+   "type": "spin",
+   "desc": "room_sweep.2 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 54.97
+  },
+  {
+   "index": 6,
+   "name": "room_sweep.p2",
+   "type": "wait",
+   "desc": "room_sweep.p2 wait(1.5 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 56.66
+  },
+  {
+   "index": 7,
+   "name": "room_sweep.3",
+   "type": "spin",
+   "desc": "room_sweep.3 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 60.43
+  },
+  {
+   "index": 8,
+   "name": "room_sweep.p3",
+   "type": "wait",
+   "desc": "room_sweep.p3 wait(1.5 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 62.17
+  },
+  {
+   "index": 9,
+   "name": "FINAL",
+   "type": "goto",
+   "desc": "FINAL goto(22.70, 0.00, yaw=0.00)",
+   "result": "failed",
+   "attempts": 6,
+   "reason": "status 6",
+   "elapsed_s": 227.21
+  }
+ ]
+}

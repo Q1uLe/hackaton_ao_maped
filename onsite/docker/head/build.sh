@@ -4,6 +4,7 @@
 #
 #   docker/head/build.sh                       # tag go1-head:<IMAGE_TAG> and <registry>/<project>/go1-head:<IMAGE_TAG>
 #   BASE_IMAGE=registry.lab.home.arpa/base_images/ros2-base-humble-arm64:v1.0.1 docker/head/build.sh   # local mirror
+#   BUILD_LIBREALSENSE=0 docker/head/build.sh   # skip the 30-60 min librealsense RSUSB build (first usable image sooner)
 #   PUSH=1 docker/head/build.sh                # push to the registry afterwards
 #   EXTRA="--build-arg LRS_JOBS=1" docker/head/build.sh
 #
@@ -47,6 +48,7 @@ DOCKER_BUILDKIT=$BUILDKIT docker build \
     -f "$HERE/Dockerfile" \
     --build-arg "BASE_IMAGE=$BASE_IMAGE" \
     --build-arg "GIT_SHA=$GIT_SHA" \
+    --build-arg "BUILD_LIBREALSENSE=${BUILD_LIBREALSENSE:-1}" \
     ${EXTRA:-} \
     -t "$LOCAL_TAG" -t "$HEAD_IMAGE" \
     "$ONSITE"

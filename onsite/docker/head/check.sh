@@ -28,7 +28,8 @@ lrs="$(ls /opt/ros/humble/lib/*/librealsense2.so /opt/ros/humble/lib/librealsens
 if [ -z "$lrs" ]; then bad "librealsense2.so not found"
 else
     lrs="$(readlink -f "$lrs")"
-    if grep -aq v4l2_video_md_syncer "$lrs"; then bad "librealsense2 has the V4L2 backend (not RSUSB): $lrs"
+    if [ -f /opt/go1/RS_V4L2_BACKEND ]; then warn "image built with BUILD_LIBREALSENSE=0: RealSense uses the apt V4L2 backend (may fail on the L4T 4.9 kernel)"
+    elif grep -aq v4l2_video_md_syncer "$lrs"; then bad "librealsense2 has the V4L2 backend (not RSUSB): $lrs"
     else ok "librealsense2 is RSUSB (no V4L2 backend): $lrs"; fi
 fi
 

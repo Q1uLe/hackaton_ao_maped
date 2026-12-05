@@ -1,0 +1,26 @@
+[INFO] [1796481248.863408210] [scripted_driver]: 24 waypoints
+[INFO] [1796481261.908573614] [scripted_driver]: waypoint 0 (2.8, 0.0) reached
+[INFO] [1796481268.020337756] [scripted_driver]: waypoint 1 (4.0, 0.0) reached
+[INFO] [1796481277.544133153] [scripted_driver]: waypoint 2 (4.1, 1.5) reached
+[INFO] [1796481289.283789562] [scripted_driver]: waypoint 3 (6.1, 1.6) reached
+[INFO] [1796481299.286642774] [scripted_driver]: waypoint 4 (8.1, 1.5) reached
+[INFO] [1796481315.346492897] [scripted_driver]: waypoint 5 (8.1, -1.5) reached
+[INFO] [1796481327.777954145] [scripted_driver]: waypoint 6 (6.1, -1.6) reached
+[INFO] [1796481337.764093412] [scripted_driver]: waypoint 7 (4.1, -1.5) reached
+[INFO] [1796481351.349304447] [scripted_driver]: waypoint 8 (6.1, -1.6) reached
+[INFO] [1796481361.303724140] [scripted_driver]: waypoint 9 (8.1, -1.5) reached
+[INFO] [1796481370.183504966] [scripted_driver]: waypoint 10 (8.1, 0.0) reached
+[INFO] [1796481379.059039218] [scripted_driver]: waypoint 11 (9.5, 0.0) reached
+[INFO] [1796481386.230622289] [scripted_driver]: waypoint 12 (10.7, 0.0) reached
+[INFO] [1796481406.340989816] [scripted_driver]: waypoint 13 (10.7, -3.8) reached
+[INFO] [1796481427.428241196] [scripted_driver]: waypoint 14 (14.8, -3.8) reached
+[INFO] [1796481447.368558405] [scripted_driver]: waypoint 15 (14.8, 0.0) reached
+[INFO] [1796481453.268939229] [scripted_driver]: waypoint 16 (15.6, -0.1) reached
+[INFO] [1796481456.611449425] [scripted_driver]: waypoint 17 (16.3, -0.2) reached
+[INFO] [1796481461.025717056] [scripted_driver]: waypoint 18 (17.2, 0.0) reached
+[INFO] [1796481465.419028387] [scripted_driver]: waypoint 19 (18.1, 0.2) reached
+[INFO] [1796481470.241609259] [scripted_driver]: waypoint 20 (19.0, 0.0) reached
+[INFO] [1796481474.866282944] [scripted_driver]: waypoint 21 (19.9, -0.2) reached
+[INFO] [1796481479.341445463] [scripted_driver]: waypoint 22 (20.8, 0.0) reached
+[INFO] [1796481489.939018314] [scripted_driver]: waypoint 23 (22.7, 0.0) reached
+[INFO] [1796481490.051213715] [scripted_driver]: finished: waypoint 24/24, 212 s sim
