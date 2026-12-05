@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CycloneDDS 0.10 configuration for the HEAD Jetson (two networks).
+
+  Why both interfaces are listed:
+    * robot LAN  192.168.123.0/24 : MCU, RasPi, both body Nanos (side cameras publish here)
+    * team VLAN  10.10.N.0/24     : operator laptop (RViz2, goal, teleop), registry, NTP, Nextcloud
+  By default CycloneDDS binds to ONE interface and the other network would stay deaf: either the side
+  cameras or the laptop would be invisible. Here the head talks to both.
+
+  The interface names come from environment variables (CycloneDDS expands ${VAR:-default} itself):
+    GO1_ROBOT_IFACE   interface that has 192.168.123.x   (find: ip -br -4 addr)
+    GO1_TEAM_IFACE    interface that has 10.10.N.200
+    GO1_OPERATOR_IP   optional: IP of the operator laptop on the VLAN (unicast discovery if the
+                      VLAN drops multicast); empty -> 127.0.0.1 (harmless placeholder)
+    GO1_BODY_NANO_1 / GO1_BODY_NANO_2   body Nanos (defaults .14 / .15)
+  An interface that does not exist is skipped (presence_required=false), so a wrong name means
+  'that network is silently not used': check the 'interfaces:' line with the Tracing block below.
+  docker/head/entrypoint.sh fills the two interface variables automatically when they are unset.
+
+  Used as:  export CYCLONEDDS_URI=file:///opt/go1/config/cyclonedds.xml
+  Restart the ROS 2 daemon after changes:  ros2 daemon stop
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="${GO1_ROBOT_IFACE:-eth0}" priority="default" multicast="default" presence_required="false"/>
+        <NetworkInterface name="${GO1_TEAM_IFACE:-eth1}" priority="default" multicast="default" presence_required="false"/>
+      </Interfaces>
+      <AllowMulticast>default</AllowMulticast>
+    </General>
+
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>
+      <!-- Unicast peers in case multicast is filtered (Wi-Fi, MikroTik VLAN). -->
+      <Peers>
+        <Peer address="127.0.0.1"/>
+        <Peer address="${GO1_BODY_NANO_1:-192.168.123.14}"/>
+        <Peer address="${GO1_BODY_NANO_2:-192.168.123.15}"/>
+        <Peer address="${GO1_OPERATOR_IP:-127.0.0.1}"/>
+      </Peers>
+    </Discovery>
+
+    <!-- Video needs a big receive buffer. ENABLE ONLY after raising net.core.rmem_max on the host,
+         otherwise nodes fail with "failed to increase socket receive buffer size":
+           sudo sysctl -w net.core.rmem_max=2147483647
+    <Internal>
+      <SocketReceiveBufferSize min="10MB"/>
+    </Internal>
+    -->
+
+    <!-- Debug: print the selected interfaces and settings at node start.
+    <Tracing>
+      <Verbosity>config</Verbosity>
+      <OutputFile>stderr</OutputFile>
+    </Tracing>
+    -->
+  </Domain>
+</CycloneDDS>

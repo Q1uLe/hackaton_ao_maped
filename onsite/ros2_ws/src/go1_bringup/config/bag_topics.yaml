@@ -1,0 +1,27 @@
+# Topics recorded by bag.launch.py (spec section 6 + ARCHITECTURE.md section 5).
+# Required by the spec: /cmd_vel, /tf, /tf_static, odometry, map, lidar, Nav2 costmaps,
+# compressed streams of both side cameras and the RealSense, ArUco results.
+required:
+  - /cmd_vel
+  - /tf
+  - /tf_static
+  - /odom
+  - /map
+  - /scan
+  - /scan_raw
+  - /global_costmap/costmap
+  - /local_costmap/costmap
+  - /plan
+  - /camera/color/image_raw/compressed
+  - /camera_left/image_raw/compressed
+  - /camera_right/image_raw/compressed
+  - /aruco/detections
+  - /aruco/unique_ids
+  - /mission/state
+  - /amcl_pose
+  - /goal_pose
+# Not required, cheap and useful for post-run analysis.
+optional:
+  - /imu/data
+  - /initialpose
+  - /cmd_vel_nav

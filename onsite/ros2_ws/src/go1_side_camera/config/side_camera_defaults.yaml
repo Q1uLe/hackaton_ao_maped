@@ -1,0 +1,37 @@
+# All parameters of side_camera_node with their defaults (usage: --ros-args --params-file).
+# The launch file already exposes the important ones as launch arguments.
+/**:
+  ros__parameters:
+    camera_name: camera_left        # camera_left | camera_right
+    frame_id: ""                    # empty = camera_name
+    source: sdk                     # sdk | test_pattern
+    device_node: 0                  # /dev/video<N>
+    config_file: ""                 # optional SDK yaml
+    frame_width: 1856               # raw side-by-side size
+    frame_height: 800
+    fps: 30
+    eye: left                       # left | right | stereo
+    swap_eyes: false
+    use_rectified: false
+    rect_width: 0                   # 0 = frame_width/4
+    rect_height: 0                  # 0 = frame_height/2
+    auto_flip_rect: true            # SDK examples rotate rectified frames by 180 deg
+    sdk_log_level: 1
+    preflight_fork: true            # first open the camera in a forked child (an SDK crash must not kill the node)
+    publish_rate: 15.0              # Hz, 0 = every frame
+    jpeg_quality: 80
+    scale: 1.0
+    rotate: 0
+    flip: none
+    qos_depth: 2
+    stamp_source: auto              # auto | sdk | ros
+    max_stamp_skew: 0.5             # s, auto mode: larger SDK-vs-system clock difference -> use system time
+    retry_min_s: 1.0
+    retry_max_s: 10.0
+    frame_timeout_s: 3.0
+    publish_camera_info: false
+    hfov_deg: 90.0
+    test_width: 928
+    test_height: 800
+    test_fps: 30.0
+    test_marker_id: 7

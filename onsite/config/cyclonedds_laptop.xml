@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CycloneDDS configuration for the OPERATOR LAPTOP (RViz2, goal, teleop, bag play).
+
+  The laptop sits in the team VLAN and sees only what the head Jetson publishes. Side cameras are
+  reachable only from the robot LAN, so the laptop never sees them directly (use /aruco/debug/...).
+
+  Usage on the laptop (ROS 2 Humble or Jazzy, same ROS_DOMAIN_ID as the robot):
+    export ROS_DOMAIN_ID=<given by the organisers>
+    export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+    export GO1_LAPTOP_IFACE=<interface with the VLAN address>   # ip -br -4 addr
+    export GO1_HEAD_IP=10.10.N.200                              # the head Jetson
+    export CYCLONEDDS_URI=file://$PWD/onsite/config/cyclonedds_laptop.xml
+    ros2 daemon stop; ros2 topic list
+  Do NOT use the organisers' l4tbr0 config (that one is for a laptop wired to a Jetson over USB).
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="${GO1_LAPTOP_IFACE:-wlan0}" priority="default" multicast="default" presence_required="false"/>
+      </Interfaces>
+      <AllowMulticast>default</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>100</MaxAutoParticipantIndex>
+      <Peers>
+        <Peer address="${GO1_HEAD_IP:-127.0.0.1}"/>
+      </Peers>
+    </Discovery>
+  </Domain>
+</CycloneDDS>

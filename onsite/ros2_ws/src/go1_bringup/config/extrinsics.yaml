@@ -1,0 +1,35 @@
+# Sensor mounting offsets relative to base_link (centre of the trunk,
+# x forward, y left, z up). Published as static TF by sensors.launch.py.
+#
+# !!! ALL VALUES BELOW ARE PLACEHOLDERS. MEASURE ON THE ROBOT. !!!
+# They are rough guesses from the Go1 geometry and the STL mounts only.
+# After measuring, edit this file and rebuild the image (or mount a copy and
+# pass extrinsics_file:=/path/to/file.yaml).
+#
+# xyz     : metres.
+# rpy_deg : roll, pitch, yaw in DEGREES (converted to radians by the launch file).
+#           Yaw is counter-clockwise seen from above (ROS convention).
+#
+# How to check (robot standing, a flat wall 1 m in front):
+#   laser   : in RViz the wall in /scan_raw must be a straight line in front of the
+#             robot. If it is rotated, fix yaw (LD06/LD19: 0 deg points opposite
+#             to the cable outlet; see lidar_scan_dir / angle crop in sensors.launch.py).
+#   camera_link : RealSense body frame (the driver publishes optical frames below it).
+#   camera_left / camera_right : x axis = viewing direction of the side camera.
+transforms:
+  laser:
+    parent: base_link
+    xyz: [0.10, 0.0, 0.12]        # MEASURE: LidarPlate.stl is 85 x 66 mm, mounted on the trunk top
+    rpy_deg: [0.0, 0.0, 0.0]      # MEASURE
+  camera_link:
+    parent: base_link
+    xyz: [0.28, 0.0, 0.05]        # MEASURE: D435 in the head, front of the trunk
+    rpy_deg: [0.0, 0.0, 0.0]      # MEASURE (tilt of the head mount)
+  camera_left:
+    parent: base_link
+    xyz: [0.05, 0.09, 0.0]        # MEASURE: Go1 left side camera
+    rpy_deg: [0.0, 0.0, 90.0]     # looks to the left
+  camera_right:
+    parent: base_link
+    xyz: [0.05, -0.09, 0.0]       # MEASURE: Go1 right side camera
+    rpy_deg: [0.0, 0.0, -90.0]    # looks to the right

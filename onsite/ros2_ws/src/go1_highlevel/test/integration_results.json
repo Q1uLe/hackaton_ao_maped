@@ -1,0 +1,231 @@
+{
+ "results": [
+  {
+   "check": "s1 no HighCmd frame sent with enable_motion=false",
+   "ok": true,
+   "detail": "frames=0"
+  },
+  {
+   "check": "s1 odom is published from passive telemetry",
+   "ok": true,
+   "detail": "n_odom=124"
+  },
+  {
+   "check": "s1 robot did not move",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s1 status says disabled",
+   "ok": true,
+   "detail": "{'driver_state': 'disabled', 'motion_enabled': False, 'cmd_age_s': 0.02, 'cmd_timed_out': True, 'sent_vel': [0.0, 0.0, 0.0], 'tx_frames': 0, 'rx_frames': 87, 'rx_bad': 0, 'socket_errors': 0, 'telemetry_age_s': 0.02, 'mode': 0, 'gait': 0, 'foot_force': [0, 0, 0, 0], 'battery_soc': 80, 'bms_current_ma': -2500, 'bms_status': 0}"
+  },
+  {
+   "check": "s1 imu published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s2 only neutral (mode 0) frames are sent",
+   "ok": true,
+   "detail": "hist={'0': 10}"
+  },
+  {
+   "check": "s2 odom published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s2 robot did not move",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s3 start sequence reaches FORCE_STAND",
+   "ok": true,
+   "detail": "{'driver_state': 'stand', 'motion_enabled': True, 'cmd_age_s': None, 'cmd_timed_out': True, 'sent_vel': [0.0, 0.0, 0.0], 'tx_frames': 369, 'rx_frames': 367, 'rx_bad': 0, 'socket_errors': 0, 'telemetry_age_s': 0.0, 'mode': 1, 'gait': 0, 'foot_force': [25, 25, 25, 25], 'battery_soc': 80, 'bms_current_ma': -2500, 'bms_status': 0}"
+  },
+  {
+   "check": "s3 odom starts at (0,0,0) although the robot frame is offset/rotated",
+   "ok": true,
+   "detail": "(0.0, 0.0, 0.0)"
+  },
+  {
+   "check": "s3 neutral frame (mode 0) sent first",
+   "ok": true,
+   "detail": "{'0': 1, '1': 375}"
+  },
+  {
+   "check": "s3 no VEL_WALK during start",
+   "ok": true,
+   "detail": "{'0': 1, '1': 375}"
+  },
+  {
+   "check": "s3 robot walked forward",
+   "ok": true,
+   "detail": "truth x=1.131"
+  },
+  {
+   "check": "s3 /odom matches ground truth",
+   "ok": true,
+   "detail": "odom=(1.132,0.140,0.762) truth=(1.131,0.138,0.758)"
+  },
+  {
+   "check": "s3 TF odom->base_link published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s3 TF agrees with /odom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s3 stops after cmd_vel timeout",
+   "ok": true,
+   "detail": "v=(0.005,0.006)"
+  },
+  {
+   "check": "s3 last VEL_WALK frames have zero velocity",
+   "ok": true,
+   "detail": "[[2, 1, 0.0, 0.0, 0.0]]"
+  },
+  {
+   "check": "s3 returns to FORCE_STAND after idle_stand_delay",
+   "ok": true,
+   "detail": "mode=1"
+  },
+  {
+   "check": "s3 status mode/gait/battery/foot_force reported",
+   "ok": true,
+   "detail": "{'driver_state': 'stand', 'motion_enabled': True, 'cmd_age_s': 1.9, 'cmd_timed_out': True, 'sent_vel': [0.0, 0.0, 0.0], 'tx_frames': 2452, 'rx_frames': 2284, 'rx_bad': 0, 'socket_errors': 0, 'telemetry_age_s': 0.01, 'mode': 1, 'gait': 0, 'foot_force': [25, 25, 25, 25], 'battery_soc': 80, 'bms_current_ma': -2500, 'bms_status': 0}"
+  },
+  {
+   "check": "s3 on SIGINT: zero velocity, then FORCE_STAND",
+   "ok": true,
+   "detail": "[[1, 0, 0.0, 0.0, 0.0], [1, 0, 0.0, 0.0, 0.0], [1, 0, 0.0, 0.0, 0.0]]"
+  },
+  {
+   "check": "s4 odom starts at (0,0,0) with offset/rotated robot frame",
+   "ok": true,
+   "detail": "(0.0, 0.0, 0.0)"
+  },
+  {
+   "check": "s4 start sequence reaches FORCE_STAND",
+   "ok": true,
+   "detail": "{'driver_state': 'stand', 'motion_enabled': True, 'cmd_age_s': None, 'cmd_timed_out': True, 'sent_vel': [0.0, 0.0, 0.0], 'tx_frames': 344, 'rx_frames': 308, 'rx_bad': 0, 'socket_errors': 0, 'telemetry_age_s': 0.01, 'mode': 1, 'gait': 0, 'foot_force': [25, 25, 25, 25], 'battery_soc': 80, 'bms_current_ma': -2500, 'bms_status': 0}"
+  },
+  {
+   "check": "s4 odom starts at (0,0,0) although the robot frame is offset/rotated",
+   "ok": true,
+   "detail": "(0.0, 0.0, 0.0)"
+  },
+  {
+   "check": "s4 neutral frame (mode 0) sent first",
+   "ok": true,
+   "detail": "{'0': 1, '1': 377}"
+  },
+  {
+   "check": "s4 no VEL_WALK during start",
+   "ok": true,
+   "detail": "{'0': 1, '1': 377}"
+  },
+  {
+   "check": "s4 robot walked forward",
+   "ok": true,
+   "detail": "truth x=1.139"
+  },
+  {
+   "check": "s4 /odom matches ground truth",
+   "ok": true,
+   "detail": "odom=(1.137,0.143,0.769) truth=(1.139,0.142,0.770)"
+  },
+  {
+   "check": "s4 TF odom->base_link published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s4 TF agrees with /odom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s5 minimum speed off: 0.05 m/s does not start the gait",
+   "ok": true,
+   "detail": "x=0.000"
+  },
+  {
+   "check": "s5 minimum speed on: 0.05 m/s is lifted and the robot walks",
+   "ok": true,
+   "detail": "x=0.273 max_cmd=0.150"
+  },
+  {
+   "check": "s5 in-place turn 0.05 rad/s lifted to min_angular_speed",
+   "ok": true,
+   "detail": "max wz=0.300"
+  },
+  {
+   "check": "s6 stand_up refused while disabled",
+   "ok": true,
+   "detail": "d_srvs.srv.Trigger_Request()\n\nresponse:\nstd_srvs.srv.Trigger_Response(success=False, message='enable_motion is false')\n\n"
+  },
+  {
+   "check": "s6 enable service",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s6 reaches stand",
+   "ok": true,
+   "detail": "{'driver_state': 'stand', 'motion_enabled': True, 'cmd_age_s': None, 'cmd_timed_out': True, 'sent_vel': [0.0, 0.0, 0.0], 'tx_frames': 286, 'rx_frames': 280, 'rx_bad': 0, 'socket_errors': 0, 'telemetry_age_s': 0.01, 'mode': 1, 'gait': 0, 'foot_force': [25, 25, 25, 25], 'battery_soc': 80, 'bms_current_ma': -2500, 'bms_status': 0}"
+  },
+  {
+   "check": "s6 walks after service enable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s6 stand_down",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s6 commands ignored while down",
+   "ok": true,
+   "detail": "mode=5"
+  },
+  {
+   "check": "s6 stand_up",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s6 stands again (FORCE_STAND)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s6 disable service stops sending",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "s6 no frames after disable",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "metrics": {
+  "s3_cpu_percent_walking": 10.7,
+  "s3_achieved_send_hz": 243.3,
+  "s4_cpu_percent_walking": 15.5,
+  "s4_achieved_send_hz": 221.3,
+  "send_500hz_driver_cpu_percent": 15.0,
+  "send_500hz_achieved_hz": 374.1,
+  "send_250hz_driver_cpu_percent": 13.6,
+  "send_250hz_achieved_hz": 216.7,
+  "send_100hz_driver_cpu_percent": 12.7,
+  "send_100hz_achieved_hz": 99.5
+ }
+}

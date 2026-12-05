@@ -1,0 +1,26 @@
+# Used with BuildKit (DOCKER_BUILDKIT=1) for `docker build -f docker/head/Dockerfile` with context onsite/.
+# If you build with the legacy builder, copy this file to onsite/.dockerignore.
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.git
+**/.DS_Store
+**/*.tar
+**/*.tar.gz
+**/*.bag
+**/*.db3
+**/*.mcap
+
+# not part of the head image
+docker/camera
+docs
+gait_training
+scripts
+README.md
+ros2_ws/src/go1_side_camera
+ros2_ws/src/go1_fake_sim
+ros2_ws/build
+ros2_ws/install
+ros2_ws/log
+gait/tests
+gait/sim
