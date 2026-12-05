@@ -301,6 +301,9 @@ scripts/run_head.sh navigation map:=/data/maps/poligon.yaml route:=/data/routes/
 
    `navigation.launch.py` поднимает датчики, драйвер (`mode:=stock`; для своей походки `mode:=rl`), `go1_nav` (AMCL, Nav2),
    `go1_aruco`, `go1_mission` и запись bag. Начальная поза: параметрами `initial_*` или «2D Pose Estimate» в RViz2.
+   По умолчанию используется `controller:=dwb`. Для сравнения в симуляции доступны `controller:=rpp` и `nav_params:=<путь>`.
+   Запасная одометрия по лидару включается через `odometry:=lidar`, слой препятствий по глубине RealSense — через
+   `depth_obstacles:=true`. Оба варианта требуют отдельной проверки на оборудовании.
 3. В RViz2: карта, локализация, costmap, маршрут `/plan`, видеопотоки `/aruco/debug/<камера>/compressed`. Одна цель «2D Goal Pose»
    (`/goal_pose`). С этого момента вмешательство запрещено, разрешена только аварийная остановка. Аварийная остановка программно:
    `ros2 service call /mission_manager/abort std_srvs/srv/Trigger`; для драйвера `go1_highlevel`:
@@ -339,6 +342,9 @@ scripts/time_sync.sh body      # часы обоих штатных Nano выс�
 и `chronyc waitsync 60 0.01`. На ноутбуке оператора то же самое (иначе сообщения с метками времени в RViz2 и `use_sim_time=false` дают расхождения).
 
 ## 10. Ноутбук оператора (RViz2, цель, телеуправление)
+
+На ноутбуке Рената можно запустить RViz2 из существующего контейнерного образа в режиме `lite`.
+Порядок запуска и изолированной репетиции описан в [инструкции оператора](docker/operator/README.md).
 
 Ноутбук в VLAN команды видит только то, что публикует головной Jetson. Головной Jetson имеет два интерфейса: сеть робота
 (192.168.123.x: MCU, RasPi, штатные Nano с боковыми камерами) и VLAN (10.10.N.x: ноутбук, реестр, NTP, Nextcloud). CycloneDDS по умолчанию
