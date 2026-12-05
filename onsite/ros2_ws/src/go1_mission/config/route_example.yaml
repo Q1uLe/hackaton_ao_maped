@@ -1,0 +1,11 @@
+# Example survey route (coordinates in the `map` frame, yaw in radians, ccw from +x).
+# Record the real one on site with:  ros2 run go1_mission route_recorder --ros-args -p output:=route.yaml
+defaults: {timeout_s: 90, retries: 1}
+route:
+  # viewpoint 1 in the central room: stop and sweep all four walls in 90-degree steps
+  - {type: goto, x: 2.0, y: 1.0, yaw: 0.0, name: room_center}
+  - {type: spin, angle: 6.283, step: 1.571, pause_s: 1.5, timeout_s: 40, name: sweep1}
+  # viewpoint 2 (optional)
+  - {type: goto, x: 3.5, y: 2.5, yaw: 1.57, name: room_far}
+  - {type: spin, angle: -6.283, step: 1.571, pause_s: 1.5, timeout_s: 40, name: sweep2}
+  - {type: wait, seconds: 1.0}

@@ -1,0 +1,47 @@
+# Parameters of go1_highlevel_driver. Defaults follow ARCHITECTURE.md section 8.
+go1_highlevel_driver:
+  ros__parameters:
+    # --- network ---
+    robot_ip: "192.168.123.161"
+    robot_port: 8082
+    local_ip: ""          # "" = bind all interfaces; or the static IP of the robot-facing interface
+    local_port: 8090      # the robot answers to the source port of our frames
+    # --- safety ---
+    enable_motion: false  # true, or `ros2 service call /go1_highlevel_driver/enable std_srvs/srv/Trigger`
+    request_telemetry: false  # when disabled, send a neutral frame (mode 0) at 5 Hz to get HighState
+    telemetry_request_hz: 5.0
+    cmd_timeout: 0.5      # no /cmd_vel for this long -> zero velocity
+    # --- sending ---
+    send_rate_hz: 250.0   # organizers' example: 500 (2 ms); see README for the CPU measurement
+    # --- mode logic ---
+    start_stand_duration: 3.0   # FORCE_STAND after the neutral frame, like examples/high_walk.py
+    stand_up_duration: 3.0
+    idle_stand_delay: 2.0       # zero command this long in VEL_WALK -> FORCE_STAND
+    shutdown_time: 0.2
+    # --- limits ---
+    max_vx: 0.35
+    max_vy: 0.25
+    max_wz: 0.7
+    max_accel_linear: 1.0       # m/s^2, 0 = no ramp
+    max_accel_angular: 2.0      # rad/s^2, 0 = no ramp
+    min_linear_speed: 0.15      # 0 < |v| < min is raised to min (gait did not start at 0.1). TUNE ON THE ROBOT
+    min_angular_speed: 0.3      # same for in-place turns. TUNE ON THE ROBOT
+    cmd_scale_linear: 1.0       # wire value = m/s / scale (1.0 = organizers' example, wire = m/s)
+    cmd_scale_angular: 1.0
+    # --- topics / frames ---
+    cmd_vel_topic: /cmd_vel
+    odom_topic: /odom
+    imu_topic: /imu/data
+    status_topic: /highlevel/status
+    odom_frame: odom
+    base_frame: base_link
+    imu_frame: base_link        # IMU assumed aligned with base_link
+    publish_tf: true
+    # --- telemetry ---
+    odom_source: position       # position | integrate
+    velocity_frame: body        # body | world: frame of HighState.velocity (CHECK ON THE ROBOT)
+    zero_odom_at_start: true
+    publish_rate_hz: 50.0
+    status_rate_hz: 2.0
+    telemetry_timeout: 1.0
+    state_parse_rate_hz: 100.0

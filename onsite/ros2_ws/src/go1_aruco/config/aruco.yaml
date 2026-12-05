@@ -1,0 +1,30 @@
+# Parameters of aruco_detector. Everything site-specific is here.
+aruco_detector:
+  ros__parameters:
+    topics: ['/camera_left/image_raw/compressed', '/camera_right/image_raw/compressed', '/camera/color/image_raw/compressed']
+    camera_names: ['camera_left', 'camera_right', 'camera']
+    dictionary: DICT_4X4_50     # confirm on site with dict_probe
+    opencv_threads: 2           # OpenCV worker threads (Nano shares CPU with Nav2)
+    max_rate_hz: 5.0            # per stream
+    max_age_s: 0.0              # >0: drop frames older than this (needs synchronized clocks)
+    decode_reduce: 1            # 1/2/4/8 JPEG scaled decode (faster, smaller markers)
+    min_side_px: 25.0           # shortest marker side in processed pixels (see README table)
+    min_side_ratio: 0.3         # shortest/longest side, rejects degenerate quads
+    error_correction_rate: 0.2  # OpenCV default 0.6; lower = fewer false positives
+    min_perimeter_rate: 0.02
+    corner_refine: true
+    confirm_frames: 3           # detections needed ...
+    confirm_window_s: 3.0       # ... within this time
+    allowed_ids: [-1]           # [-1] = any; otherwise whitelist (do NOT use on scored runs)
+    detections_hold_s: 1.0
+    debug_rate_hz: 1.0
+    debug_width: 480
+    debug_jpeg_quality: 60
+    results_dir: /tmp/go1_results
+    stats_period_s: 10.0
+    # per camera overrides, e.g.:
+    # camera_left.crop: [0.0, 0.0, 1.0, 1.0]   # x0 y0 x1 y1 fractions
+    # camera_left.rotate: 0                    # 0/90/180/270 clockwise
+    # camera_left.scale: 1.0
+    # camera_left.clahe: false
+    # camera_left.max_rate_hz: 8.0
