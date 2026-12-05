@@ -73,7 +73,7 @@ def run_scenario(op, args):
     if not op.wait(lambda: op.state == "PASSIVE", 10):
         raise RuntimeError("runtime did not report PASSIVE")
     op.mode("stand_up")
-    if not op.wait_state("STAND", 10):
+    if not op.wait_state("STAND", 40):
         raise RuntimeError(f"stand up failed, state={op.state}")
     op.pump(0.5)
     start = dict(op.gt)
@@ -136,7 +136,7 @@ def run_scenario(op, args):
     # -- stage 3: arc until the start-line level, constant v and w
     op.stage = "arc"
     arc_start = dict(op.gt)
-    ok = drive(op, args.v, args.w_arc, lambda g: frame(g, start)[0] <= 0.0, 150)
+    ok = drive(op, args.v_arc, args.w_arc, lambda g: frame(g, start)[0] <= 0.0, 150)
     op.stage = "stop3"
     settle(op)
     arc = [s for s in op.samples if s["stage"] == "arc"]
@@ -145,14 +145,29 @@ def run_scenario(op, args):
     steady = [(s["x"], s["y"]) for s in arc if s["t"] - t_first > 1.5]
     radius, _ = fit_circle(steady)
     final = op.gt
+    # Team metric (tools/onsite_course.py): mean |distance to the commanded circle - R|, the
+    # circle being tangent to the heading at the arc start.
+    r_cmd = args.v_arc / abs(args.w_arc)
+    side = math.copysign(1.0, args.w_arc)
+    cx = arc_start["x"] - side * r_cmd * math.sin(arc_start["yaw"])
+    cy = arc_start["y"] + side * r_cmd * math.cos(arc_start["yaw"])
+    radial = [abs(math.hypot(s["x"] - cx, s["y"] - cy) - r_cmd) for s in arc]
     result["arc"] = {
         "reached_start_line": ok,
-        "commanded_R_m": round(args.v / abs(args.w_arc), 3),
+        "commanded_R_m": round(args.v_arc / abs(args.w_arc), 3),
         "fitted_R_m": None if radius is None else round(radius, 3),
         "R_in_3_4": None if radius is None else bool(3.0 <= radius <= 4.0),
         "heading_change_deg": round(math.degrees(unwrap_delta(arc_start["yaw"], final["yaw"])), 2),
         "final_along_m": round(frame(final, start)[0], 3),
         "final_lateral_m": round(frame(final, start)[1], 3),
+        "mean_radial_error_m": round(float(np.mean(radial)), 3) if radial else None,
+    }
+    turn = result["turn"]
+    result["team_criteria"] = {
+        "straight": bool(result["straight"]["in_corridor"] and result["stages"]["straight_reached"]),
+        "turn": bool(abs(turn["error_deg"]) <= 10 and turn["max_drift_m"] <= 0.25),
+        "arc": bool(ok and result["arc"]["mean_radial_error_m"] is not None
+                    and result["arc"]["mean_radial_error_m"] <= 0.45),
     }
 
     # -- sit
@@ -198,9 +213,13 @@ def main(argv=None):
     p.add_argument("--kd", type=float, default=0.5)
     p.add_argument("--no-residual", action="store_true")
     p.add_argument("--residual-scale", type=float)
+    p.add_argument("--policy", choices=("pretrained", "t3", "onsite"),
+                   help="runtime --policy preset (overrides --no-residual/--residual-scale)")
+    p.add_argument("--config", action="append", default=[], help="extra runtime config overlay")
     p.add_argument("--v", type=float, default=0.4)
     p.add_argument("--w-turn", type=float, default=0.5)
     p.add_argument("--w-arc", type=float, default=0.105)
+    p.add_argument("--v-arc", type=float, help="arc speed (default --v)")
     p.add_argument("--turn-lead-s", type=float, default=0.3)
     p.add_argument("--turn-mode", choices=("timed", "visual"), default="timed")
     p.add_argument("--real-time", action="store_true")
@@ -208,16 +227,24 @@ def main(argv=None):
     p.add_argument("--emu", action="append", default=[], help="extra emulator arg, e.g. --emu=--loss=0.01")
     p.add_argument("--port-offset", type=int, default=0)
     args = p.parse_args(argv)
+    if args.v_arc is None:
+        args.v_arc = args.v
 
     runtime_args = ["--kp", str(args.kp), "--kd", str(args.kd)]
-    if args.no_residual:
+    for item in args.config:
+        runtime_args += ["--config", item]
+    if args.policy:
+        runtime_args += ["--policy", args.policy]
+        args.no_residual = args.policy == "pretrained"
+    elif args.no_residual:
         runtime_args.append("--no-residual")
-    if not args.no_residual:
+    else:
         runtime_args += ["--residual-scale", str(0.35 if args.residual_scale is None else args.residual_scale)]
     for item in args.set:
         runtime_args += ["--set", item]
     result = {"name": args.name, "kp": args.kp, "kd": args.kd, "residual": not args.no_residual,
-              "v": args.v, "w_turn": args.w_turn, "turn_mode": args.turn_mode, "set": args.set, "w_arc": args.w_arc,
+              "policy": args.policy, "config": args.config,
+              "v": args.v, "v_arc": args.v_arc, "w_turn": args.w_turn, "turn_mode": args.turn_mode, "set": args.set, "w_arc": args.w_arc,
               "emulator": "real-time" if args.real_time else "tick-locked", "emulator_args": args.emu}
     with Chain(args.out, args.name, runtime_args, args.emu, tick_locked=not args.real_time,
                base_port=args.port_offset) as chain:

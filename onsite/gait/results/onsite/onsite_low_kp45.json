@@ -1,0 +1,100 @@
+{
+  "name": "onsite_low_kp45",
+  "kp": 45.0,
+  "kd": 1.0,
+  "residual": true,
+  "policy": "onsite",
+  "config": [],
+  "v": 0.4,
+  "v_arc": 0.4,
+  "w_turn": 0.5,
+  "turn_mode": "visual",
+  "set": [],
+  "w_arc": 0.105,
+  "emulator": "tick-locked",
+  "emulator_args": [],
+  "stages": {
+    "straight_reached": true,
+    "straight_wall_s": 24.69,
+    "sat_down": false
+  },
+  "straight": {
+    "distance_m": 3.052,
+    "max_lateral_m": 0.049,
+    "final_lateral_m": 0.028,
+    "final_heading_deg": 11.52,
+    "in_corridor": true
+  },
+  "turn": {
+    "reached": false,
+    "angle_deg": 172.98,
+    "error_deg": -7.02,
+    "final_drift_m": 1.916,
+    "max_drift_m": 1.916
+  },
+  "arc": {
+    "reached_start_line": true,
+    "commanded_R_m": 3.81,
+    "fitted_R_m": 8.519,
+    "R_in_3_4": false,
+    "heading_change_deg": 23.97,
+    "final_along_m": -0.077,
+    "final_lateral_m": 1.131,
+    "mean_radial_error_m": 0.229
+  },
+  "team_criteria": {
+    "straight": true,
+    "turn": false,
+    "arc": true
+  },
+  "error": null,
+  "stability": {
+    "roll": {
+      "rms_deg": 2.323,
+      "peak_deg": 13.466
+    },
+    "pitch": {
+      "rms_deg": 4.748,
+      "peak_deg": 8.858
+    }
+  },
+  "falls": 0,
+  "runtime": {
+    "final_state": "SIT_DOWN",
+    "faults": [],
+    "counters": {
+      "loops": 35420,
+      "frames": 18253,
+      "sent": 18104,
+      "rejected": 149,
+      "no_new_frame": 17167,
+      "resync": 693,
+      "overruns": 13281,
+      "policy_runs": 1417
+    },
+    "rejects": {
+      "duplicate or out-of-order telemetry": 91,
+      "stale telemetry": 43,
+      "missing or stale telemetry": 13,
+      "stale user command": 2
+    }
+  },
+  "timing_ms": {
+    "period_ms": {
+      "mean": 4.0,
+      "p99_max": 32.978,
+      "max": 38.9
+    },
+    "work_ms": {
+      "mean": 3.088,
+      "p99_max": 32.971,
+      "max": 38.894
+    },
+    "policy_ms": {
+      "mean": 2.128,
+      "p99_max": 18.05,
+      "max": 19.714
+    }
+  },
+  "sim_time_s": 37.58
+}

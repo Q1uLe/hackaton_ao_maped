@@ -1,0 +1,19 @@
+{
+ "config": [],
+ "period_s": 0.002,
+ "frames": 13003,
+ "init_s": 1.104,
+ "ms_p50": 9.004,
+ "ms_p90": 16.492,
+ "ms_p99": 55.206,
+ "ms_max": 86.756,
+ "samples_p50": 179,
+ "samples_p99": 304,
+ "samples_max": 348,
+ "ms_per_sample": 0.0612,
+ "walk_ms_p50": 10.216,
+ "walk_ms_p99": 59.176,
+ "walk_samples_p50": 193,
+ "rejects_by_state": {},
+ "faults": []
+}

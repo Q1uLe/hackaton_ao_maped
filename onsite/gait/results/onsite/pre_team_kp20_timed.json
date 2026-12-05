@@ -1,0 +1,99 @@
+{
+  "name": "pre_team_kp20_timed",
+  "kp": 20.0,
+  "kd": 0.5,
+  "residual": false,
+  "policy": "pretrained",
+  "config": [],
+  "v": 0.6,
+  "v_arc": 0.525,
+  "w_turn": 0.55,
+  "turn_mode": "timed",
+  "set": [],
+  "w_arc": 0.15,
+  "emulator": "tick-locked",
+  "emulator_args": [],
+  "stages": {
+    "straight_reached": true,
+    "straight_wall_s": 49.7,
+    "sat_down": true
+  },
+  "straight": {
+    "distance_m": 3.169,
+    "max_lateral_m": 0.133,
+    "final_lateral_m": -0.133,
+    "final_heading_deg": -1.69,
+    "in_corridor": true
+  },
+  "turn": {
+    "reached": true,
+    "angle_deg": 58.2,
+    "error_deg": -121.8,
+    "final_drift_m": 0.223,
+    "max_drift_m": 0.223
+  },
+  "arc": {
+    "reached_start_line": false,
+    "commanded_R_m": 3.5,
+    "fitted_R_m": 1.178,
+    "R_in_3_4": false,
+    "heading_change_deg": 134.42,
+    "final_along_m": 1.923,
+    "final_lateral_m": 1.534,
+    "mean_radial_error_m": 0.91
+  },
+  "team_criteria": {
+    "straight": true,
+    "turn": false,
+    "arc": false
+  },
+  "error": null,
+  "stability": {
+    "roll": {
+      "rms_deg": 1.684,
+      "peak_deg": 3.393
+    },
+    "pitch": {
+      "rms_deg": 5.047,
+      "peak_deg": 9.464
+    }
+  },
+  "falls": 0,
+  "runtime": {
+    "final_state": "PASSIVE",
+    "faults": [],
+    "counters": {
+      "loops": 94430,
+      "frames": 46752,
+      "sent": 46717,
+      "rejected": 35,
+      "no_new_frame": 47678,
+      "resync": 187,
+      "overruns": 19112,
+      "policy_runs": 4255
+    },
+    "rejects": {
+      "stale telemetry": 5,
+      "duplicate or out-of-order telemetry": 29,
+      "missing or stale telemetry": 1
+    }
+  },
+  "timing_ms": {
+    "period_ms": {
+      "mean": 2.739,
+      "p99_max": 17.584,
+      "max": 34.02
+    },
+    "work_ms": {
+      "mean": 2.089,
+      "p99_max": 17.576,
+      "max": 34.012
+    },
+    "policy_ms": {
+      "mean": 1.449,
+      "p99_max": 8.9,
+      "max": 10.246
+    }
+  },
+  "sim_time_s": 93.8
+}

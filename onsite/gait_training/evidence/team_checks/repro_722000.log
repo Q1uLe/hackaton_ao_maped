@@ -1,0 +1,4 @@
+walk_these_ways [('nominal', 0, 0), ('stress', 0, 0)]
+walk_these_ways_same_trim [('nominal', 0, 0), ('stress', 0, 0)]
+t3_onsite [('nominal', 12, 0), ('stress', 16, 0)]
+candidate [('nominal', 12, 0), ('stress', 15, 0)]

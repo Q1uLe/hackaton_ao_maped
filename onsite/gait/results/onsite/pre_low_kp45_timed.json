@@ -1,0 +1,98 @@
+{
+  "name": "pre_low_kp45_timed",
+  "kp": 45.0,
+  "kd": 1.0,
+  "residual": false,
+  "policy": "pretrained",
+  "config": [],
+  "v": 0.4,
+  "v_arc": 0.4,
+  "w_turn": 0.5,
+  "turn_mode": "timed",
+  "set": [],
+  "w_arc": 0.105,
+  "emulator": "tick-locked",
+  "emulator_args": [],
+  "stages": {
+    "straight_reached": true,
+    "straight_wall_s": 22.72,
+    "sat_down": true
+  },
+  "straight": {
+    "distance_m": 3.439,
+    "max_lateral_m": 0.068,
+    "final_lateral_m": 0.028,
+    "final_heading_deg": -1.99,
+    "in_corridor": true
+  },
+  "turn": {
+    "reached": true,
+    "angle_deg": 179.25,
+    "error_deg": -0.75,
+    "final_drift_m": 0.599,
+    "max_drift_m": 0.599
+  },
+  "arc": {
+    "reached_start_line": true,
+    "commanded_R_m": 3.81,
+    "fitted_R_m": 3.266,
+    "R_in_3_4": true,
+    "heading_change_deg": 75.62,
+    "final_along_m": -0.116,
+    "final_lateral_m": -2.217,
+    "mean_radial_error_m": 0.189
+  },
+  "team_criteria": {
+    "straight": true,
+    "turn": false,
+    "arc": true
+  },
+  "error": null,
+  "stability": {
+    "roll": {
+      "rms_deg": 1.433,
+      "peak_deg": 3.892
+    },
+    "pitch": {
+      "rms_deg": 3.439,
+      "peak_deg": 5.803
+    }
+  },
+  "falls": 0,
+  "runtime": {
+    "final_state": "PASSIVE",
+    "faults": [],
+    "counters": {
+      "loops": 43420,
+      "frames": 22203,
+      "sent": 22193,
+      "rejected": 10,
+      "no_new_frame": 21217,
+      "resync": 56,
+      "overruns": 5185,
+      "policy_runs": 1848
+    },
+    "rejects": {
+      "duplicate or out-of-order telemetry": 6,
+      "stale telemetry": 4
+    }
+  },
+  "timing_ms": {
+    "period_ms": {
+      "mean": 2.419,
+      "p99_max": 16.084,
+      "max": 23.269
+    },
+    "work_ms": {
+      "mean": 1.756,
+      "p99_max": 16.073,
+      "max": 23.258
+    },
+    "policy_ms": {
+      "mean": 1.277,
+      "p99_max": 5.511,
+      "max": 6.531
+    }
+  },
+  "sim_time_s": 44.5
+}

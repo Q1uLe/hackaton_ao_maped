@@ -23,12 +23,25 @@
   },
   "policy": {
     "base_weights": "weights/walk_these_ways.npz",
-    "residual_weights": "weights/residual.npz",
+    "residual_weights": "weights/onsite_robust_residual.npz",
     "use_residual": true,
-    "residual_scale": 0.0,
+    "residual_scale": 0.35,
+    "turn_residual_weights": "weights/residual.npz",
+    "turn_trim": {
+      "rate": 0.55,
+      "tolerance": 0.01,
+      "negative": [
+        -0.28,
+        0.05
+      ],
+      "positive": [
+        -0.32,
+        0.08
+      ]
+    },
     "gait_frequency": 3.0,
-    "kp": 20.0,
-    "kd": 0.5
+    "kp": 45,
+    "kd": 1.0
   },
   "command": {
     "vx": [
@@ -45,36 +58,36 @@
     ],
     "deadband": 0.02,
     "accel": [
-      0.5,
-      0.5,
-      1.0
+      100.0,
+      100.0,
+      100.0
     ],
     "timeout_s": 0.5,
-    "auto_stand_after_s": 1.0,
+    "auto_stand_after_s": 0.02,
+    "heading_settle_wz": 0.06,
+    "auto_stand_max_s": 0.02,
     "auto_walk": true,
+    "heading_mode": "off",
     "heading_kp": 2.0,
     "heading_max_wz": 0.6,
-    "heading_mode": "auto",
     "heading_max_error": 1.0,
     "policy_wz_max": 1.2,
-    "turn_vx_bias": 0.0,
-    "heading_settle_wz": 0.06,
-    "auto_stand_max_s": 4.0
+    "turn_vx_bias": 0.0
   },
   "pose": {
     "stand": [
-      -0.1,
-      0.8,
-      -1.5,
-      0.1,
-      0.8,
-      -1.5,
-      -0.1,
-      1.0,
-      -1.5,
-      0.1,
-      1.0,
-      -1.5
+      0.0,
+      0.8536,
+      -1.7072,
+      0.0,
+      0.8536,
+      -1.7072,
+      0.0,
+      0.8536,
+      -1.7072,
+      0.0,
+      0.8536,
+      -1.7072
     ],
     "sit": [
       -0.1,
@@ -91,11 +104,11 @@
       -2.65
     ],
     "stand_kp": 40.0,
-    "stand_kd": 1.0,
+    "stand_kd": 2.0,
     "stand_up_kp_start": 10.0,
     "stand_up_s": 2.5,
     "stand_settle_s": 0.5,
-    "walk_blend_s": 0.3,
+    "walk_blend_s": 0.0,
     "stop_blend_s": 0.5,
     "sit_down_s": 2.0,
     "sit_release_s": 1.0,

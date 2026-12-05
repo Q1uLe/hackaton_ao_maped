@@ -10,6 +10,7 @@ import argparse
 import json
 import signal
 import sys
+from pathlib import Path
 from time import monotonic, perf_counter, sleep
 
 import numpy as np
@@ -52,8 +53,10 @@ class Stats:
 def build_policy(cfg):
     pcfg = cfg["policy"]
     residual = resolve_path(pcfg["residual_weights"]) if pcfg["use_residual"] else None
+    turn = resolve_path(pcfg.get("turn_residual_weights")) if pcfg["use_residual"] else None
     return WalkingPolicy(resolve_path(pcfg["base_weights"]), residual,
-                         residual_scale=pcfg["residual_scale"], gait_frequency=pcfg["gait_frequency"])
+                         residual_scale=pcfg["residual_scale"], gait_frequency=pcfg["gait_frequency"],
+                         turn_residual_weights=turn, turn_trim=pcfg.get("turn_trim"))
 
 
 class Runtime:
@@ -239,6 +242,14 @@ class Runtime:
         self.telemetry(monotonic())
 
 
+POLICY_PRESETS = ("pretrained", "t3", "onsite")
+CONFIG_DIR = Path(__file__).resolve().parents[1] / "config"
+
+
+def policy_preset(name):
+    return str(CONFIG_DIR / f"policy_{name}.json")
+
+
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--config", action="append", default=[],
@@ -246,6 +257,10 @@ def parse_args(argv=None):
     p.add_argument("--enable-motion", action="store_true", help="allow sending commands to the robot")
     p.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                    help="override a config value, e.g. --set policy.kp=20")
+    p.add_argument("--policy", choices=POLICY_PRESETS,
+                   help="policy variant: pretrained (WTW only), t3 (WTW + T3 residual), onsite "
+                        "(WTW + onsite_robust residual, T3 residual on in-place turns, turn trim); "
+                        "applied after --config, before --set")
     p.add_argument("--kp", type=float)
     p.add_argument("--kd", type=float)
     p.add_argument("--no-residual", action="store_true")
@@ -269,7 +284,8 @@ def main(argv=None):
         overrides.append(f"policy.residual_weights={json.dumps(args.residual)}")
     if args.residual_scale is not None:
         overrides.append(f"policy.residual_scale={args.residual_scale}")
-    cfg = load_config(args.config, overrides)
+    configs = list(args.config) + ([policy_preset(args.policy)] if args.policy else [])
+    cfg = load_config(configs, overrides)
 
     from ucl.go1 import Go1Client  # FreeDog wheel; imported late so --help works without it
 
@@ -279,7 +295,8 @@ def main(argv=None):
     sdk = cfg["sdk"]
     print(f"go1_gait: peer={sdk['peer']} local={sdk['local']} motion={'ENABLED' if args.enable_motion else 'disabled'} "
           f"kp={cfg['policy']['kp']} kd={cfg['policy']['kd']} residual={policy.residual_active} "
-          f"scale={policy.residual_scale}", flush=True)
+          f"scale={policy.residual_scale} turn_residual={policy.turn_residual is not None} "
+          f"turn_trim={cfg['policy'].get('turn_trim')}", flush=True)
     log = open(args.log, "w", encoding="utf-8") if args.log else None
     try:
         with Go1Client(local=tuple(sdk["local"]), peer=tuple(sdk["peer"]),

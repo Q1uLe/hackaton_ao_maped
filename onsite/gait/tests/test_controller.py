@@ -210,6 +210,42 @@ class PolicyTests(unittest.TestCase):
         np.testing.assert_allclose(rotation_gravity(UPRIGHT), [0, 0, -1])
         self.assertLess(np.max(np.abs(target - q)), 1.0)
 
+    def test_onsite_selection_and_trim(self):
+        cfg = load_config(Path(__file__).resolve().parents[1] / "config" / "policy_onsite.json")
+        policy = build_policy(cfg)
+        self.assertIsNotNone(policy.turn_residual)
+        cmd, residual = policy.select(np.array([0.0, 0.0, 0.55]), np.array([0.0, 0.0, 0.55]))
+        np.testing.assert_allclose(cmd, [-0.32, 0.08, 0.55])
+        self.assertIs(residual, policy.turn_residual)
+        cmd, residual = policy.select(np.array([0.0, 0.0, -0.9]), np.array([0.0, 0.0, -0.55]))
+        np.testing.assert_allclose(cmd, [-0.28, 0.05, -0.9])   # selection by operator command
+        cmd, residual = policy.select(np.array([0.0, 0.0, 0.5]), np.array([0.0, 0.0, 0.5]))
+        np.testing.assert_allclose(cmd, [0.0, 0.0, 0.5])       # no trim off the trigger rate
+        self.assertIs(residual, policy.turn_residual)
+        cmd, residual = policy.select(np.array([0.5, 0.0, 0.55]), np.array([0.5, 0.0, 0.55]))
+        self.assertIs(residual, policy.residual)                # arc: main residual, no trim
+
+    def test_onsite_matches_team_policy(self):
+        """Same targets as participant/t3 OnsiteWalkingPolicy for non-zero commands."""
+        try:
+            from go1_t3.onsite_policy import OnsiteWalkingPolicy
+        except ImportError:
+            self.skipTest("participant/t3 not on PYTHONPATH")
+        from go1_gait.policy import ONSITE_RESIDUAL_WEIGHTS, RESIDUAL_WEIGHTS
+        team = OnsiteWalkingPolicy(residual_weights=ONSITE_RESIDUAL_WEIGHTS, turn_weights=RESIDUAL_WEIGHTS)
+        cfg = load_config(Path(__file__).resolve().parents[1] / "config" / "policy_onsite.json")
+        ours = build_policy(cfg)
+        rng = np.random.default_rng(1)
+        q0 = np.array(cfg["pose"]["stand"])
+        commands = [[0.6, 0, 0]] * 5 + [[0, 0, 0.55]] * 5 + [[0, 0, -0.3]] * 3 + [[0.525, 0, 0.15]] * 5
+        for command in commands:
+            q = q0 + rng.normal(0, 0.05, 12)
+            dq = rng.normal(0, 1, 12)
+            quat = np.array([0.99, 0.01, 0.02, 0.1])
+            quat /= np.linalg.norm(quat)
+            expected = team.step(q, dq, quat, np.array(command, dtype=float))[:, 0]
+            np.testing.assert_allclose(ours.step(q, dq, quat, command), expected, atol=1e-5)
+
 
 if __name__ == "__main__":
     unittest.main()

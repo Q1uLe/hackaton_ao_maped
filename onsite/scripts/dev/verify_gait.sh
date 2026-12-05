@@ -18,8 +18,27 @@ fail=0
 echo "== unit tests"
 python3 -m unittest discover -s tests -p "test_*.py" 2>&1 | tail -4 || fail=1
 
-echo "== scenario: pretrained policy, gains 45/1.0"
-python3 tests/scenario.py --name verify_pretrained --no-residual --kp 45 --kd 1.0 --out "$OUT/scenario" 2>&1 | tail -25 || fail=1
+echo "== scenario: team on-site policy, gains 45/1.0, team speeds (0.6 / 0.55 / arc 0.525 with 0.15)"
+python3 tests/scenario.py --name verify_onsite --policy onsite --kp 45 --kd 1.0 --v 0.6 --w-turn 0.55 \
+  --v-arc 0.525 --w-arc 0.15 --turn-mode visual --turn-lead-s 0 --out "$OUT/scenario" 2>&1 | tail -3 || fail=1
+
+echo "== scenario: pretrained policy, gains 45/1.0, low speeds"
+python3 tests/scenario.py --name verify_pretrained --policy pretrained --kp 45 --kd 1.0 --out "$OUT/scenario" 2>&1 | tail -3 || fail=1
+
+python3 - "$OUT/scenario" <<'PY'
+import glob, json, os, sys
+for f in sorted(glob.glob(os.path.join(sys.argv[1], "*.json"))):
+    d = json.load(open(f))
+    def g(*ks):
+        o = d
+        for k in ks:
+            o = o.get(k, {}) if isinstance(o, dict) else {}
+        return o if not isinstance(o, dict) else None
+    print("RESULT %s: straight %.2f m, max lateral %s m, in corridor %s; turn %s deg, drift %s m; arc reached line %s; roll rms %s, pitch rms %s deg; falls %s" % (
+        os.path.basename(f), g("straight", "distance_m") or 0, g("straight", "max_lateral_m"), g("straight", "in_corridor"),
+        g("turn", "angle_deg"), g("turn", "max_drift_m"), g("arc", "reached_start_line"),
+        g("stability", "roll", "rms_deg"), g("stability", "pitch", "rms_deg"), d.get("falls")))
+PY
 
 echo "== fault injection"
 python3 tests/faults.py --out "$OUT/faults" 2>&1 | tail -20 || fail=1

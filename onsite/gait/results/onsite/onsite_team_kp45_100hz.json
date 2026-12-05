@@ -1,0 +1,104 @@
+{
+  "name": "onsite_team_kp45_100hz",
+  "kp": 45.0,
+  "kd": 1.0,
+  "residual": true,
+  "policy": "onsite",
+  "config": [
+    "config/jetson_100hz.json"
+  ],
+  "v": 0.6,
+  "v_arc": 0.525,
+  "w_turn": 0.55,
+  "turn_mode": "visual",
+  "set": [],
+  "w_arc": 0.15,
+  "emulator": "tick-locked",
+  "emulator_args": [
+    "--dt=0.01",
+    "--substeps=5"
+  ],
+  "stages": {
+    "straight_reached": true,
+    "straight_wall_s": 7.84,
+    "sat_down": true
+  },
+  "straight": {
+    "distance_m": 3.064,
+    "max_lateral_m": 0.338,
+    "final_lateral_m": 0.323,
+    "final_heading_deg": 13.61,
+    "in_corridor": false
+  },
+  "turn": {
+    "reached": true,
+    "angle_deg": 181.95,
+    "error_deg": 1.95,
+    "final_drift_m": 0.038,
+    "max_drift_m": 0.058
+  },
+  "arc": {
+    "reached_start_line": true,
+    "commanded_R_m": 3.5,
+    "fitted_R_m": 6.718,
+    "R_in_3_4": false,
+    "heading_change_deg": 52.27,
+    "final_along_m": 0.004,
+    "final_lateral_m": -2.32,
+    "mean_radial_error_m": 0.142
+  },
+  "team_criteria": {
+    "straight": false,
+    "turn": true,
+    "arc": true
+  },
+  "error": null,
+  "stability": {
+    "roll": {
+      "rms_deg": 2.031,
+      "peak_deg": 13.101
+    },
+    "pitch": {
+      "rms_deg": 4.653,
+      "peak_deg": 8.673
+    }
+  },
+  "falls": 0,
+  "runtime": {
+    "final_state": "PASSIVE",
+    "faults": [],
+    "counters": {
+      "loops": 5370,
+      "frames": 3739,
+      "sent": 3722,
+      "rejected": 17,
+      "no_new_frame": 1631,
+      "resync": 35,
+      "overruns": 215,
+      "policy_runs": 1370
+    },
+    "rejects": {
+      "stale telemetry": 12,
+      "missing or stale telemetry": 3,
+      "duplicate or out-of-order telemetry": 2
+    }
+  },
+  "timing_ms": {
+    "period_ms": {
+      "mean": 10.608,
+      "p99_max": 33.066,
+      "max": 38.009
+    },
+    "work_ms": {
+      "mean": 5.876,
+      "p99_max": 27.901,
+      "max": 38.001
+    },
+    "policy_ms": {
+      "mean": 2.856,
+      "p99_max": 22.706,
+      "max": 26.697
+    }
+  },
+  "sim_time_s": 37.5
+}

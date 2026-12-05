@@ -1,0 +1,11 @@
+{
+  "start_utc": "2026-12-05T13:31:49+00:00",
+  "start_unix": 1796477509.6936364,
+  "deadline_unix": 1796484529.6936364,
+  "deadline_utc": "2026-12-05T15:28:49+00:00",
+  "hours": 1.95,
+  "initial": "/repo/participant/t3/weights/residual.npz",
+  "initial_sha256": "05f2969c0457c03788cbc0961d2d45e65080aa35e587f5bb4824dc843ed62791",
+  "residual_scale": 0.35,
+  "torch": "2.14.1+cpu"
+}

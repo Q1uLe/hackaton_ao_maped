@@ -1,0 +1,109 @@
+{
+  "seed": 20261205,
+  "workers": 3,
+  "rollout_steps": 1024,
+  "batch_size": 1024,
+  "epochs": 5,
+  "learning_rate": 0.0001,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "clip_range": 0.15,
+  "target_kl": 0.015,
+  "initial_log_std": -1.6,
+  "value_warmup_steps": 60000,
+  "checkpoint_interval_s": 600,
+  "episode_seconds": 18.0,
+  "commands": {
+    "mix": [
+      0.3,
+      0.22,
+      0.28,
+      0.12,
+      0.08
+    ],
+    "vx": [
+      0.1,
+      0.6
+    ],
+    "wz": [
+      0.1,
+      0.6
+    ],
+    "arc_vx": [
+      0.25,
+      0.6
+    ],
+    "arc_radius": [
+      2.5,
+      4.5
+    ]
+  },
+  "dr": {
+    "kp": [
+      24.0,
+      45.0
+    ],
+    "kd": [
+      0.6,
+      1.1
+    ],
+    "payload_prob": 0.8,
+    "payload_kg": 2.0,
+    "payload_x": [
+      0.0,
+      0.15
+    ],
+    "payload_z": [
+      0.04,
+      0.1
+    ],
+    "friction": [
+      0.4,
+      1.0
+    ],
+    "motor": [
+      0.85,
+      1.15
+    ],
+    "damping": [
+      0.25,
+      1.15
+    ],
+    "latency_ms": [
+      0,
+      10,
+      20
+    ],
+    "q_noise": 0.01,
+    "dq_noise": 0.3,
+    "imu_noise_deg": 0.5,
+    "push_prob": 0.35,
+    "push_force": [
+      10.0,
+      35.0
+    ],
+    "track_prob": 0.85,
+    "heading_kp": [
+      1.5,
+      2.5
+    ]
+  },
+  "reward": {
+    "track_lin": 1.0,
+    "sigma_lin": 0.15,
+    "track_yaw": 0.8,
+    "sigma_yaw": 0.15,
+    "heading": 2.0,
+    "tilt": 5.0,
+    "rp_rate": 0.05,
+    "vz": 1.0,
+    "height": 20.0,
+    "min_height": 0.24,
+    "res_mag": 0.04,
+    "res_rate": 0.08,
+    "act_rate": 0.01,
+    "torque": 2e-05,
+    "fall": 10.0
+  },
+  "value_lr_mult": 10.0
+}

@@ -39,6 +39,11 @@ DEFAULTS = {
         # 0 = pretrained WTW only (the residual stays loaded and can be enabled in STAND
         # with {"params": {"residual_scale": 0.35}}); 0.35 = the team's trained setting.
         "residual_scale": 0.0,
+        # On-site variant (see config/policy_onsite.json): residual used while turning in
+        # place (null = main residual) and the turn trim table (null = off):
+        # {"rate": 0.55, "tolerance": 0.01, "negative": [vx, vy], "positive": [vx, vy]}.
+        "turn_residual_weights": None,
+        "turn_trim": None,
         "gait_frequency": 3.0,
         "kp": 20.0,
         "kd": 0.5,

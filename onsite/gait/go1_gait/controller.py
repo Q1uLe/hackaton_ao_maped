@@ -281,7 +281,7 @@ class Controller:
             self.shaper.residual_active = self.policy.residual_active
             command = self.shaper.policy_command(operator, self.rpy[2], period)
             self.policy_target = self.policy.step(snap.q, snap.dq, snap.quat, command,
-                                                  heading_rate=operator[2])
+                                                  heading_rate=operator[2], reference=operator)
             self.policy_runs += 1
             self.zero_time = self.zero_time + period if self.shaper.is_zero() else 0.0
         self.walk_ticks += 1
@@ -350,5 +350,7 @@ class Controller:
             "walk_kp": self.walk_kp, "walk_kd": self.walk_kd,
             "residual": self.policy.residual_active,
             "residual_scale": self.policy.residual_scale,
+            "turn_trim_active": bool(getattr(self.policy, "last_trimmed", False)),
+            "turn_residual_active": bool(getattr(self.policy, "last_turn_residual", False)),
             "rpy": [round(x, 4) for x in self.rpy],
         }
