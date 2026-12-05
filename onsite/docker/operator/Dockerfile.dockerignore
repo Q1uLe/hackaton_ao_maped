@@ -1,0 +1,16 @@
+# BuildKit per-Dockerfile ignore (context onsite/): only what the operator image copies.
+*
+!ros2_ws/src/go1_nav
+!ros2_ws/src/go1_highlevel
+!ros2_ws/src/go1_mission
+!ros2_ws/src/go1_aruco
+!ros2_ws/src/go1_bringup
+!ros2_ws/src/go1_fake_sim
+!config/cyclonedds_laptop.xml
+!docker/operator/cyclonedds_loopback.xml
+!docker/operator/entrypoint.sh
+!docker/operator/xwd2png.py
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/docs

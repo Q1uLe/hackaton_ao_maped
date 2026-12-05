@@ -25,9 +25,18 @@ class FakeTask:
 class FakeBackend:
     """script: dict name -> list of outcomes per attempt ('ok'|'fail'|'hang')."""
 
-    def __init__(self, script, duration=0.5):
+    def __init__(self, script, duration=0.5, pose=None):
         self.script, self.duration = script, duration
         self.calls, self.tasks = [], []
+        self._pose = pose
+        self.cleared = 0
+        self.spin_angles = []
+
+    def pose(self):
+        return self._pose
+
+    def clear_costmaps(self):
+        self.cleared += 1
 
     def _make(self, item):
         seq = self.script.get(item.name, ['ok'])
@@ -37,11 +46,16 @@ class FakeBackend:
         self.tasks.append(t)
         return t
 
-    navigate = spin = _make
+    navigate = _make
+
+    def spin(self, item):
+        self.spin_angles.append(item.angle)
+        return self._make(item)
 
 
-def run(items, script, dt=0.1, max_t=600, **kw):
-    be = FakeBackend(script)
+def run(items, script, dt=0.1, max_t=600, pose=None, **kw):
+    be = FakeBackend(script, pose=pose)
+    kw.setdefault('final_retry_delay_s', 0.5)
     r = MissionRunner(items, be, retry_delay_s=0.5, cancel_grace_s=1.0, log=lambda m: None, **kw)
     now = 0.0
     r.start(now)
@@ -113,11 +127,59 @@ def test_timeout_is_not_fatal_even_if_cancel_ignored():
     assert r.records[0]['result'] == 'skipped' and r.records[0]['reason'] == 'timeout'
 
 
-def test_final_failure_after_retries_ends_mission():
-    r, be = run([goto('A'), goto('F', retries=3, **FINAL)], {'F': ['fail']})
-    assert be.calls.count('F') == 4
-    assert not r.final_reached and r.finished
-    assert r.records[-1]['result'] == 'failed'
+def test_final_fast_aborts_are_retried_until_success_with_pauses_and_costmap_clear():
+    items = [goto('F', timeout=100.0, **FINAL)]
+    r, be = run(items, {'F': ['fail'] * 8 + ['ok']}, final_retry_delay_s=3.0)
+    assert r.final_reached and r.final_result == 'nav2_succeeded'
+    assert be.calls.count('F') == 9 and len(r.final_attempts) == 8
+    assert be.cleared == 8                       # before every re-send
+    t = [a['t'] for a in r.final_attempts]
+    assert all(t2 - t1 >= 3.0 for t1, t2 in zip(t, t[1:]))     # pause between attempts
+    assert r.records[-1]['attempts'] == 9
+
+
+def test_final_budget_is_time_not_count():
+    items = [goto('F', timeout=60.0, **FINAL)]
+    r, be = run(items, {'F': ['fail']}, final_retry_delay_s=3.0)
+    assert not r.final_reached and r.final_result == 'failed' and r.finished
+    assert be.calls.count('F') >= 12             # many more than the old 6 attempts
+    assert r.final_attempts[-1]['t'] <= 61.0
+    assert all(a['reason'] == 'fail' for a in r.final_attempts)
+
+
+def test_final_attempt_timeout_uses_remaining_budget():
+    r, be = run([goto('F', timeout=10.0, **FINAL)], {'F': ['hang']})
+    assert be.calls.count('F') == 1 and be.tasks[0].cancelled
+    assert r.final_result == 'failed' and r.final_attempts[0]['reason'] in ('timeout', 'canceled')
+
+
+def test_final_abort_near_goal_fixes_heading_only():
+    fin = goto('F', timeout=100.0, x=5.0, y=1.0, yaw=0.0, **FINAL)
+    r, be = run([fin], {'F': ['fail']}, pose=(4.9, 1.1, 1.2))      # 0.14 m away, yaw error -68.8 deg
+    assert be.calls == ['F', 'final_heading'] and be.spin_angles   # one nav attempt, one spin
+    assert abs(be.spin_angles[0] - (-1.2)) < 1e-6
+    assert r.final_reached and r.final_result == 'position_ok_heading_fixed'
+    assert r.final_position_ok is True
+    assert r.final_attempts[0]['dist_m'] == 0.14
+
+
+def test_final_abort_near_goal_small_heading_error_no_spin():
+    fin = goto('F', timeout=100.0, x=5.0, y=1.0, yaw=0.0, **FINAL)
+    r, be = run([fin], {'F': ['fail']}, pose=(5.2, 1.0, 0.1))
+    assert not be.spin_angles and r.final_result == 'position_ok' and r.final_reached
+
+
+def test_final_abort_far_from_goal_keeps_trying():
+    fin = goto('F', timeout=100.0, x=5.0, y=1.0, yaw=0.0, **FINAL)
+    r, be = run([fin], {'F': ['fail', 'fail', 'ok']}, pose=(3.0, 1.0, 0.0))
+    assert r.final_result == 'nav2_succeeded' and not be.spin_angles
+    assert r.final_position_ok is False        # (fake pose is static, so the check reports it)
+
+
+def test_timeout_near_goal_is_treated_as_reached():
+    fin = goto('F', timeout=10.0, x=5.0, y=1.0, yaw=0.0, **FINAL)
+    r, be = run([fin], {'F': ['hang']}, pose=(5.0, 1.3, 0.0))
+    assert r.final_reached and r.final_result == 'position_ok'
 
 
 def test_failed_spin_skips_rest_of_its_group():

@@ -196,12 +196,14 @@ def test_empty_route_goes_straight_to_goal(make_rig):
 
 
 def test_final_goal_failure_is_reported_not_fatal(make_rig):
-    rig = make_rig([], final_retries=1)
+    rig = make_rig([], final_timeout_s=4.0, final_retry_delay_s=0.4)
     rig.goal(-1.0)
     assert rig.wait_state(('DONE',))
-    assert [k for _, k in rig.mock.log] == [-1.0, -1.0]
+    n = len([k for _, k in rig.mock.log if k == -1.0])
+    assert n >= 4                                    # kept trying until the time budget was used up
     res = result_of(rig)
     assert not res['final_reached'] and res['ids'] == [3, 7]
+    assert res['final']['final_result'] == 'failed' and len(res['final']['final_attempts']) == n
 
 
 def test_abort_service_cancels_and_stops(make_rig):
@@ -233,3 +235,25 @@ def test_rearm_after_done(make_rig):
     rig.goal(2.0)
     time.sleep(2.0)
     assert [k for _, k in rig.mock.log] == [1.0, 2.0]
+
+
+def test_final_abort_near_goal_via_tf_fixes_heading(make_rig):
+    from geometry_msgs.msg import TransformStamped
+    from tf2_ros import TransformBroadcaster
+    rig = make_rig([], final_timeout_s=10.0, final_retry_delay_s=0.4)
+    br = TransformBroadcaster(rig.h)
+    tf = TransformStamped()
+    tf.header.frame_id, tf.child_frame_id = 'map', 'base_link'
+    tf.transform.translation.x, tf.transform.translation.y = -1.1, 0.1   # 0.14 m from the goal (-1, 0)
+    tf.transform.rotation.z, tf.transform.rotation.w = 0.7071, 0.7071     # yaw +90 deg, goal yaw 0
+    rig.h.create_timer(0.05, lambda: (setattr(tf.header, 'stamp', rig.h.get_clock().now().to_msg()),
+                                      br.sendTransform(tf)))
+    time.sleep(0.5)
+    rig.goal(-1.0)                          # mock aborts this goal immediately
+    assert rig.wait_state(('DONE',))
+    log = rig.mock.log
+    assert log[0] == ('nav', -1.0) and log[1][0] == 'spin' and abs(log[1][1] + 1.57) < 0.02
+    res = result_of(rig)
+    assert res['final']['final_result'] == 'position_ok_heading_fixed' and res['final_reached']
+    assert res['final']['final_attempts'][0]['dist_m'] == 0.14
+    assert rig.states[-1]['final_result'] == 'position_ok_heading_fixed'
