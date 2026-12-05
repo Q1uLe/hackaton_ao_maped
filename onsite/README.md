@@ -292,12 +292,14 @@ scripts/run_head.sh shell                                                       
 ### 8.3 Зачётный прогон
 
 1. Перед попыткой: `scripts/time_sync.sh check`; камеры запущены (`scripts/run_camera.sh up both`, статус `status`); `scripts/run_head.sh check` без FAIL.
-2. Запуск (ровно одна команда, имя bag уникально для попытки):
+2. На головном Jetson из каталога `onsite/` запустите стек. Карта, её изображение и файл маршрута должны лежать в каталогах `maps/` и `routes/` внутри `GO1_HOST_DATA_DIR` (по умолчанию `~/go1_data`). Имя bag выбирайте новое для каждой попытки.
 
 ```bash
-scripts/run_head.sh navigation map:=/data/maps/poligon.yaml route:=/data/routes/route.yaml \
-    initial_x:=0.0 initial_y:=0.0 initial_yaw:=0.0 bag_name:=scored_1 enable_motion:=true
+export ROS_DOMAIN_ID=90
+bash scripts/t2.sh scored poligon.yaml route.yaml scored_1
 ```
+
+   Это проверочный запуск без разрешения движения. Для зачёта оператор на площадке добавляет `--enable-motion` и использует новое имя bag после остановки проверочного запуска.
 
    `navigation.launch.py` поднимает датчики, драйвер (`mode:=stock`; для своей походки `mode:=rl`), `go1_nav` (AMCL, Nav2),
    `go1_aruco`, `go1_mission` и запись bag. Начальная поза: параметрами `initial_*` или «2D Pose Estimate» в RViz2.
@@ -313,7 +315,24 @@ scripts/run_head.sh navigation map:=/data/maps/poligon.yaml route:=/data/routes/
 5. Остановить запись ОДНИМ Ctrl+C в терминале запуска и дождаться «Recording stopped» (иначе у bag не будет `metadata.yaml`).
    Если контейнер убит жёстко: `ros2 bag reindex /data/bags/scored_1`.
 
-### 8.4 Результаты и загрузка bag
+### 8.4 Диагностическая запись при ручном управлении
+
+Для записи проезда со штатного пульта запустите датчики и камеры отдельно. Затем на головном Jetson из `onsite/`:
+
+```bash
+export ROS_DOMAIN_ID=90
+bash scripts/t2.sh record manual_01
+```
+
+Скрипт запускает только подписку и запись в `~/go1_data/bags/manual_01` (каталог меняется через `GO1_HOST_DATA_DIR`). Он не запускает драйвер походки, Nav2 или миссию. Если при управлении пультом ROS-узлы не публикуют `/cmd_vel`, одометрию, TF или карту, этих данных в записи не будет. Такой bag нужен для отладки. На зачёте пишется bag из режима `scored`.
+
+По окончании нажмите Ctrl+C и дождитесь завершения записи. Проверьте содержимое:
+
+```bash
+bash scripts/run_head.sh ros2 bag info /data/bags/manual_01
+```
+
+### 8.5 Результаты и загрузка bag
 
 Проверка: `scripts/run_head.sh ros2 bag info /data/bags/scored_1` (длительность от цели до остановки, 20+ топиков, видеопотоки не пустые).
 Загрузка в локальный Nextcloud (`https://cloud.lab.home.arpa`) по WebDAV, логин и пароль или токен публичной папки спрашиваются/берутся из окружения:
@@ -368,6 +387,16 @@ rviz2     # Fixed Frame: map; добавить Map (/map), LaserScan (/scan), TF
 Лёгкая нагрузка: RViz2 на ноутбуке, не на Jetson. Для сенсорных display выбирать Reliability = Best Effort. Конфигурация RViz2 в `go1_nav` (`rviz/`), если там есть.
 
 ## 11. Что проверить на роботе, по порядку
+
+Головной Jetson подключён к ноутбуку оператора по Wi-Fi и к платам робота по Ethernet. `eth0 UP` подтверждает физический линк. Для связи с платами ему ещё нужны IPv4 и маршрут в `192.168.123.0/24`. Если DHCP на этом сегменте отсутствует, организаторы назначают свободный статический адрес. При запуске контейнера с `--network host` (как в `run_head.sh`) контейнер использует адреса и маршруты хоста. Если организаторы предоставляют контейнер в отдельном сетевом пространстве, проверку маршрута выполняйте внутри него.
+
+```bash
+ip -br -4 addr show dev eth0
+ip route get 192.168.123.161
+```
+
+Для прямого подключения ожидаются `dev eth0` и исходный адрес из `192.168.123.0/24`. Если маршрут уходит через Wi-Fi, штатный драйвер и камеры пока недоступны по этому пути. `ROS_DOMAIN_ID=90` нужен всем ROS-узлам команды, но не назначает IP и не создаёт маршрут.
+
 
 Ничего из этого не проверялось на железе и не собиралось под arm64. Без робота проверено только (в контейнере ROS 2 Humble на x86):
 launch-файлы `go1_bringup` с заглушками соседних пакетов (`scripts/dev/test_bringup_stubs.sh`), entrypoint и самопроверка
