@@ -31,6 +31,8 @@ setup(
             'save_map = go1_nav.save_map:main',
             'state_marker = go1_nav.state_marker:main',
             'clean_map = go1_nav.clean_map_entry:main',
+            'depth_obstacles = go1_nav.depth_obstacles:main',
+            'lidar_odom = go1_nav.lidar_odom:main',
         ],
     },
 )

@@ -14,9 +14,9 @@ real robot means "the robot stands still while Nav2 thinks it moves". This node:
 import math
 
 from geometry_msgs.msg import Twist
-import rclpy
-from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+
+from .node_runner import run
 
 
 def gate(vx, vy, wz, min_lin, min_ang, max_lin, max_ang, ratio=0.5):
@@ -77,17 +77,10 @@ class CmdVelGate(Node):
             self.get_logger().warn('cmd_vel_nav timeout: sent zero')
 
 
+def _stop(node):
+    for _ in range(3):              # last word to the driver: stand still
+        node.pub.publish(Twist())
+
+
 def main(args=None):
-    rclpy.init(args=args)
-    node = CmdVelGate()
-    try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass
-    finally:
-        try:
-            node.pub.publish(Twist())
-        except Exception:  # noqa: BLE001 - best effort stop on shutdown
-            pass
-        node.destroy_node()
-        rclpy.try_shutdown()
+    run(CmdVelGate, args, on_exit=_stop)

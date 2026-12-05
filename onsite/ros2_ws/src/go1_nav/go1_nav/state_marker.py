@@ -6,10 +6,11 @@ RViz2 has no display for plain strings, so the operator laptop runs this tiny no
 
 import json
 
-import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 from visualization_msgs.msg import Marker
+
+from .node_runner import run
 
 
 class StateMarker(Node):
@@ -47,12 +48,4 @@ class StateMarker(Node):
 
 
 def main(args=None):
-    rclpy.init(args=args)
-    node = StateMarker()
-    try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    finally:
-        node.destroy_node()
-        rclpy.try_shutdown()
+    run(StateMarker, args)

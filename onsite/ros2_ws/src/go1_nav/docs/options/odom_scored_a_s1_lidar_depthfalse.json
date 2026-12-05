@@ -1,0 +1,21 @@
+{
+ "gt_distance_m": 29.57,
+ "/odom": {
+  "samples": 3137,
+  "pos_err_mean": 0.124,
+  "pos_err_max": 0.371,
+  "pos_err_final": 0.367,
+  "yaw_err_mean_deg": 1.05,
+  "yaw_err_max_deg": 2.54,
+  "yaw_err_final_deg": 2.05
+ },
+ "/odom_driver": {
+  "samples": 5351,
+  "pos_err_mean": 1.604,
+  "pos_err_max": 5.133,
+  "pos_err_final": 5.132,
+  "yaw_err_mean_deg": 13.04,
+  "yaw_err_max_deg": 26.64,
+  "yaw_err_final_deg": 26.53
+ }
+}

@@ -1,0 +1,56 @@
+# Overlay on nav2.yaml, loaded by navigation.launch.py only with depth_obstacles:=true.
+# Adds a SEPARATE obstacle layer fed by go1_nav/depth_obstacles (virtual scan in base_link).
+# Separate, not a second source of obstacle_layer: in one layer the lidar rays, which pass
+# ABOVE a low box, would clear the cells the depth camera marked.
+#   raytrace_min_range: the camera does not see the floor closer than ~0.9 m from base_link
+#     (pitch 0, 0.35 m high; the node logs the exact value): never clear there, so a low box
+#     that left the view stays in the costmap while the robot walks around it.
+#   obstacle_max_range < scan range_max (max_range + 0.4): a clearing ray (+inf) ends at
+#     range_max - eps and must not be marked.
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      plugins: ["obstacle_layer", "depth_layer", "inflation_layer"]
+      depth_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        footprint_clearing_enabled: true
+        observation_sources: depth
+        depth:
+          topic: /depth_obstacles/scan
+          data_type: "LaserScan"
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          min_obstacle_height: -1.0
+          max_obstacle_height: 2.0
+          obstacle_min_range: 0.0
+          obstacle_max_range: 1.9
+          raytrace_min_range: 0.9
+          raytrace_max_range: 2.2
+          observation_persistence: 0.0
+          expected_update_rate: 0.0
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      plugins: ["static_layer", "obstacle_layer", "depth_layer", "inflation_layer"]
+      depth_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        footprint_clearing_enabled: true
+        observation_sources: depth
+        depth:
+          topic: /depth_obstacles/scan
+          data_type: "LaserScan"
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          min_obstacle_height: -1.0
+          max_obstacle_height: 2.0
+          obstacle_min_range: 0.0
+          obstacle_max_range: 1.9
+          raytrace_min_range: 0.9
+          raytrace_max_range: 2.2
+          observation_persistence: 0.0
+          expected_update_rate: 0.0

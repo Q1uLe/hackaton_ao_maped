@@ -1,4 +1,6 @@
-# ALTERNATIVE (not default): same as nav2.yaml but with the holonomic DWB controller.
+# DEFAULT for Task 2 (controller:=dwb): same as nav2.yaml but with the holonomic DWB controller.
+# Chosen after Gazebo (RPP aborted in the 0.65 m baffle gaps) and the hard-mode 2D A/B,
+# see docs/RESULTS.md section 7. nav2.yaml (controller:=rpp) stays selectable.
 # go1_nav: localization + Nav2 for the Go1 stock gait (Jetson Nano, Nav2 1.1.x Humble).
 # Footprint (ARCHITECTURE.md §8): x -0.33..+0.38, y +-0.17.
 # use_sim_time, initial pose and bt xml are overridden by navigation.launch.py.
@@ -56,7 +58,7 @@ bt_navigator:
     global_frame: map
     robot_base_frame: base_link
     odom_topic: /odom
-    bt_loop_duration: 20          # 50 Hz BT ticks: enough, saves CPU on the Nano
+    bt_loop_duration: 50          # 20 Hz BT ticks: enough at 0.3 m/s; 20 ms gave "BT tick rate exceeded" under load (Gazebo)
     default_server_timeout: 20
     transform_tolerance: 0.5
     default_nav_to_pose_bt_xml: ""   # set by navigation.launch.py (config/bt/navigate_to_pose.xml)
@@ -90,7 +92,7 @@ controller_server:
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.001
     min_theta_velocity_threshold: 0.001
-    failure_tolerance: 0.5
+    failure_tolerance: 2.0      # s of "no valid command" before the goal is aborted (was 0.5)
     odom_topic: /odom
     progress_checker_plugin: "progress_checker"
     goal_checker_plugins: ["goal_checker"]
@@ -101,7 +103,7 @@ controller_server:
       movement_time_allowance: 15.0
     goal_checker:
       plugin: "nav2_controller::SimpleGoalChecker"
-      xy_goal_tolerance: 0.15
+      xy_goal_tolerance: 0.20     # was 0.15; well inside the finish zone, fewer aborts on the last cm
       yaw_goal_tolerance: 0.2     # ~11 deg
       stateful: true
     FollowPath:
@@ -129,7 +131,7 @@ controller_server:
       linear_granularity: 0.05
       angular_granularity: 0.05
       transform_tolerance: 0.5
-      xy_goal_tolerance: 0.15
+      xy_goal_tolerance: 0.20     # = goal_checker (RotateToGoal switches on inside it)
       trans_stopped_velocity: 0.05
       short_circuit_trajectory_evaluation: true
       stateful: true

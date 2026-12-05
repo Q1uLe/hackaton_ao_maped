@@ -1,0 +1,264 @@
+{
+ "label": "scored_b_s2",
+ "mission_state": "DONE",
+ "final_reached_mission": true,
+ "final_err_xy": 0.02,
+ "final_err_yaw_deg": 0.3,
+ "goal_ok": true,
+ "collisions": 0,
+ "min_clearance": 0.059,
+ "duration_sim_s": 190.2,
+ "duration_wall_s": 190.1,
+ "skipped": [
+  "blocked goto(6.03, -0.38, yaw=0.01)"
+ ],
+ "unique_ids": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  10,
+  11,
+  12,
+  13
+ ],
+ "correct_ids": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  10,
+  11,
+  12,
+  13
+ ],
+ "wrong_ids": [],
+ "result_file": "/runs/v1/results_scored_b_s2/20261205_154108/aruco_ids.json",
+ "result_file_ids": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  10,
+  11,
+  12,
+  13
+ ],
+ "items": [
+  {
+   "index": 0,
+   "name": "viewpoint_a",
+   "type": "goto",
+   "desc": "viewpoint_a goto(4.42, -1.00, yaw=0.01)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 19.21
+  },
+  {
+   "index": 1,
+   "name": "sweep_a.0",
+   "type": "spin",
+   "desc": "sweep_a.0 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 22.3
+  },
+  {
+   "index": 2,
+   "name": "sweep_a.p0",
+   "type": "wait",
+   "desc": "sweep_a.p0 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 23.5
+  },
+  {
+   "index": 3,
+   "name": "sweep_a.1",
+   "type": "spin",
+   "desc": "sweep_a.1 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 26.6
+  },
+  {
+   "index": 4,
+   "name": "sweep_a.p1",
+   "type": "wait",
+   "desc": "sweep_a.p1 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 27.81
+  },
+  {
+   "index": 5,
+   "name": "sweep_a.2",
+   "type": "spin",
+   "desc": "sweep_a.2 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 30.9
+  },
+  {
+   "index": 6,
+   "name": "sweep_a.p2",
+   "type": "wait",
+   "desc": "sweep_a.p2 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 32.1
+  },
+  {
+   "index": 7,
+   "name": "sweep_a.3",
+   "type": "spin",
+   "desc": "sweep_a.3 spin(1.57 rad)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 35.2
+  },
+  {
+   "index": 8,
+   "name": "sweep_a.p3",
+   "type": "wait",
+   "desc": "sweep_a.p3 wait(1.0 s)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 36.41
+  },
+  {
+   "index": 9,
+   "name": "blocked",
+   "type": "goto",
+   "desc": "blocked goto(6.03, -0.38, yaw=0.01)",
+   "result": "skipped",
+   "attempts": 2,
+   "reason": "timeout",
+   "elapsed_s": 97.9
+  },
+  {
+   "index": 10,
+   "name": "viewpoint_b",
+   "type": "goto",
+   "desc": "viewpoint_b goto(7.41, 1.32, yaw=0.01)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 111.51
+  },
+  {
+   "index": 11,
+   "name": "FINAL",
+   "type": "goto",
+   "desc": "FINAL goto(23.07, 0.12, yaw=0.01)",
+   "result": "ok",
+   "attempts": 1,
+   "reason": "",
+   "elapsed_s": 187.11
+  }
+ ],
+ "state_log": [
+  [
+   17628.7,
+   "WAITING_GOAL",
+   "",
+   6.8
+  ],
+  [
+   17637.0,
+   "STARTING",
+   "",
+   15.2
+  ],
+  [
+   17637.1,
+   "RUNNING",
+   "viewpoint_a goto(4.42, -1.00, yaw=0.01)",
+   15.2
+  ],
+  [
+   17656.4,
+   "RUNNING",
+   "sweep_a.0 spin(1.57 rad)",
+   34.6
+  ],
+  [
+   17659.5,
+   "RUNNING",
+   "sweep_a.p0 wait(1.0 s)",
+   37.6
+  ],
+  [
+   17660.7,
+   "RUNNING",
+   "sweep_a.1 spin(1.57 rad)",
+   38.8
+  ],
+  [
+   17663.8,
+   "RUNNING",
+   "sweep_a.p1 wait(1.0 s)",
+   42.0
+  ],
+  [
+   17665.0,
+   "RUNNING",
+   "sweep_a.2 spin(1.57 rad)",
+   43.2
+  ],
+  [
+   17668.1,
+   "RUNNING",
+   "sweep_a.p2 wait(1.0 s)",
+   46.2
+  ],
+  [
+   17669.3,
+   "RUNNING",
+   "sweep_a.3 spin(1.57 rad)",
+   47.4
+  ],
+  [
+   17672.4,
+   "RUNNING",
+   "sweep_a.p3 wait(1.0 s)",
+   50.6
+  ],
+  [
+   17673.6,
+   "RUNNING",
+   "blocked goto(6.03, -0.38, yaw=0.01)",
+   51.8
+  ],
+  [
+   17735.0,
+   "RUNNING",
+   "viewpoint_b goto(7.41, 1.32, yaw=0.01)",
+   113.2
+  ],
+  [
+   17748.7,
+   "RUNNING",
+   "FINAL goto(23.07, 0.12, yaw=0.01)",
+   126.8
+  ],
+  [
+   17824.2,
+   "DONE",
+   "FINAL goto(23.07, 0.12, yaw=0.01)",
+   202.4
+  ]
+ ]
+}

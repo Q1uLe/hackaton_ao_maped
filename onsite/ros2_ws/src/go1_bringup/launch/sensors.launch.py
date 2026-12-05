@@ -3,7 +3,9 @@
   ros2 launch go1_bringup sensors.launch.py lidar_model:=LD19 lidar_port:=/dev/ttyUSB0
 
 Publishes /scan_raw (frame laser), /camera/color/image_raw[/compressed] (frame camera_*),
-and static TF from config/extrinsics.yaml. The side cameras run on other computers.
+and static TF from config/extrinsics.yaml. With depth_obstacles:=true (or rs_enable_depth:=true)
+also /camera/depth/image_rect_raw + /camera/depth/camera_info (frame camera_depth_optical_frame).
+The side cameras run on other computers.
 """
 from launch import LaunchDescription
 from launch.actions import OpaqueFunction
@@ -45,6 +47,10 @@ def lidar_nodes(context):
 
 def realsense_nodes(context):
     name = get_arg(context, 'rs_name')
+    # depth_obstacles:=true needs the depth stream; a small profile keeps USB and CPU load low
+    full_depth = is_true(get_arg(context, 'rs_enable_depth'))
+    enable_depth = full_depth or is_true(get_arg(context, 'depth_obstacles'))
+    depth_profile = get_arg(context, 'rs_depth_profile' if full_depth else 'rs_depth_small_profile')
     parameters = {
         'camera_name': name,
         'serial_no': get_arg(context, 'rs_serial'),
@@ -52,8 +58,8 @@ def realsense_nodes(context):
         'enable_color': True,
         'rgb_camera.color_profile': get_arg(context, 'rs_color_profile'),
         'rgb_camera.color_format': 'RGB8',
-        'enable_depth': is_true(get_arg(context, 'rs_enable_depth')),
-        'depth_module.depth_profile': get_arg(context, 'rs_depth_profile'),
+        'enable_depth': enable_depth,
+        'depth_module.depth_profile': depth_profile,
         'enable_infra': False,
         'enable_infra1': False,
         'enable_infra2': False,

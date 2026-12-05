@@ -1,0 +1,20 @@
+# go1_nav/lidar_odom: odometry fallback from /scan (+ IMU yaw), started with odometry:=lidar.
+# In that mode the stock driver must not publish odom->base_link (go1_bringup does it:
+# publish_tf:=false, driver odometry moved to /odom_driver).
+lidar_odom:
+  ros__parameters:
+    scan_topic: /scan             # filtered scan (body masked) from go1_nav/scan_filter
+    imu_topic: /imu/data          # go1_highlevel driver (HighState IMU); used when fresh
+    use_imu: true
+    imu_max_age: 0.1              # s between scan and IMU stamps
+    odom_topic: /odom
+    odom_frame: odom
+    base_frame: base_link
+    publish_tf: true
+    publish_rate_hz: 30.0         # pose extrapolated from the last scan with the current velocity
+    key_distance: 0.25            # new keyframe after this much motion (m / rad)
+    key_yaw: 0.2
+    voxel: 0.05                   # downsampling of the scan, m
+    max_range: 8.0
+    max_correction: 0.25          # reject matches this far from the prediction (m / rad)
+    max_yaw_correction: 0.25

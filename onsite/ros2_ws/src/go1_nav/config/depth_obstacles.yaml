@@ -1,0 +1,25 @@
+# go1_nav/depth_obstacles: front RealSense depth -> /depth_obstacles/scan (virtual LaserScan in
+# base_link) for the depth_layer of the costmaps (nav2_depth.yaml). Started with
+# depth_obstacles:=true. Topics = go1_bringup/sensors.launch.py (camera_name "camera"); the
+# depth stream must be on (go1_bringup depth_obstacles:=true does that at 424x240x6).
+depth_obstacles:
+  ros__parameters:
+    depth_topic: /camera/depth/image_rect_raw
+    info_topic: /camera/depth/camera_info
+    scan_topic: /depth_obstacles/scan
+    base_frame: base_link         # TF base_link -> camera_link (extrinsics.yaml, pitch included)
+                                  # -> camera_depth_optical_frame (realsense driver)
+    rate_hz: 5.0                  # processed frames per second (others are dropped)
+    stride: 4                     # every 4th pixel in both directions (424x240 -> 106x60)
+    base_height: 0.30             # MEASURE: base_link (trunk centre) above the floor, standing
+    min_height: 0.06              # obstacle band above the floor: below = floor/noise
+    max_height: 0.55              #   above = higher than the robot (the lidar sees the rest)
+    min_range: 0.10               # horizontal distance from base_link, m
+    max_range: 1.8                # beyond: depth noise and body pitch make the floor look like an obstacle
+    min_depth: 0.15               # D435 minimal depth ~0.2 m at this resolution
+    max_depth: 4.0
+    angle_min: -0.8               # rad, D435 depth HFOV 87 deg = +-0.76
+    angle_max: 0.8
+    angle_increment_deg: 1.0
+    min_points: 3                 # obstacle samples needed in a 1 deg bin to mark it
+    min_valid_ratio: 0.3          # valid floor samples needed to clear a bin (else NaN = unknown)

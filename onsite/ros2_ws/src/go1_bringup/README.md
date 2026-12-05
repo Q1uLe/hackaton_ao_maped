@@ -36,6 +36,10 @@ launch падает с понятной ошибкой (робот не долж
 | `lidar_scan_dir` | `true` | `true` против часовой (ROS); если карта зеркальная, поменять |
 | `rs_color_profile` | `640x480x15` | `ШxВxFPS` цветного потока |
 | `rs_enable_depth`, `rs_depth_profile` | `false`, `640x480x15` | глубина выключена по умолчанию |
+| `depth_obstacles`, `rs_depth_small_profile` | `false`, `424x240x6` | препятствия ниже лидара из глубины RealSense: включает узел `go1_nav depth_obstacles` и малый поток глубины (если `rs_enable_depth` не включён полностью) |
+| `odometry` | `driver` | `lidar`: `/odom` и TF `odom → base_link` даёт `go1_nav lidar_odom`; штатному драйверу передаются `publish_tf: false` и `odom_topic: /odom_driver` (временная копия параметров); в `mode:=rl` одометрия драйвера отсутствует |
+| `controller` | `dwb` | контроллер Nav2: `dwb` (`nav2_dwb.yaml`) или `rpp` (`nav2.yaml`) |
+| `nav_params` | пусто | полный путь к своему файлу параметров Nav2 (перекрывает `controller`) |
 | `rs_republish` | `false` | запасной вариант: `image_transport republish`, если драйвер сам не публикует `/compressed` |
 | `extrinsics_file` | пусто | пусто = `config/extrinsics.yaml` пакета |
 | `initial_x`, `initial_y`, `initial_yaw` | `0.0` | начальная поза AMCL (передаётся в `go1_nav`) |

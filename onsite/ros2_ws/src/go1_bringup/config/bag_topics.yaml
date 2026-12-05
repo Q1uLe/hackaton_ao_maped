@@ -25,3 +25,5 @@ optional:
   - /imu/data
   - /initialpose
   - /cmd_vel_nav
+  - /odom_driver            # stock driver odometry when go1_nav odometry:=lidar owns /odom
+  - /depth_obstacles/scan   # virtual scan of low obstacles (depth_obstacles:=true)

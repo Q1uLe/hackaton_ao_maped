@@ -1,3 +1,4 @@
+# ALTERNATIVE (controller:=rpp): Regulated Pure Pursuit. Default is nav2_dwb.yaml (controller:=dwb).
 # go1_nav: localization + Nav2 for the Go1 stock gait (Jetson Nano, Nav2 1.1.x Humble).
 # Footprint (ARCHITECTURE.md §8): x -0.33..+0.38, y +-0.17.
 # use_sim_time, initial pose and bt xml are overridden by navigation.launch.py.
@@ -55,7 +56,7 @@ bt_navigator:
     global_frame: map
     robot_base_frame: base_link
     odom_topic: /odom
-    bt_loop_duration: 20          # 50 Hz BT ticks: enough, saves CPU on the Nano
+    bt_loop_duration: 50          # 20 Hz BT ticks: enough at 0.3 m/s; 20 ms gave "BT tick rate exceeded" under load (Gazebo)
     default_server_timeout: 20
     transform_tolerance: 0.5
     default_nav_to_pose_bt_xml: ""   # set by navigation.launch.py (config/bt/navigate_to_pose.xml)
@@ -100,7 +101,7 @@ controller_server:
       movement_time_allowance: 15.0
     goal_checker:
       plugin: "nav2_controller::SimpleGoalChecker"
-      xy_goal_tolerance: 0.15
+      xy_goal_tolerance: 0.20
       yaw_goal_tolerance: 0.2     # ~11 deg
       stateful: true
     FollowPath:
@@ -123,7 +124,7 @@ controller_server:
       cost_scaling_gain: 1.0
       inflation_cost_scaling_factor: 5.0
       use_collision_detection: true
-      max_allowed_time_to_collision_up_to_carrot: 1.5
+      max_allowed_time_to_collision_up_to_carrot: 1.5   # 0.8 (Gazebo suggestion) was tried: contacts in the baffles, RESULTS.md s.7
       use_rotate_to_heading: true
       rotate_to_heading_min_angle: 0.6
       rotate_to_heading_angular_vel: 0.5

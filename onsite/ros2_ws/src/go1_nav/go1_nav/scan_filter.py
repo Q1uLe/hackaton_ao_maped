@@ -16,13 +16,13 @@ replacement for the raw scan.
 import math
 
 import numpy as np
-import rclpy
-from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import (QoSDurabilityPolicy, QoSHistoryPolicy, QoSProfile,
                        QoSReliabilityPolicy, qos_profile_sensor_data)
 from sensor_msgs.msg import LaserScan
 from tf2_msgs.msg import TFMessage
+
+from .node_runner import run
 
 
 def sector_mask(angles, sectors):
@@ -155,12 +155,4 @@ class ScanFilter(Node):
 
 
 def main(args=None):
-    rclpy.init(args=args)
-    node = ScanFilter()
-    try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass
-    finally:
-        node.destroy_node()
-        rclpy.try_shutdown()
+    run(ScanFilter, args)

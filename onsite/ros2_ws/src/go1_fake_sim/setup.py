@@ -30,6 +30,8 @@ setup(
             'map_compare = go1_fake_sim.map_compare:main',
             'fake_cameras = go1_fake_sim.fake_cameras:main',
             'mission_rehearsal = go1_fake_sim.mission_rehearsal:main',
+            'fake_depth = go1_fake_sim.fake_depth:main',
+            'odom_eval = go1_fake_sim.odom_eval:main',
         ],
     },
 )

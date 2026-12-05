@@ -25,7 +25,7 @@ from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.qos import QoSDurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rosgraph_msgs.msg import Clock
-from sensor_msgs.msg import LaserScan
+from sensor_msgs.msg import Imu, LaserScan
 from std_msgs.msg import Bool, Float32, Int32, String
 from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
@@ -76,6 +76,13 @@ class FakeSim(Node):
         self.max_lin = float(p('max_linear_speed', 0.6).value)
         self.max_ang = float(p('max_angular_speed', 1.0).value)
         self.cmd_timeout = float(p('cmd_timeout', 0.5).value)
+        # harder gait (sim.launch hard:=true): command latency and a periodic body sway
+        # (yaw and lateral oscillation at the step frequency, like a trotting quadruped)
+        self.cmd_delay = float(p('cmd_delay', 0.0).value)            # s
+        self.sway_yaw = float(p('sway_yaw', 0.0).value)              # rad amplitude
+        self.sway_y = float(p('sway_lateral', 0.0).value)            # m amplitude
+        self.sway_hz = float(p('sway_hz', 1.8).value)
+        self.cmd_queue = []
         # lidar
         self.laser = list(p('laser_pose', [0.10, 0.0, 0.0]).value)   # x, y, yaw in base_link
         self.laser_z = float(p('laser_z', 0.15).value)
@@ -96,6 +103,14 @@ class FakeSim(Node):
         self.lin_noise = float(p('odom_lin_noise', 0.0).value)     # m/s std
         self.yaw_noise = float(p('odom_yaw_noise', 0.0).value)     # rad/s std
         self.publish_laser_tf = bool(p('publish_laser_tf', True).value)
+        # legged odometry output: odom_tf:=false + odom_topic:=odom_driver when another
+        # odometry (go1_nav lidar_odom) owns /odom and odom->base_link (driver publish_tf:=false)
+        self.publish_odom_tf = bool(p('publish_odom_tf', True).value)
+        odom_topic = p('odom_topic', 'odom').value
+        # IMU like the stock driver (/imu/data from HighState): GT attitude + slow yaw drift
+        self.publish_imu = bool(p('publish_imu', True).value)
+        self.imu_yaw_drift = float(p('imu_yaw_drift', 0.0003).value)   # rad/s (~1 deg/min)
+        self.imu_noise = float(p('imu_yaw_noise', 0.002).value)        # rad std
         self.rng = np.random.default_rng(self.seed + 1000)
 
         # state
@@ -115,7 +130,8 @@ class FakeSim(Node):
 
         self.clock_pub = self.create_publisher(Clock, '/clock', 10)
         self.scan_pub = self.create_publisher(LaserScan, 'scan_raw', qos_profile_sensor_data)
-        self.odom_pub = self.create_publisher(Odometry, 'odom', 20)
+        self.odom_pub = self.create_publisher(Odometry, odom_topic, 20)
+        self.imu_pub = self.create_publisher(Imu, 'imu/data', 20)
         self.gt_pub = self.create_publisher(Odometry, 'sim/ground_truth', 20)
         latched = QoSProfile(depth=1, durability=QoSDurabilityPolicy.TRANSIENT_LOCAL)
         self.count_pub = self.create_publisher(Int32, 'sim/collisions', latched)
@@ -151,11 +167,18 @@ class FakeSim(Node):
 
     def on_cmd(self, msg):
         with self.lock:
-            self.cmd = np.array([msg.linear.x, msg.linear.y, msg.angular.z], dtype=float)
-            self.cmd_time = self.t
+            cmd = np.array([msg.linear.x, msg.linear.y, msg.angular.z], dtype=float)
+            if self.cmd_delay > 0.0:
+                self.cmd_queue.append((self.t + self.cmd_delay, cmd))
+            else:
+                self.cmd = cmd
+                self.cmd_time = self.t
 
     # ------------------------------------------------------------------ physics
     def gait_target(self):
+        while self.cmd_queue and self.cmd_queue[0][0] <= self.t:
+            _, self.cmd = self.cmd_queue.pop(0)
+            self.cmd_time = self.t
         cmd = self.cmd.copy() if self.t - self.cmd_time <= self.cmd_timeout else np.zeros(3)
         lin = math.hypot(cmd[0], cmd[1])
         if lin > self.max_lin:
@@ -173,10 +196,15 @@ class FakeSim(Node):
         dv = (target - self.v) * min(1.0, dt / max(self.tau, 1e-3))
         lim = np.array([self.acc_lin, self.acc_lin, self.acc_ang]) * dt
         self.v = self.v + np.clip(dv, -lim, lim)
+        v = self.v.copy()
+        if (self.sway_yaw > 0 or self.sway_y > 0) and np.abs(self.v).max() > 1e-3:
+            w = 2 * math.pi * self.sway_hz
+            v[1] += self.sway_y * w * math.cos(w * self.t)
+            v[2] += self.sway_yaw * w * math.cos(w * self.t)
         c, s = math.cos(self.yaw), math.sin(self.yaw)
-        nx = self.x + (self.v[0] * c - self.v[1] * s) * dt
-        ny = self.y + (self.v[0] * s + self.v[1] * c) * dt
-        nyaw = wrap(self.yaw + self.v[2] * dt)
+        nx = self.x + (v[0] * c - v[1] * s) * dt
+        ny = self.y + (v[0] * s + v[1] * c) * dt
+        nyaw = wrap(self.yaw + v[2] * dt)
         clear = self.world.clearance(nx, ny, nyaw, self.footprint)
         if clear < 0.0:
             # contact: the step is rejected, the robot is stopped by the obstacle
@@ -198,7 +226,7 @@ class FakeSim(Node):
             self.clear = clear
             self.min_clear = min(self.min_clear, clear)
         # odometry (drifting)
-        vo = self.v * np.array(self.odom_scale)
+        vo = (v if clear >= 0.0 else np.zeros(3)) * np.array(self.odom_scale)   # incl. sway
         if self.lin_noise > 0:
             vo[:2] += self.rng.normal(0, self.lin_noise, 2)
         moving = np.any(np.abs(self.v) > 1e-3)
@@ -227,12 +255,13 @@ class FakeSim(Node):
         odom.pose.covariance[0] = odom.pose.covariance[7] = 0.01
         odom.pose.covariance[35] = 0.02
         self.odom_pub.publish(odom)
-        tfm = TransformStamped()
-        tfm.header = odom.header
-        tfm.child_frame_id = 'base_link'
-        tfm.transform.translation.x, tfm.transform.translation.y = self.ox, self.oy
-        tfm.transform.rotation.z, tfm.transform.rotation.w = q[2], q[3]
-        self.tf.sendTransform(tfm)
+        if self.publish_odom_tf:
+            tfm = TransformStamped()
+            tfm.header = odom.header
+            tfm.child_frame_id = 'base_link'
+            tfm.transform.translation.x, tfm.transform.translation.y = self.ox, self.oy
+            tfm.transform.rotation.z, tfm.transform.rotation.w = q[2], q[3]
+            self.tf.sendTransform(tfm)
         gt = Odometry()
         gt.header.stamp = st
         gt.header.frame_id = 'world'
@@ -243,6 +272,17 @@ class FakeSim(Node):
         gt.twist.twist.linear.x, gt.twist.twist.linear.y = float(self.v[0]), float(self.v[1])
         gt.twist.twist.angular.z = float(self.v[2])
         self.gt_pub.publish(gt)
+
+    def publish_imu_msg(self):
+        imu = Imu()
+        imu.header.stamp = stamp_of(self.t)
+        imu.header.frame_id = 'base_link'
+        yaw = self.yaw + self.imu_yaw_drift * self.t + self.rng.normal(0, self.imu_noise)
+        q = yaw_quat(yaw)
+        imu.orientation.z, imu.orientation.w = q[2], q[3]
+        imu.orientation_covariance[0::4] = [0.01, 0.01, 0.02]
+        imu.angular_velocity.z = float(self.v[2])
+        self.imu_pub.publish(imu)
 
     def publish_scan(self):
         lx, ly, lyaw = self.laser
@@ -298,6 +338,8 @@ class FakeSim(Node):
             if self.publish_clock:
                 self.clock_pub.publish(Clock(clock=stamp_of(self.t)))
             self.publish_state()
+            if self.publish_imu and k % 2 == 0:
+                self.publish_imu_msg()
             if k % scan_every == 0:
                 self.publish_scan()
             if k % status_every == 0:

@@ -38,6 +38,9 @@ SENSOR_ARGS = [
     ('rs_color_profile', '640x480x15', 'colour stream WxHxFPS'),
     ('rs_enable_depth', 'false', 'also publish the depth stream (costs CPU and USB bandwidth)'),
     ('rs_depth_profile', '640x480x15', 'depth stream WxHxFPS (used only with rs_enable_depth:=true)'),
+    ('depth_obstacles', 'false', 'obstacles below the lidar from RealSense depth: turns the depth stream on at '
+     'rs_depth_small_profile (unless rs_enable_depth:=true) and the depth_layer in go1_nav costmaps'),
+    ('rs_depth_small_profile', '424x240x6', 'depth WxHxFPS used by depth_obstacles:=true (cheap on the Jetson Nano)'),
     ('rs_republish', 'false', 'start image_transport republish raw->compressed (only if the driver itself does not publish /compressed)'),
     ('enable_static_tf', 'true', 'publish static TF base_link->laser/camera_link/camera_left/camera_right'),
     ('extrinsics_file', '', 'YAML with sensor offsets; empty = go1_bringup/config/extrinsics.yaml'),
@@ -48,6 +51,9 @@ ROBOT_ARGS = [
     ('enable_sensors', 'true', 'include sensors.launch.py'),
     ('enable_driver', 'true', 'start the motion driver of the selected mode'),
     ('enable_motion', 'false', 'SAFETY: the driver sends motion commands only when true'),
+    ('odometry', 'driver', 'driver = /odom + TF odom->base_link from the stock driver (HighState); '
+     'lidar = go1_nav lidar_odom (scan matching + IMU yaw), the driver TF is off and its odometry '
+     'goes to /odom_driver. mode:=rl has no driver odometry: use lidar'),
 ]
 
 BAG_ARGS = [
@@ -65,6 +71,9 @@ NAV_ARGS = [
     ('initial_x', '0.0', 'initial AMCL pose x in the map frame (go1_nav navigation)'),
     ('initial_y', '0.0', 'initial AMCL pose y'),
     ('initial_yaw', '0.0', 'initial AMCL pose yaw, rad'),
+    ('controller', 'dwb', 'Nav2 controller profile: dwb = go1_nav/config/nav2_dwb.yaml, '
+     'rpp = go1_nav/config/nav2.yaml (Regulated Pure Pursuit)'),
+    ('nav_params', '', 'full path of a Nav2 parameter file; overrides controller (A/B tests)'),
     ('enable_nav', 'true', 'include go1_nav (SLAM or Nav2)'),
     ('enable_aruco', 'true', 'include go1_aruco'),
     ('enable_mission', 'true', 'include go1_mission'),

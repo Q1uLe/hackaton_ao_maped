@@ -25,7 +25,8 @@ def generate_launch_description():
         declare_args(USE_SIM_TIME, WRAPPER_ARGS, ROBOT_ARGS, SENSOR_ARGS, nav_args, bag_args) + [
             guarded_include('robot', 'go1_bringup', 'robot.launch.py',
                             passthrough(USE_SIM_TIME, ROBOT_ARGS, SENSOR_ARGS), 'enable_robot'),
-            guarded_include('go1_nav mapping', 'go1_nav', 'mapping.launch.py', sim, 'enable_nav'),
+            guarded_include('go1_nav mapping', 'go1_nav', 'mapping.launch.py',
+                            {**sim, 'odometry': LaunchConfiguration('odometry')}, 'enable_nav'),
             guarded_include('go1_aruco', 'go1_aruco', 'aruco.launch.py',
                             {**sim, 'results_dir': LaunchConfiguration('results_dir')}, 'enable_aruco'),
             guarded_include('bag', 'go1_bringup', 'bag.launch.py', passthrough(BAG_ARGS), 'enable_bag'),

@@ -2,12 +2,17 @@
 
 Pure numpy, no ROS, so it can be unit-tested and reused by the map comparison tool.
 All obstacles are convex: boxes (cx, cy, sx, sy, yaw) or cylinders (x, y, r).
+An obstacle with `height` below LOW_HEIGHT is "low": the simulated 2D lidar (its plane is
+~0.42 m above the floor) does not see it, it still counts for collisions, and the synthetic
+depth camera (fake_depth) sees it with its real height.
 """
 
 import math
 
 import numpy as np
 import yaml
+
+LOW_HEIGHT = 0.40      # m above the floor; lower obstacles are below the lidar plane
 
 
 def box_corners(cx, cy, sx, sy, yaw=0.0):
@@ -95,9 +100,24 @@ class World:
             items += self.movable
         return items
 
+    @staticmethod
+    def is_low(ob):
+        return float(ob.get('height', 10.0)) < LOW_HEIGHT
+
     def _build(self):
-        segs, circles, points = [], [], []
-        for ob in self.obstacles():
+        tall = [ob for ob in self.obstacles() if not self.is_low(ob)]
+        low = [ob for ob in self.obstacles() if self.is_low(ob)]
+        self.segs, self.circles, b_tall, _ = self._geometry(tall)
+        self.low_segs, self.low_circles, b_low, self.low_seg_h = self._geometry(low)
+        self.low_circle_h = np.array([float(ob['height']) for ob in low
+                                      if ob['type'] == 'cylinder'], dtype=float)
+        self.boundary = np.vstack([b for b in (b_tall, b_low) if len(b)]) \
+            if (len(b_tall) or len(b_low)) else np.zeros((0, 2))
+
+    @staticmethod
+    def _geometry(items):
+        segs, circles, points, seg_h = [], [], [], []
+        for ob in items:
             if ob['type'] == 'cylinder':
                 circles.append((ob['x'], ob['y'], ob['r']))
                 n = max(12, int(2 * math.pi * ob['r'] / 0.01))
@@ -109,21 +129,41 @@ class World:
                 for i in range(4):
                     p, q = c[i], c[(i + 1) % 4]
                     segs.append((p[0], p[1], q[0], q[1]))
+                    seg_h.append(float(ob.get('height', 10.0)))
                     n = max(2, int(np.linalg.norm(q - p) / 0.01))
                     t = np.linspace(0, 1, n, endpoint=False)[:, None]
                     points.append(p + t * (q - p))
-        self.segs = np.array(segs, dtype=float).reshape(-1, 4)
-        self.circles = np.array(circles, dtype=float).reshape(-1, 3)
-        self.boundary = np.vstack(points) if points else np.zeros((0, 2))
+        return (np.array(segs, dtype=float).reshape(-1, 4),
+                np.array(circles, dtype=float).reshape(-1, 3),
+                np.vstack(points) if points else np.zeros((0, 2)),
+                np.array(seg_h, dtype=float))
 
     # ------------------------------------------------------------------ queries
     def raycast(self, ox, oy, angles, max_range):
-        """Distance along each world-frame ray angle to the nearest obstacle (inf if none)."""
+        """Distance along each world-frame ray angle to the nearest TALL obstacle (inf if none).
+
+        Low obstacles are ignored (this is what the 2D lidar sees); see raycast_low()."""
+        best, _ = self._cast(self.segs, self.circles, ox, oy, angles)
+        best[best > max_range] = np.inf
+        return best
+
+    def raycast_low(self, ox, oy, angles):
+        """(distance, height) of the nearest LOW obstacle along each ray (inf, 0 if none)."""
+        best, which = self._cast(self.low_segs, self.low_circles, ox, oy, angles)
+        heights = np.concatenate((self.low_seg_h, self.low_circle_h, [0.0]))
+        return best, heights[which]
+
+    @staticmethod
+    def _cast(segs, circles, ox, oy, angles):
+        """Nearest hit and the index of the hit primitive (segments first, then circles;
+        len(segs) + len(circles) = no hit)."""
+        angles = np.asarray(angles, dtype=float)
         d = np.column_stack((np.cos(angles), np.sin(angles)))  # N x 2
         best = np.full(len(angles), np.inf)
-        if len(self.segs):
-            p = self.segs[:, 0:2]
-            e = self.segs[:, 2:4] - p                     # M x 2
+        which = np.full(len(angles), len(segs) + len(circles), dtype=int)
+        if len(segs):
+            p = segs[:, 0:2]
+            e = segs[:, 2:4] - p                          # M x 2
             w = p - np.array([ox, oy])                    # M x 2
             denom = d[:, 0:1] * e[None, :, 1] - d[:, 1:2] * e[None, :, 0]  # N x M
             with np.errstate(divide='ignore', invalid='ignore'):
@@ -131,19 +171,26 @@ class World:
                 u = (w[None, :, 0] * d[:, 1:2] - w[None, :, 1] * d[:, 0:1]) / denom
             ok = (np.abs(denom) > 1e-12) & (t > 0) & (u >= 0) & (u <= 1)
             t = np.where(ok, t, np.inf)
-            best = np.minimum(best, t.min(axis=1))
-        if len(self.circles):
-            c = self.circles[:, 0:2] - np.array([ox, oy])  # M x 2
-            r = self.circles[:, 2]
+            i = t.argmin(axis=1)
+            tmin = t[np.arange(len(t)), i]
+            better = tmin < best
+            best = np.where(better, tmin, best)
+            which = np.where(better, i, which)
+        if len(circles):
+            c = circles[:, 0:2] - np.array([ox, oy])       # M x 2
+            r = circles[:, 2]
             b = d @ c.T                                    # N x M projection
             disc = b * b - (np.sum(c * c, axis=1) - r * r)[None, :]
             with np.errstate(invalid='ignore'):
                 t = b - np.sqrt(disc)
             ok = (disc >= 0) & (t > 0)
             t = np.where(ok, t, np.inf)
-            best = np.minimum(best, t.min(axis=1))
-        best[best > max_range] = np.inf
-        return best
+            i = t.argmin(axis=1)
+            tmin = t[np.arange(len(t)), i]
+            better = tmin < best
+            best = np.where(better, tmin, best)
+            which = np.where(better, len(segs) + i, which)
+        return best, which
 
     def clearance(self, x, y, yaw, footprint):
         """Signed distance from the footprint box to the nearest obstacle boundary.
